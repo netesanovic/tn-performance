@@ -1,0 +1,39 @@
+# .clang-format
+---
+# Base style template (LLVM, Google, Chromium, Mozilla, WebKit, GNU)
+BasedOnStyle: LLVM
+
+# Language targeting
+Language: Cpp
+Standard: Latest
+
+# Indentation & Alignment
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 120
+
+# Brace placement options:
+# Attach (K&R style - braces on same line, except functions depending on variant)
+# Linux (Linux kernel style)
+# Allman (Braces on new lines)
+BreakBeforeBraces: Allman
+
+# Function declaration brace placement (K&R typically puts function braces on a new line)
+# Set to 'true' for strict K&R function definitions, or 'false' for modern attached style
+AlwaysBreakAfterDefinitionReturnType: None
+
+# Spacing Rules
+SpaceBeforeParens: ControlStatements
+SpaceAfterCStyleCast: false
+SpaceAroundPointerQualifiers: Default
+PointerAlignment: Right # e.g., int *ptr
+
+# Cleaning & Structure
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+
+# Macro & Struct Formatting
+AlignConsecutiveDeclarations: false
+AlignConsecutiveAssignments: false
+...
