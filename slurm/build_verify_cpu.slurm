@@ -15,13 +15,16 @@
 set -eo pipefail
 [ -f CMakeLists.txt ] || { echo "Submit this job from the code/ folder." >&2; exit 1; }
 source slurm/env-cpu.sh
+module list 2>&1
+echo "gcc: $(gcc --version | head -n 1)"
+echo "cmake: $(cmake --version | head -n 1)"
 
 # -march=native: a build is only valid for the node type it was made on.
 BUILD="build-${SLURM_JOB_PARTITION}"
 echo "node $(hostname), partition ${SLURM_JOB_PARTITION}, build folder ${BUILD}"
 lscpu | grep -E '^(Model name|CPU\(s\)|Socket\(s\)|NUMA node\(s\))' || true
 
-cmake -S . -B "${BUILD}" -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B "${BUILD}" -DCMAKE_BUILD_TYPE=Release ${TN_CMAKE_OPTIONS}
 cmake --build "${BUILD}" -j "${SLURM_CPUS_PER_TASK}"
 
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK}"
@@ -30,3 +33,4 @@ export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK}"
 
 # Smoke test of the benchmark path. Not a measurement.
 "${BUILD}/tn_bench" --backend baseline --spec ilj --dims 32x32x32x32 --reps 3
+"${BUILD}/tn_bench" --backend batched-cpu --spec ilj --dims 64x64x64x64 --reps 3
