@@ -23,11 +23,10 @@ const std::vector<Backend> &backends()
         {.name = "batched-cpu", .space = Space::host, .sequential = false, .create = make_batched_cpu},
 #endif
         // ---- GPU track ----
-// ---- GPU track ----
 #if defined(TN_HAVE_CUDA)
         {.name = "batched-gpu", .space = Space::device, .sequential = false, .create = make_batched_gpu},
-	{.name = "ttgt-gpu", .space = Space::device, .sequential = false, .create = make_ttgt_gpu},
-	{.name = "direct-gpu", .space = Space::device, .sequential = false, .create = make_direct_gpu},
+        {.name = "ttgt-gpu", .space = Space::device, .sequential = false, .create = make_ttgt_gpu},
+        {.name = "direct-gpu", .space = Space::device, .sequential = false, .create = make_direct_gpu},
 #endif
     };
     return table;

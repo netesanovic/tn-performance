@@ -85,7 +85,7 @@ if(NOT TN_BLAS STREQUAL "OFF")
     message(STATUS "tn_bench: BLAS ${TN_BLAS_LIBRARY}, cblas.h in ${TN_CBLAS_INCLUDE}")
 endif()
 
-# ---- GPU track (not tested yet) ----
+# ---- GPU track (not yet tested on DelftBlue from this repository) ----
 set(TN_CUDA_COMPILER "")
 set(TN_CUDA_FLAGS "")
 if(TN_ENABLE_CUDA)
@@ -104,7 +104,6 @@ if(TN_ENABLE_CUDA)
     set_target_properties(tn_bench PROPERTIES CUDA_STANDARD ${TN_CUDA_STANDARD} CUDA_STANDARD_REQUIRED ON)
     target_compile_definitions(tn_bench PRIVATE TN_HAVE_CUDA)
     target_link_libraries(tn_bench PRIVATE CUDA::cudart CUDA::cublas)
-    # Add .cu files here: target_sources(tn_bench PRIVATE src/gpu/ttgt_gpu.cu ...)
 
     set(TN_CUDA_COMPILER "nvcc ${CMAKE_CUDA_COMPILER_VERSION}")
     string(STRIP "C++${TN_CUDA_STANDARD} arch=${CMAKE_CUDA_ARCHITECTURES} ${CMAKE_CUDA_FLAGS} ${CMAKE_CUDA_FLAGS_${TN_BUILD_TYPE}}"
