@@ -200,11 +200,15 @@ void run_contraction(const RunConfig &config, Spec spec, const Extents &n)
         init_C = h_C->data();
         init_A = h_A->data();
     }
-    // First touch of A and B with the same partition over i as the kernels. C is read whole by every thread, so no
-    // partition matches it; it is spread over the threads in row blocks.
-    fill_random(init_B, n.ni, n.size_B() / n.ni, config.seed, init_threads);
+    // First touch of A and B in rows (all modes but the last), following the split of the rows of A that every CPU
+    // kernel must use (see kernel.hpp). For ilj, B_i has nl rows per nk rows of A_i, mapped by touch_range. C is read
+    // whole by every thread, so no partition matches it; it is spread over the threads in row blocks.
+    const std::size_t row_A = spec == Spec::ijl ? n.nk : n.nj;
+    const std::size_t row_B = spec == Spec::ijl ? n.nl : n.nj;
+    const RowMap map_B = spec == Spec::ijl ? RowMap{} : RowMap{n.nk, n.nl};
+    fill_random(init_B, n.size_B() / row_B, row_B, config.seed, init_threads, map_B);
     fill_random(init_C, n.nl, n.nk, config.seed + 1, init_threads);
-    fill_value(init_A, n.ni, n.size_A() / n.ni, 0.0, init_threads);
+    fill_value(init_A, n.size_A() / row_A, row_A, 0.0, init_threads);
 
     KernelPtr kernel = backend.create(spec, n, threads);
     if (!kernel)
