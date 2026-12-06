@@ -76,7 +76,7 @@ std::string first_line_starting_with(const char *path, const std::string &prefix
 }
 
 const char *csv_header = "host,partition,job_id,git_commit,compiler,flags,modules,library,device,source,"
-                         "backend,case,dims,threads,places,bind,serial_init,seed,warmup,rep,flops,"
+                         "backend,variant,case,dims,threads,places,bind,serial_init,seed,warmup,rep,flops,"
                          "total_s,upload_s,download_s,transpose_B_s,gemm_s,transpose_A_s,thread_busy_s";
 } // namespace
 
@@ -146,7 +146,8 @@ void CsvOutput::write(const RunConfig &config, const Backend &backend, const Run
         field(host_name()) + "," + field(env_or("SLURM_JOB_PARTITION", "")) + "," + field(env_or("SLURM_JOB_ID", "")) +
         "," + field(git_commit()) + "," + field(compiler) + "," + field(flags) + "," +
         field(env_or("LOADEDMODULES", "")) + "," + field(library_info()) + "," +
-        field(gpu ? gpu_name() : cpu_model()) + ",cpp," + field(backend.name) + "," + field(info.case_name) + "," +
+        field(gpu ? gpu_name() : cpu_model()) + ",cpp," + field(backend.name) + "," + field(info.variant) + "," +
+        field(info.case_name) + "," +
         field(info.dims) + "," + std::to_string(info.threads) + "," + field(env_or("OMP_PLACES", "")) + "," +
         field(env_or("OMP_PROC_BIND", "")) + "," + (config.serial_init ? "1" : "0") + "," +
         std::to_string(config.seed) + "," + std::to_string(config.warmup);
@@ -252,7 +253,11 @@ void run_contraction(const RunConfig &config, Spec spec, const Extents &n)
     }
 
     // ---- Output (untimed) ----
-    const RunInfo info{.case_name = to_string(spec), .dims = dims_string(n), .flops = n.flops(), .threads = threads};
+    const RunInfo info{.variant = kernel->variant(),
+                       .case_name = to_string(spec),
+                       .dims = dims_string(n),
+                       .flops = n.flops(),
+                       .threads = threads};
     csv.write(config, backend, info, samples);
 
     std::vector<double> totals;
@@ -264,8 +269,9 @@ void run_contraction(const RunConfig &config, Spec spec, const Extents &n)
     const std::size_t mid = totals.size() / 2;
     const double median = totals.size() % 2 == 1 ? totals[mid] : 0.5 * (totals[mid - 1] + totals[mid]);
     // A quick look only; the analysis uses the CSV rows.
-    std::fprintf(stderr, "%s %s %s threads=%d: median %.6g s, %.3f GFlop/s over %d reps\n", backend.name,
-                 info.case_name.c_str(), info.dims.c_str(), threads, median,
+    std::fprintf(stderr, "%s%s%s %s %s threads=%d: median %.6g s, %.3f GFlop/s over %d reps\n", backend.name,
+                 info.variant.empty() ? "" : " ", info.variant.c_str(), info.case_name.c_str(), info.dims.c_str(),
+                 threads, median,
                  median > 0.0 ? info.flops / median * 1e-9 : 0.0, config.reps);
 }
 

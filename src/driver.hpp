@@ -23,6 +23,7 @@ struct RunConfig
 // What one run measured, as it appears in the CSV.
 struct RunInfo
 {
+    std::string variant;   // Kernel::variant(): code path of the backend, if it has several
     std::string case_name; // "ilj" or "ijl"; later also "chain-left" and "chain-right"
     std::string dims;      // e.g. "64x64x32x32"
     double flops = 0.0;    // exact count of the whole case

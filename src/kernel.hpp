@@ -64,6 +64,10 @@ class Kernel
     // Read after synchronise() and outside the timed region.
     virtual const Timings &timings() { return timings_; }
 
+    // The code path this kernel compiled to, if it has several (e.g. "transpose avx512-8x8"); empty otherwise.
+    // Goes to the CSV column `variant`, so rows from different paths are never mixed up.
+    virtual const char *variant() const { return ""; }
+
   protected:
     Timings timings_;
 };
