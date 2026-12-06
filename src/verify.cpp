@@ -129,7 +129,8 @@ int run_verify(int threads)
     // kernels, nl = 300 for kernels that block over l, and 3x64x40x48 with every extent a multiple of 8 and at least
     // 32, so that tiles of 32 split into 8 x 8 blocks without remainder, and 2x101x101x131 with more than 96 rows of A
     // per slice for both specs together with two blocks of l, and 1x136x7x130 with several column blocks and two
-    // blocks of l at once.
+    // blocks of l at once, and 8x136x100x130 where, with many threads, segments of more than 6 rows meet several
+    // column and l blocks (direct-cpu's packed panels).
     const std::vector<Extents> cases = {
         {.ni = 7, .nj = 5, .nk = 3, .nl = 9},      {.ni = 1, .nj = 1, .nk = 1, .nl = 1},
         {.ni = 1, .nj = 17, .nk = 13, .nl = 5},    {.ni = 33, .nj = 1, .nk = 8, .nl = 3},
@@ -138,7 +139,7 @@ int run_verify(int threads)
         {.ni = 16, .nj = 31, .nk = 29, .nl = 64},  {.ni = 65, .nj = 33, .nk = 17, .nl = 129},
         {.ni = 3, .nj = 131, .nk = 67, .nl = 70},  {.ni = 2, .nj = 70, .nk = 66, .nl = 300},
         {.ni = 3, .nj = 64, .nk = 40, .nl = 48},   {.ni = 2, .nj = 101, .nk = 101, .nl = 131},
-        {.ni = 1, .nj = 136, .nk = 7, .nl = 130},
+        {.ni = 1, .nj = 136, .nk = 7, .nl = 130},   {.ni = 8, .nj = 136, .nk = 100, .nl = 130},
     };
     // Parallel backends run with one thread and with all threads; some races only show with several threads.
     std::vector<int> thread_counts = {1};
