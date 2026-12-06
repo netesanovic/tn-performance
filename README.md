@@ -1,31 +1,81 @@
 # Tensor contraction benchmarks
 
-C++20 code for the WI4049TU final project. This folder is self-contained and is the source-code archive to submit.
+C++20 code for the WI4049TU final project: implementations of tensor contractions on CPU and GPU, compared through one
+benchmark program, `tn_bench`. This folder is self-contained and is the source-code archive to submit.
+
+Contractions (all tensors row-major, double precision):
+
+| Spec | Contraction | Note |
+|---|---|---|
+| `ilj` | `A_ikj = sum_l B_ilj C_lk` | main case: the contracted mode lies in the middle of B |
+| `ijl` | `A_ijk = sum_l B_ijl C_lk` | control case: a single matrix product |
 
 ## Layout
 
-- `CMakeLists.txt`: build configuration
-- `src/`: C++ and CUDA sources
-- `slurm/`, `scripts/`, `results/`: job scripts, plotting scripts and raw measurements (added when needed)
+```text
+CMakeLists.txt        build; options below
+src/
+  main.cpp            command line
+  kernel.hpp          interface every implementation ("backend") follows
+  backends.cpp        the list of backends in this build
+  memory.hpp/.cpp     host and GPU buffers, copies, parallel first-touch initialisation
+  driver.hpp          run modes shared by main, bench and verify
+  bench.cpp           timed runs and CSV output
+  verify.cpp          --verify
+  build_info.hpp.in   template for build information (filled in by CMake)
+  cpu/baseline.cpp    sequential reference implementation
+slurm/                DelftBlue job scripts and module environment
+results/              raw CSV files and SLURM logs (never edited by hand)
+```
 
 ## Build and run
 
-Run these from this folder:
+From this folder:
 
 ```bash
 cmake -S . -B build
 cmake --build build
-./build/tn_bench --info
+./build/tn_bench --verify
+OMP_NUM_THREADS=8 ./build/tn_bench --backend baseline --spec ilj --dims 64x64x32x32
 ```
 
-| Option | Default | Meaning |
+| CMake option | Default | Meaning |
 |---|---|---|
-| `TN_ENABLE_CUDA` | `OFF` | Build the GPU track |
-| `TN_NATIVE` | `ON` | Use `-march=native`. Build on the node type you measure on. |
+| `TN_ENABLE_CUDA` | `OFF` | Build the GPU track; also set `-DCMAKE_CUDA_ARCHITECTURES=80` (A100) or `70` (V100S) |
+| `TN_CUDA_STANDARD` | `20` | C++ standard of `.cu` files; 20 needs nvcc 12 or newer |
+| `TN_NATIVE` | `ON` | `-march=native`: build on the node type you measure on |
 | `TN_SANITIZE` | `OFF` | AddressSanitizer and UBSan (Linux) |
 
-Example: `cmake -S . -B build-gpu -DTN_ENABLE_CUDA=ON`
+## Command line
+
+```text
+tn_bench --info | --list | --verify
+tn_bench --backend NAME --dims NIxNJxNKxNL [--spec ilj|ijl] [--reps 10] [--warmup 2] [--seed 1]
+         [--csv FILE] [--serial-init]
+```
+
+- The number of threads comes from `OMP_NUM_THREADS`. The baseline always uses one thread.
+- `--verify` checks the baseline against two cases computed by hand (one with four different extents, with NaN
+  padding to catch index errors), then every other backend against the baseline on odd and non-cubic sizes, with one
+  thread and with all threads. A backend must overwrite A (filled with NaN beforehand) and give the same result
+  twice. The relative error in the Frobenius norm must be below 1e-12, which is safe for any correct summation order
+  as long as `nl <= 330`. The exit code is 1 if anything fails.
+- A benchmark run writes one CSV row per repetition: build, machine and thread settings, then the time of the kernel
+  alone (`total_s`), transfer times for GPU backends and per-phase times. A summary line goes to stderr.
+  The CSV file is opened before the measurement, and an existing file must have the same columns.
+- `flops` counts a multiply-add as 2 operations (`2*ni*nj*nk*nl`). This overstates the minimal count by a factor
+  `2nl/(2nl-1)`, which matters only for very small `nl`.
+- CPU tensors are first-touched by as many threads as the kernel uses (one for the baseline), with the same
+  partition over `i` as the kernels.
 
 ## DelftBlue
 
-TODO: module list and job scripts, once tested on DelftBlue.
+Submit jobs from this folder. Each partition gets its own build folder (`build-<partition>`), and the job log goes to
+`results/`.
+
+```bash
+sbatch slurm/build_verify_cpu.slurm
+```
+
+`slurm/env-cpu.sh` holds the module list. **Not yet tested on DelftBlue:** the CMake and GCC modules still have to be
+added there (see the comment in that file).
