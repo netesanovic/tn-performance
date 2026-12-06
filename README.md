@@ -24,6 +24,7 @@ src/
   verify.cpp          --verify
   build_info.hpp.in   template for build information (filled in by CMake)
   cpu/baseline.cpp    sequential reference implementation
+  cpu/direct_cpu.cpp  direct-cpu: register-blocked SIMD kernel on the original layout, no transposes, no BLAS
   cpu/blas.hpp/.cpp   the only place that knows the BLAS library (OpenBLAS)
   cpu/ttgt_cpu.cpp    ttgt-cpu: blocked OpenMP transposes around one threaded dgemm (needs BLAS)
   cpu/batched_cpu.cpp batched-cpu: rows of A split over threads, single-threaded dgemm per slice block (needs BLAS)
@@ -68,8 +69,9 @@ tn_bench --backend NAME --dims NIxNJxNKxNL [--spec ilj|ijl] [--reps 10] [--warmu
   8.8e-13). The exit code is 1 if anything fails.
 - A benchmark run writes one CSV row per repetition: build, machine and thread settings, then the time of the kernel
   alone (`total_s`), transfer times for GPU backends and per-phase times. The column `variant` names the code path a
-  backend compiled to when it has several (`ttgt-cpu`: `transpose avx512-8x8` or `transpose scalar`), since
-  `-march=native` alone does not say which one ran. A summary line goes to stderr.
+  backend compiled to when it has several (`ttgt-cpu`: `transpose avx512-8x8` or `transpose scalar`; `direct-cpu`:
+  `avx512 6x16` or `generic 6x8`), since `-march=native` alone does not say which one ran. A summary line goes to
+  stderr.
   The CSV file is opened before the measurement, and an existing file must have the same columns.
 - `flops` counts a multiply-add as 2 operations (`2*ni*nj*nk*nl`). This overstates the minimal count by a factor
   `2nl/(2nl-1)` (+14% at `nl = 4`), which matters only for very small `nl`.
