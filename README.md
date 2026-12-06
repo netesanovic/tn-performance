@@ -49,6 +49,7 @@ OMP_NUM_THREADS=8 ./build/tn_bench --backend baseline --spec ilj --dims 64x64x32
 | `TN_CUDA_STANDARD` | `20` | C++ standard of `.cu` files; 20 needs nvcc 12 or newer |
 | `TN_NATIVE` | `ON` | `-march=native`: build on the node type you measure on |
 | `TN_SANITIZE` | `OFF` | AddressSanitizer and UBSan (Linux) |
+| `TN_SIMD_TRANSPOSE` | `ON` | `ttgt-cpu` transposes 8x8 blocks in AVX-512 registers where the CPU has AVX-512; `OFF` forces the scalar loop, to compare both on the same node |
 
 ## Command line
 
@@ -66,7 +67,9 @@ tn_bench --backend NAME --dims NIxNJxNKxNL [--spec ilj|ijl] [--reps 10] [--warmu
   summation order up to `nl` of about 330 (an expected-value bound; for the built-in cases the exact bound is at most
   8.8e-13). The exit code is 1 if anything fails.
 - A benchmark run writes one CSV row per repetition: build, machine and thread settings, then the time of the kernel
-  alone (`total_s`), transfer times for GPU backends and per-phase times. A summary line goes to stderr.
+  alone (`total_s`), transfer times for GPU backends and per-phase times. The column `variant` names the code path a
+  backend compiled to when it has several (`ttgt-cpu`: `transpose avx512-8x8` or `transpose scalar`), since
+  `-march=native` alone does not say which one ran. A summary line goes to stderr.
   The CSV file is opened before the measurement, and an existing file must have the same columns.
 - `flops` counts a multiply-add as 2 operations (`2*ni*nj*nk*nl`). This overstates the minimal count by a factor
   `2nl/(2nl-1)` (+14% at `nl = 4`), which matters only for very small `nl`.
