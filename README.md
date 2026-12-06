@@ -25,7 +25,7 @@ src/
   build_info.hpp.in   template for build information (filled in by CMake)
   cpu/baseline.cpp    sequential reference implementation
   cpu/blas.hpp/.cpp   the only place that knows the BLAS library (OpenBLAS)
-  cpu/batched_cpu.cpp batched-cpu: parallel over i, one single-threaded dgemm per slice (needs BLAS)
+  cpu/batched_cpu.cpp batched-cpu: rows of A split over threads, single-threaded dgemm per slice block (needs BLAS)
 slurm/                DelftBlue job scripts and module environment
 results/              raw CSV files and SLURM logs (never edited by hand)
 ```
@@ -69,9 +69,11 @@ tn_bench --backend NAME --dims NIxNJxNKxNL [--spec ilj|ijl] [--reps 10] [--warmu
   The CSV file is opened before the measurement, and an existing file must have the same columns.
 - `flops` counts a multiply-add as 2 operations (`2*ni*nj*nk*nl`). This overstates the minimal count by a factor
   `2nl/(2nl-1)` (+14% at `nl = 4`), which matters only for very small `nl`.
-- CPU tensors are first-touched by as many threads as the kernel uses (one for the baseline). A and B use the same
-  partition over `i` as the kernels; C is read by every thread, so it is spread in row blocks.
-- `batched-cpu` gives each thread whole slices `i`, so use `ni` as a multiple of the thread count in scaling runs.
+- CPU tensors are first-touched by as many threads as the kernel uses (one for the baseline). A and B are split in
+  rows (all modes but the last) with the same static split as the kernels; C is read by every thread, so it is
+  spread in row blocks.
+- `batched-cpu` splits the rows of A evenly over the threads, so the threads get equal work for any `ni`, also when
+  `ni` is smaller than the thread count (as long as A has at least as many rows as there are threads).
 
 ## DelftBlue
 
