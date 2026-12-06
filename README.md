@@ -61,20 +61,22 @@ tn_bench --backend NAME --dims NIxNJxNKxNL [--spec ilj|ijl] [--reps 10] [--warmu
 - `--verify` checks the baseline against two cases computed by hand (one with four different extents, with NaN
   padding to catch index errors), then every other backend against the baseline on odd and non-cubic sizes, with one
   thread and with all threads. A backend must overwrite A (filled with NaN beforehand) and give the same result
-  twice. The relative error in the Frobenius norm must be below 1e-12, which is safe for any correct summation order
-  as long as `nl <= 330`. The exit code is 1 if anything fails.
+  twice. The relative error in the Frobenius norm must be below 1e-12. For random input this holds for any correct
+  summation order up to `nl` of about 330 (an expected-value bound; for the built-in cases the exact bound is at most
+  8.8e-13). The exit code is 1 if anything fails.
 - A benchmark run writes one CSV row per repetition: build, machine and thread settings, then the time of the kernel
   alone (`total_s`), transfer times for GPU backends and per-phase times. A summary line goes to stderr.
   The CSV file is opened before the measurement, and an existing file must have the same columns.
 - `flops` counts a multiply-add as 2 operations (`2*ni*nj*nk*nl`). This overstates the minimal count by a factor
-  `2nl/(2nl-1)`, which matters only for very small `nl`.
-- CPU tensors are first-touched by as many threads as the kernel uses (one for the baseline), with the same
-  partition over `i` as the kernels.
+  `2nl/(2nl-1)` (+14% at `nl = 4`), which matters only for very small `nl`.
+- CPU tensors are first-touched by as many threads as the kernel uses (one for the baseline). A and B use the same
+  partition over `i` as the kernels; C is read by every thread, so it is spread in row blocks.
+- `batched-cpu` gives each thread whole slices `i`, so use `ni` as a multiple of the thread count in scaling runs.
 
 ## DelftBlue
 
-Submit jobs from this folder. Each partition gets its own build folder (`build-<partition>`), and the job log goes to
-`results/`.
+Submit jobs from this folder. Each partition gets its own build folder (`build-<partition>`), which the job
+reconfigures from scratch (`cmake --fresh`) so a module change always takes effect. The job log goes to `results/`.
 
 ```bash
 sbatch slurm/build_verify_cpu.slurm
@@ -82,4 +84,5 @@ sbatch slurm/build_verify_cpu.slurm
 
 `slurm/env-cpu.sh` holds the module list and the CMake options for DelftBlue. It uses the `cpu-avx512` module tree,
 whose OpenBLAS uses AVX-512 (the one in the plain `cpu` tree is built for AVX2 only); do not use it on `gpu-v100`.
-**Not yet tested on DelftBlue:** the GCC 13.4 and CMake modules in that file.
+Tested on `compute-p2` (job 1597593, commit `4b35eb8`): builds with GCC 13.4 and CMake 3.31, and `--verify` passes
+with 1 and 8 threads.
