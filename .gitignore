@@ -1,6 +1,9 @@
 build*/
 *.o
+# SLURM logs: keep only those in results/ (they record the --verify result of a build)
 *.out
+!results/*.out
+.venv/
 .vscode/
 .idea/
 __pycache__/
