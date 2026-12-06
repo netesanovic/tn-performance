@@ -37,8 +37,9 @@ void synchronise(Space space);             // waits for the GPU if space is devi
 std::string gpu_name();                    // name of the current GPU; throws in a build without CUDA
 
 // Host memory only. The tensor is split into n_outer slices of `slice` elements each (the outermost mode),
-// and the slices are distributed over the threads with schedule(static): the same partition as the kernels use,
-// so each thread first-touches the pages it will work on.
+// and the slices are distributed over the threads with schedule(static): for A and B the same partition as the
+// kernels use, so each thread first-touches the pages it will work on (with libgomp's static schedule and thread
+// binding; pages that straddle two threads' slices go to one of them).
 // The random values lie in [-1, 1) and depend only on the seed and the element index, not on the thread count.
 void fill_random(double *T, std::size_t n_outer, std::size_t slice, std::uint64_t seed, int threads);
 void fill_value(double *T, std::size_t n_outer, std::size_t slice, double value, int threads);

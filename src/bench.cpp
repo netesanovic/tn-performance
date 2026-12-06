@@ -200,7 +200,8 @@ void run_contraction(const RunConfig &config, Spec spec, const Extents &n)
         init_C = h_C->data();
         init_A = h_A->data();
     }
-    // First touch with the same partition over the outermost mode as the kernels.
+    // First touch of A and B with the same partition over i as the kernels. C is read whole by every thread, so no
+    // partition matches it; it is spread over the threads in row blocks.
     fill_random(init_B, n.ni, n.size_B() / n.ni, config.seed, init_threads);
     fill_random(init_C, n.nl, n.nk, config.seed + 1, init_threads);
     fill_value(init_A, n.ni, n.size_A() / n.ni, 0.0, init_threads);
