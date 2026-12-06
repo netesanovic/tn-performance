@@ -3,9 +3,14 @@
 //
 //   ijl: A_i (nj x nk) = B_i (nj x nl) * C (nl x nk)
 //   ilj: A_i (nk x nj) = C^T (nk x nl) * B_i (nl x nj)
+//
+// Work is handed out in whole slices, so with p threads the efficiency is at most ni / (p * ceil(ni / p)):
+// choose ni as a multiple of p in scaling runs. thread_busy_s in the CSV shows the imbalance.
 
 #include "cpu/blas.hpp"
 #include "kernel.hpp"
+
+#include <algorithm>
 
 #include <omp.h>
 
@@ -24,6 +29,8 @@ class BatchedCpu final : public Kernel
 
     void run(const double *B, const double *C, double *A) override
     {
+        // Threads that do not join the region (OMP_DYNAMIC, thread limits) must not keep an old busy time.
+        std::fill(timings_.busy.begin(), timings_.busy.end(), 0.0);
         const double start = wall_time();
         // One parallel region; the spec is tested once per region, not once per dgemm.
 #pragma omp parallel num_threads(threads_)
