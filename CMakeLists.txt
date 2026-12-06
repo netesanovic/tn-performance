@@ -45,6 +45,11 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
         target_compile_options(tn_bench PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-march=native>)
         string(APPEND TN_EXTRA_FLAGS " -march=native")
     endif()
+    if(MINGW)
+        # MinGW-w64 does not align the stack of OpenMP worker threads to 32 or 64 bytes, but GCC assumes it for vector
+        # locals (crash in unoptimised builds of direct-cpu). Let the assembler use unaligned vector moves instead.
+        target_compile_options(tn_bench PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-Wa,-muse-unaligned-vector-move>)
+    endif()
     if(TN_SANITIZE)
         target_compile_options(tn_bench PRIVATE
             $<$<COMPILE_LANGUAGE:CXX>:-fsanitize=address,undefined -fno-omit-frame-pointer -g>)
