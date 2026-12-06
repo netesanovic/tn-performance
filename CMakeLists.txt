@@ -8,6 +8,7 @@ set(TN_CUDA_STANDARD 20 CACHE STRING "C++ standard of the .cu files (17 or 20; 2
 option(TN_NATIVE "Optimise for the CPU that compiles the code (-march=native)" ON)
 option(TN_SANITIZE "Build with AddressSanitizer and UBSan (Linux)" OFF)
 option(TN_SIMD_TRANSPOSE "ttgt-cpu: transpose 8x8 blocks in AVX-512 registers where the target has AVX-512" ON)
+option(TN_PACK_DIRECT "direct-cpu: copy panels of B (ilj) or C (ijl) into contiguous strips, and transpose C (ilj)" ON)
 
 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 10)
     message(FATAL_ERROR "GCC ${CMAKE_CXX_COMPILER_VERSION} is too old: this code needs C++20, i.e. GCC 10 or newer. "
@@ -36,6 +37,9 @@ add_executable(tn_bench
     src/cpu/direct_cpu.cpp
 )
 target_include_directories(tn_bench PRIVATE src ${CMAKE_CURRENT_BINARY_DIR}/generated)
+if(NOT TN_PACK_DIRECT)
+    target_compile_definitions(tn_bench PRIVATE TN_UNPACKED_DIRECT)
+endif()
 target_link_libraries(tn_bench PRIVATE OpenMP::OpenMP_CXX)
 
 set(TN_EXTRA_FLAGS "")
