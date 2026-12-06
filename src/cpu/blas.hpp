@@ -3,19 +3,19 @@
 
 #include <cblas.h>
 
-#include <climits>
 #include <cstddef>
+#include <limits>
 #include <stdexcept>
 #include <string>
 
-// OpenBLAS uses 32-bit integers for sizes (the LP64 interface).
-using blas_int = int;
+// OpenBLAS's integer type for sizes: 32-bit in the usual LP64 build, 64-bit in an ILP64 build.
+using blas_int = blasint;
 
 inline blas_int to_blas_int(std::size_t n)
 {
-    if (n > static_cast<std::size_t>(INT_MAX))
+    if (n > static_cast<std::size_t>(std::numeric_limits<blas_int>::max()))
     {
-        throw std::length_error("extent too large for the 32-bit BLAS interface");
+        throw std::length_error("extent too large for the BLAS integer type");
     }
     return static_cast<blas_int>(n);
 }
