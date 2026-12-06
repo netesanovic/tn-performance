@@ -162,29 +162,35 @@ std::string gpu_name()
 #endif
 }
 
-void fill_random(double *T, std::size_t n_outer, std::size_t slice, std::uint64_t seed, int threads)
+void fill_random(double *T, std::size_t n_outer, std::size_t slice, std::uint64_t seed, int threads, RowMap map)
 {
     const std::uint64_t seed_hash = mix(seed);
-#pragma omp parallel for schedule(static) num_threads(threads)
-    for (std::size_t o = 0; o < n_outer; ++o)
+#pragma omp parallel num_threads(threads)
     {
-        double *row = T + o * slice;
-        for (std::size_t s = 0; s < slice; ++s)
+        const Range rows = touch_range(n_outer, map, omp_get_num_threads(), omp_get_thread_num());
+        for (std::size_t o = rows.begin; o < rows.end; ++o)
         {
-            row[s] = random_value(seed_hash, o * slice + s);
+            double *row = T + o * slice;
+            for (std::size_t s = 0; s < slice; ++s)
+            {
+                row[s] = random_value(seed_hash, o * slice + s);
+            }
         }
     }
 }
 
-void fill_value(double *T, std::size_t n_outer, std::size_t slice, double value, int threads)
+void fill_value(double *T, std::size_t n_outer, std::size_t slice, double value, int threads, RowMap map)
 {
-#pragma omp parallel for schedule(static) num_threads(threads)
-    for (std::size_t o = 0; o < n_outer; ++o)
+#pragma omp parallel num_threads(threads)
     {
-        double *row = T + o * slice;
-        for (std::size_t s = 0; s < slice; ++s)
+        const Range rows = touch_range(n_outer, map, omp_get_num_threads(), omp_get_thread_num());
+        for (std::size_t o = rows.begin; o < rows.end; ++o)
         {
-            row[s] = value;
+            double *row = T + o * slice;
+            for (std::size_t s = 0; s < slice; ++s)
+            {
+                row[s] = value;
+            }
         }
     }
 }
