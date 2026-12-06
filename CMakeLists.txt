@@ -89,7 +89,7 @@ endif()
 set(TN_CUDA_COMPILER "")
 set(TN_CUDA_FLAGS "")
 if(TN_ENABLE_CUDA)
-    target_sources(tn_bench PRIVATE src/gpu/batched_gpu.cu)
+    target_sources(tn_bench PRIVATE src/gpu/batched_gpu.cu src/gpu/ttgt_gpu.cu)
     # Without an explicit architecture, nvcc compiles for an old default GPU and our kernels would run
     # just-in-time compiled, without any warning.
     if(NOT CMAKE_CUDA_ARCHITECTURES AND NOT DEFINED ENV{CUDAARCHS})
