@@ -40,3 +40,4 @@ export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK}"
 "${BUILD}/tn_bench" --backend baseline --spec ilj --dims 32x32x32x32 --reps 3
 "${BUILD}/tn_bench" --backend batched-cpu --spec ilj --dims 64x64x64x64 --reps 3
 "${BUILD}/tn_bench" --backend ttgt-cpu --spec ilj --dims 64x64x64x64 --reps 3
+"${BUILD}/tn_bench" --backend direct-cpu --spec ilj --dims 64x64x64x64 --reps 3
