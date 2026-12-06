@@ -84,5 +84,7 @@ sbatch slurm/build_verify_cpu.slurm
 
 `slurm/env-cpu.sh` holds the module list and the CMake options for DelftBlue. It uses the `cpu-avx512` module tree,
 whose OpenBLAS uses AVX-512 (the one in the plain `cpu` tree is built for AVX2 only); do not use it on `gpu-v100`.
+`slurm/check_blas.slurm` lists the OpenBLAS modules in both trees and reports each one's threading model and CPU
+code path on the node it runs on; its report (job 1597418) is the evidence for this choice.
 Tested on `compute-p2` (job 1597593, commit `4b35eb8`): builds with GCC 13.4 and CMake 3.31, and `--verify` passes
 with 1 and 8 threads.
