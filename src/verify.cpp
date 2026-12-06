@@ -11,9 +11,12 @@
 
 namespace
 {
-// For inputs uniform in [-1, 1), two correct kernels that sum in different orders (blocking, SIMD partial sums, FMA)
-// differ by at most about 1.5 * u * nl^1.5 in this norm (u = 2^-53). That is below 1e-12 for nl <= 330, so keep
-// every random case at nl <= 330. Typical differences are around 1e-15. A single wrong term is far above 1e-12.
+// Two correct kernels that sum in different orders (blocking, SIMD partial sums, FMA) differ by at most
+// 2 * gamma_nl * rho in this norm, with gamma_nl ~ nl * u (u = 2^-53) and rho = ||(|B| |C|)|| / ||A|| (Higham, ch. 3).
+// For inputs uniform in [-1, 1), rho is about 0.75 * sqrt(nl) on average, so the bound is about 1.5 * u * nl^1.5:
+// below 1e-12 for nl <= 330. That is an expected value, not a guarantee for every seed; for the cases and seeds below
+// the exact bound is at most 8.8e-13. Keep every random case at nl <= 330. Typical differences are around 1e-16 to
+// 1e-15. A single wrong term is far above 1e-12.
 constexpr double tolerance = 1e-12;
 const double not_a_number = std::numeric_limits<double>::quiet_NaN();
 
