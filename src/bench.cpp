@@ -2,6 +2,9 @@
 
 #include "build_info.hpp"
 #include "driver.hpp"
+#if defined(TN_HAVE_BLAS)
+#include "cpu/blas.hpp"
+#endif
 
 #include <algorithm>
 #include <cstdio>
@@ -323,5 +326,10 @@ const char *cuda_flags()
 
 const char *library_info()
 {
-    return "none"; // becomes the BLAS configuration once a BLAS backend exists
+#if defined(TN_HAVE_BLAS)
+    static const std::string description = blas_description();
+    return description.c_str();
+#else
+    return "none";
+#endif
 }
