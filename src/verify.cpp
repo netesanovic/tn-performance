@@ -126,7 +126,8 @@ int run_verify(int threads)
 
     // Random cases, all with nl <= 330 (see the tolerance above). They cover: extents of 1 in every mode, nk = 1 and
     // nl = 1 alone, sizes that leave remainders of 1 to 7 for SIMD widths of 4 and 8, nk >= 32 and nj >= 64 for tiled
-    // kernels, and nl = 300 for kernels that block over l.
+    // kernels, nl = 300 for kernels that block over l, and 3x64x40x48 with every extent a multiple of 8 and at least
+    // 32, so that tiles of 32 split into 8 x 8 blocks without remainder.
     const std::vector<Extents> cases = {
         {.ni = 7, .nj = 5, .nk = 3, .nl = 9},      {.ni = 1, .nj = 1, .nk = 1, .nl = 1},
         {.ni = 1, .nj = 17, .nk = 13, .nl = 5},    {.ni = 33, .nj = 1, .nk = 8, .nl = 3},
@@ -134,6 +135,7 @@ int run_verify(int threads)
         {.ni = 5, .nj = 7, .nk = 9, .nl = 1},      {.ni = 3, .nj = 6, .nk = 10, .nl = 14},
         {.ni = 16, .nj = 31, .nk = 29, .nl = 64},  {.ni = 65, .nj = 33, .nk = 17, .nl = 129},
         {.ni = 3, .nj = 131, .nk = 67, .nl = 70},  {.ni = 2, .nj = 70, .nk = 66, .nl = 300},
+        {.ni = 3, .nj = 64, .nk = 40, .nl = 48},
     };
     // Parallel backends run with one thread and with all threads; some races only show with several threads.
     std::vector<int> thread_counts = {1};
