@@ -46,6 +46,8 @@ struct Timings
 // - run() overwrites A completely and never reads its old contents.
 // - run() does not allocate and does not copy between host and device.
 // - Every OpenMP region states num_threads(...) explicitly.
+// - A kernel that calls BLAS sets the BLAS thread count in its constructor (blas_set_threads): the setting is
+//   global, so otherwise it inherits whatever the previous kernel chose.
 // - GPU kernels use the default stream and do not synchronise inside run(); the driver does that.
 class Kernel
 {
