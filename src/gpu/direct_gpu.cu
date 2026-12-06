@@ -142,6 +142,8 @@ class DirectGpu final : public Kernel
 
         const dim3 block(kTile, kTile, 1);
 
+        ev_start_.record();
+
         if (spec_ == Spec::ilj)
         {
             const unsigned int gx = static_cast<unsigned int>((nj_ + kTile - 1) / kTile);
@@ -163,6 +165,17 @@ class DirectGpu final : public Kernel
         }
 
         TN_CUDA_CHECK(cudaGetLastError());
+        ev_stop_.record();
+        has_run_ = true;
+    }
+
+    // The whole contraction is one kernel, reported as the gemm phase (as direct-cpu does).
+    const Timings &timings() override
+    {
+        timings_.transpose_B = 0.0;
+        timings_.transpose_A = 0.0;
+        timings_.gemm = has_run_ ? tn_gpu::CudaEvent::elapsed_s(ev_start_, ev_stop_) : 0.0;
+        return timings_;
     }
 
   private:
@@ -171,6 +184,9 @@ class DirectGpu final : public Kernel
     std::size_t nj_;
     std::size_t nk_;
     std::size_t nl_;
+    tn_gpu::CudaEvent ev_start_;
+    tn_gpu::CudaEvent ev_stop_;
+    bool has_run_ = false;
 };
 
 } // namespace
