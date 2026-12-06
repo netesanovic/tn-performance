@@ -7,6 +7,7 @@ option(TN_ENABLE_CUDA "Build the GPU track (needs a CUDA toolkit)" OFF)
 set(TN_CUDA_STANDARD 20 CACHE STRING "C++ standard of the .cu files (17 or 20; 20 needs nvcc 12 or newer)")
 option(TN_NATIVE "Optimise for the CPU that compiles the code (-march=native)" ON)
 option(TN_SANITIZE "Build with AddressSanitizer and UBSan (Linux)" OFF)
+option(TN_SIMD_TRANSPOSE "ttgt-cpu: transpose 8x8 blocks in AVX-512 registers where the target has AVX-512" ON)
 
 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 10)
     message(FATAL_ERROR "GCC ${CMAKE_CXX_COMPILER_VERSION} is too old: this code needs C++20, i.e. GCC 10 or newer. "
@@ -68,6 +69,9 @@ if(NOT TN_BLAS STREQUAL "OFF")
     target_include_directories(tn_bench PRIVATE ${TN_CBLAS_INCLUDE})
     target_link_libraries(tn_bench PRIVATE BLAS::BLAS)
     target_compile_definitions(tn_bench PRIVATE TN_HAVE_BLAS)
+    if(NOT TN_SIMD_TRANSPOSE)
+        target_compile_definitions(tn_bench PRIVATE TN_SCALAR_TRANSPOSE)
+    endif()
     message(STATUS "tn_bench: BLAS ${TN_BLAS_LIBRARY}, cblas.h in ${TN_CBLAS_INCLUDE}")
 endif()
 
