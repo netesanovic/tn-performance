@@ -27,6 +27,7 @@ const std::vector<Backend> &backends()
 #if defined(TN_HAVE_CUDA)
         {.name = "batched-gpu", .space = Space::device, .sequential = false, .create = make_batched_gpu},
 	{.name = "ttgt-gpu", .space = Space::device, .sequential = false, .create = make_ttgt_gpu},
+	{.name = "direct-gpu", .space = Space::device, .sequential = false, .create = make_direct_gpu},
 #endif
     };
     return table;
