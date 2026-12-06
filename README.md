@@ -24,7 +24,7 @@ src/
   verify.cpp          --verify
   build_info.hpp.in   template for build information (filled in by CMake)
   cpu/baseline.cpp    sequential reference implementation
-  cpu/direct_cpu.cpp  direct-cpu: register-blocked SIMD kernel on the original layout, no transposes, no BLAS
+  cpu/direct_cpu.cpp  direct-cpu: register-blocked SIMD kernel on the original layout of A and B, no BLAS
   cpu/blas.hpp/.cpp   the only place that knows the BLAS library (OpenBLAS)
   cpu/ttgt_cpu.cpp    ttgt-cpu: blocked OpenMP transposes around one threaded dgemm (needs BLAS)
   cpu/batched_cpu.cpp batched-cpu: rows of A split over threads, single-threaded dgemm per slice block (needs BLAS)
@@ -50,6 +50,7 @@ OMP_NUM_THREADS=8 ./build/tn_bench --backend baseline --spec ilj --dims 64x64x32
 | `TN_CUDA_STANDARD` | `20` | C++ standard of `.cu` files; 20 needs nvcc 12 or newer |
 | `TN_NATIVE` | `ON` | `-march=native`: build on the node type you measure on |
 | `TN_SANITIZE` | `OFF` | AddressSanitizer and UBSan (Linux) |
+| `TN_PACK_DIRECT` | `ON` | `direct-cpu` copies the panels it reads into contiguous strips (C once per run, O(N^2); panels of B of `nl` KiB per thread, which stay in cache up to about `nl` = 1250; beyond that `OFF` moves less data), which avoids cache-set conflicts at power-of-two sizes; `OFF` reads B and C in place |
 | `TN_SIMD_TRANSPOSE` | `ON` | `ttgt-cpu` transposes 8x8 blocks in AVX-512 registers where the CPU has AVX-512; `OFF` forces the scalar loop, to compare both on the same node |
 
 ## Command line
@@ -70,7 +71,7 @@ tn_bench --backend NAME --dims NIxNJxNKxNL [--spec ilj|ijl] [--reps 10] [--warmu
 - A benchmark run writes one CSV row per repetition: build, machine and thread settings, then the time of the kernel
   alone (`total_s`), transfer times for GPU backends and per-phase times. The column `variant` names the code path a
   backend compiled to when it has several (`ttgt-cpu`: `transpose avx512-8x8` or `transpose scalar`; `direct-cpu`:
-  `avx512 6x16` or `generic 6x8`), since `-march=native` alone does not say which one ran. A summary line goes to
+  e.g. `avx512 6x16 packed`), since `-march=native` alone does not say which one ran. A summary line goes to
   stderr.
   The CSV file is opened before the measurement, and an existing file must have the same columns.
 - `flops` counts a multiply-add as 2 operations (`2*ni*nj*nk*nl`). This overstates the minimal count by a factor
