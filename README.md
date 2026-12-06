@@ -25,6 +25,7 @@ src/
   build_info.hpp.in   template for build information (filled in by CMake)
   cpu/baseline.cpp    sequential reference implementation
   cpu/blas.hpp/.cpp   the only place that knows the BLAS library (OpenBLAS)
+  cpu/ttgt_cpu.cpp    ttgt-cpu: blocked OpenMP transposes around one threaded dgemm (needs BLAS)
   cpu/batched_cpu.cpp batched-cpu: rows of A split over threads, single-threaded dgemm per slice block (needs BLAS)
 slurm/                DelftBlue job scripts and module environment
 results/              raw CSV files and SLURM logs (never edited by hand)
@@ -43,7 +44,7 @@ OMP_NUM_THREADS=8 ./build/tn_bench --backend baseline --spec ilj --dims 64x64x32
 
 | CMake option | Default | Meaning |
 |---|---|---|
-| `TN_BLAS` | `OFF` | `OpenBLAS` adds the BLAS-based CPU backends (`batched-cpu`); configuring stops if it is missing |
+| `TN_BLAS` | `OFF` | `OpenBLAS` adds the BLAS-based CPU backends (`ttgt-cpu`, `batched-cpu`); configuring stops if it is missing |
 | `TN_ENABLE_CUDA` | `OFF` | Build the GPU track; also set `-DCMAKE_CUDA_ARCHITECTURES=80` (A100) or `70` (V100S) |
 | `TN_CUDA_STANDARD` | `20` | C++ standard of `.cu` files; 20 needs nvcc 12 or newer |
 | `TN_NATIVE` | `ON` | `-march=native`: build on the node type you measure on |
@@ -74,6 +75,10 @@ tn_bench --backend NAME --dims NIxNJxNKxNL [--spec ilj|ijl] [--reps 10] [--warmu
   spread in row blocks.
 - `batched-cpu` splits the rows of A evenly over the threads, so the threads get equal work for any `ni`, also when
   `ni` is smaller than the thread count (as long as A has at least as many rows as there are threads).
+- `ttgt-cpu` reports its three phases in `transpose_B_s`, `gemm_s` and `transpose_A_s`; for `ijl` both transposes are
+  skipped and report 0. For `ilj` it allocates copies B' and A' of B and A, so it needs twice the memory; they are
+  always first-touched in parallel, also with `--serial-init`. Its `thread_busy_s` holds each thread's time in the two
+  transposes only (empty for `ijl`), because OpenBLAS runs the `dgemm` threads.
 
 ## DelftBlue
 
