@@ -1,0 +1,179 @@
+
+Currently Loaded Modules:
+  1) 2026                             8) gmp/6.3.0-ohaxjlw              (H)
+  2) cpu-avx512                       9) mpfr/4.2.2-ph2v5q3             (H)
+  3) compilers                       10) mpc/1.3.1-ihp4wjl              (H)
+  4) gcc-runtime/11.5.0-dochoxh (H)  11) gcc/13.4.0
+  5) zlib/1.3.2-pcitqua         (H)  12) openblas/0.3.30_threads_openmp
+  6) zstd/1.5.7-kjuyfvy         (H)  13) cmake/3.31.11
+  7) binutils/2.46.0
+
+  Where:
+   H:  Hidden Module
+
+ 
+
+gcc: gcc (Spack GCC) 13.4.0
+cmake: cmake version 3.31.11
+node cmp265.ethernet.delftblue, partition compute-p2, build folder build-compute-p2
+CPU(s):                                  64
+Model name:                              Intel(R) Xeon(R) Gold 6448Y
+Socket(s):                               2
+CPU(s) scaling MHz:                      44%
+NUMA node(s):                            4
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- Looking for sgemm_
+-- Looking for sgemm_ - found
+-- Found BLAS: /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so
+-- tn_bench: BLAS /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so, cblas.h in /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/include
+-- tn_bench: commit 24bf452e0c, flags 'Release: -O3 -DNDEBUG -march=native', CUDA OFF
+-- Configuring done (7.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/ntesanovic/tn-performance/code/build-compute-p2
+[ 30%] Building CXX object CMakeFiles/tn_bench.dir/src/verify.cpp.o
+[ 30%] Building CXX object CMakeFiles/tn_bench.dir/src/bench.cpp.o
+[ 30%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/blas.cpp.o
+[ 40%] Building CXX object CMakeFiles/tn_bench.dir/src/memory.cpp.o
+[ 50%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/baseline.cpp.o
+[ 60%] Building CXX object CMakeFiles/tn_bench.dir/src/backends.cpp.o
+[ 80%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/ttgt_cpu.cpp.o
+[ 80%] Building CXX object CMakeFiles/tn_bench.dir/src/main.cpp.o
+[ 90%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/batched_cpu.cpp.o
+[100%] Linking CXX executable tn_bench
+[100%] Built target tn_bench
+	libgomp.so.1 => /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib64/libgomp.so.1 (0x0000146b5aadd000)
+	libopenblas.so.0 => /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so.0 (0x0000146b5831a000)
+	libstdc++.so.6 => /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib64/libstdc++.so.6 (0x0000146b580b7000)
+git commit:   24bf452e0c
+compiler:     GNU 13.4.0, C++ 202002
+flags:        Release: -O3 -DNDEBUG -march=native
+host:         cmp265
+cpu:          Intel(R) Xeon(R) Gold 6448Y
+threads:      8 (OMP_PLACES=cores, OMP_PROC_BIND=close)
+BLAS:         OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP
+CUDA:         disabled
+backends:     baseline ttgt-cpu batched-cpu
+backend        spec dims           threads  rel. error  result
+baseline       ijl  2x2x2x2 hand         1  exact       PASS
+baseline       ilj  2x2x2x2 hand         1  exact       PASS
+baseline       ijl  2x3x4x5 hand         1  exact       PASS
+baseline       ilj  2x3x4x5 hand         1  exact       PASS
+ttgt-cpu       ilj  7x5x3x9              1  1.15e-16    PASS
+ttgt-cpu       ilj  7x5x3x9              8  1.15e-16    PASS
+batched-cpu    ilj  7x5x3x9              1  1.15e-16    PASS
+batched-cpu    ilj  7x5x3x9              8  1.15e-16    PASS
+ttgt-cpu       ilj  1x1x1x1              1  0           PASS
+ttgt-cpu       ilj  1x1x1x1              8  0           PASS
+batched-cpu    ilj  1x1x1x1              1  0           PASS
+batched-cpu    ilj  1x1x1x1              8  0           PASS
+ttgt-cpu       ilj  1x17x13x5            1  8.18e-17    PASS
+ttgt-cpu       ilj  1x17x13x5            8  8.18e-17    PASS
+batched-cpu    ilj  1x17x13x5            1  8.18e-17    PASS
+batched-cpu    ilj  1x17x13x5            8  8.18e-17    PASS
+ttgt-cpu       ilj  33x1x8x3             1  7.56e-17    PASS
+ttgt-cpu       ilj  33x1x8x3             8  7.56e-17    PASS
+batched-cpu    ilj  33x1x8x3             1  7.56e-17    PASS
+batched-cpu    ilj  33x1x8x3             8  7.56e-17    PASS
+ttgt-cpu       ilj  12x8x1x1             1  0           PASS
+ttgt-cpu       ilj  12x8x1x1             8  0           PASS
+batched-cpu    ilj  12x8x1x1             1  0           PASS
+batched-cpu    ilj  12x8x1x1             8  0           PASS
+ttgt-cpu       ilj  5x7x1x9              1  1.12e-16    PASS
+ttgt-cpu       ilj  5x7x1x9              8  1.12e-16    PASS
+batched-cpu    ilj  5x7x1x9              1  1.12e-16    PASS
+batched-cpu    ilj  5x7x1x9              8  1.12e-16    PASS
+ttgt-cpu       ilj  5x7x9x1              1  0           PASS
+ttgt-cpu       ilj  5x7x9x1              8  0           PASS
+batched-cpu    ilj  5x7x9x1              1  0           PASS
+batched-cpu    ilj  5x7x9x1              8  0           PASS
+ttgt-cpu       ilj  3x6x10x14            1  1.21e-16    PASS
+ttgt-cpu       ilj  3x6x10x14            8  1.21e-16    PASS
+batched-cpu    ilj  3x6x10x14            1  1.21e-16    PASS
+batched-cpu    ilj  3x6x10x14            8  1.21e-16    PASS
+ttgt-cpu       ilj  16x31x29x64          1  2.12e-16    PASS
+ttgt-cpu       ilj  16x31x29x64          8  2.12e-16    PASS
+batched-cpu    ilj  16x31x29x64          1  2.12e-16    PASS
+batched-cpu    ilj  16x31x29x64          8  2.12e-16    PASS
+ttgt-cpu       ilj  65x33x17x129         1  2.58e-16    PASS
+ttgt-cpu       ilj  65x33x17x129         8  2.58e-16    PASS
+batched-cpu    ilj  65x33x17x129         1  2.58e-16    PASS
+batched-cpu    ilj  65x33x17x129         8  2.58e-16    PASS
+ttgt-cpu       ilj  3x131x67x70          1  2.24e-16    PASS
+ttgt-cpu       ilj  3x131x67x70          8  2.24e-16    PASS
+batched-cpu    ilj  3x131x67x70          1  2.24e-16    PASS
+batched-cpu    ilj  3x131x67x70          8  2.24e-16    PASS
+ttgt-cpu       ilj  2x70x66x300          1  3.22e-16    PASS
+ttgt-cpu       ilj  2x70x66x300          8  3.22e-16    PASS
+batched-cpu    ilj  2x70x66x300          1  3.22e-16    PASS
+batched-cpu    ilj  2x70x66x300          8  3.22e-16    PASS
+ttgt-cpu       ijl  7x5x3x9              1  1.24e-16    PASS
+ttgt-cpu       ijl  7x5x3x9              8  1.24e-16    PASS
+batched-cpu    ijl  7x5x3x9              1  1.24e-16    PASS
+batched-cpu    ijl  7x5x3x9              8  1.24e-16    PASS
+ttgt-cpu       ijl  1x1x1x1              1  0           PASS
+ttgt-cpu       ijl  1x1x1x1              8  0           PASS
+batched-cpu    ijl  1x1x1x1              1  0           PASS
+batched-cpu    ijl  1x1x1x1              8  0           PASS
+ttgt-cpu       ijl  1x17x13x5            1  1e-16       PASS
+ttgt-cpu       ijl  1x17x13x5            8  1e-16       PASS
+batched-cpu    ijl  1x17x13x5            1  1e-16       PASS
+batched-cpu    ijl  1x17x13x5            8  1e-16       PASS
+ttgt-cpu       ijl  33x1x8x3             1  5.01e-17    PASS
+ttgt-cpu       ijl  33x1x8x3             8  5.01e-17    PASS
+batched-cpu    ijl  33x1x8x3             1  5.01e-17    PASS
+batched-cpu    ijl  33x1x8x3             8  5.01e-17    PASS
+ttgt-cpu       ijl  12x8x1x1             1  0           PASS
+ttgt-cpu       ijl  12x8x1x1             8  0           PASS
+batched-cpu    ijl  12x8x1x1             1  0           PASS
+batched-cpu    ijl  12x8x1x1             8  0           PASS
+ttgt-cpu       ijl  5x7x1x9              1  8.92e-17    PASS
+ttgt-cpu       ijl  5x7x1x9              8  8.92e-17    PASS
+batched-cpu    ijl  5x7x1x9              1  8.92e-17    PASS
+batched-cpu    ijl  5x7x1x9              8  8.92e-17    PASS
+ttgt-cpu       ijl  5x7x9x1              1  0           PASS
+ttgt-cpu       ijl  5x7x9x1              8  0           PASS
+batched-cpu    ijl  5x7x9x1              1  0           PASS
+batched-cpu    ijl  5x7x9x1              8  0           PASS
+ttgt-cpu       ijl  3x6x10x14            1  1.46e-16    PASS
+ttgt-cpu       ijl  3x6x10x14            8  1.46e-16    PASS
+batched-cpu    ijl  3x6x10x14            1  1.46e-16    PASS
+batched-cpu    ijl  3x6x10x14            8  1.46e-16    PASS
+ttgt-cpu       ijl  16x31x29x64          1  2.16e-16    PASS
+ttgt-cpu       ijl  16x31x29x64          8  2.16e-16    PASS
+batched-cpu    ijl  16x31x29x64          1  2.16e-16    PASS
+batched-cpu    ijl  16x31x29x64          8  2.16e-16    PASS
+ttgt-cpu       ijl  65x33x17x129         1  2.56e-16    PASS
+ttgt-cpu       ijl  65x33x17x129         8  2.56e-16    PASS
+batched-cpu    ijl  65x33x17x129         1  2.68e-16    PASS
+batched-cpu    ijl  65x33x17x129         8  2.68e-16    PASS
+ttgt-cpu       ijl  3x131x67x70          1  2.22e-16    PASS
+ttgt-cpu       ijl  3x131x67x70          8  2.22e-16    PASS
+batched-cpu    ijl  3x131x67x70          1  2.27e-16    PASS
+batched-cpu    ijl  3x131x67x70          8  2.28e-16    PASS
+ttgt-cpu       ijl  2x70x66x300          1  3.13e-16    PASS
+ttgt-cpu       ijl  2x70x66x300          8  3.13e-16    PASS
+batched-cpu    ijl  2x70x66x300          1  3.13e-16    PASS
+batched-cpu    ijl  2x70x66x300          8  3.31e-16    PASS
+verify: 100 passed, 0 failed, 0 skipped (tolerance 1e-12)
+host,partition,job_id,git_commit,compiler,flags,modules,library,device,source,backend,case,dims,threads,places,bind,serial_init,seed,warmup,rep,flops,total_s,upload_s,download_s,transpose_B_s,gemm_s,transpose_A_s,thread_busy_s
+cmp265,compute-p2,1598389,24bf452e0c,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,baseline,ilj,32x32x32x32,1,cores,close,0,1,2,0,2097152,0.000474941917,,,0,0,0,
+cmp265,compute-p2,1598389,24bf452e0c,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,baseline,ilj,32x32x32x32,1,cores,close,0,1,2,1,2097152,0.000473096967,,,0,0,0,
+cmp265,compute-p2,1598389,24bf452e0c,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,baseline,ilj,32x32x32x32,1,cores,close,0,1,2,2,2097152,0.000475286972,,,0,0,0,
+baseline ilj 32x32x32x32 threads=1: median 0.000474942 s, 4.416 GFlop/s over 3 reps
+host,partition,job_id,git_commit,compiler,flags,modules,library,device,source,backend,case,dims,threads,places,bind,serial_init,seed,warmup,rep,flops,total_s,upload_s,download_s,transpose_B_s,gemm_s,transpose_A_s,thread_busy_s
+cmp265,compute-p2,1598389,24bf452e0c,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,batched-cpu,ilj,64x64x64x64,8,cores,close,0,1,2,0,33554432,8.56728293e-05,,,0,8.51580407e-05,0,7.97468238e-05;8.27170443e-05;6.43909443e-05;7.86641613e-05;7.31709879e-05;7.78560061e-05;7.15241767e-05;5.38569875e-05
+cmp265,compute-p2,1598389,24bf452e0c,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,batched-cpu,ilj,64x64x64x64,8,cores,close,0,1,2,1,33554432,8.17961991e-05,,,0,8.16620886e-05,0,6.52691815e-05;8.00988637e-05;5.52071724e-05;5.56749292e-05;7.19570089e-05;7.99680129e-05;7.16510694e-05;5.55519946e-05
+cmp265,compute-p2,1598389,24bf452e0c,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,batched-cpu,ilj,64x64x64x64,8,cores,close,0,1,2,2,33554432,7.31570181e-05,,,0,7.30690081e-05,0,5.52730635e-05;5.41349873e-05;5.54199796e-05;5.53678256e-05;7.16329087e-05;6.4878026e-05;7.15421047e-05;5.55689912e-05
+batched-cpu ilj 64x64x64x64 threads=8: median 8.17962e-05 s, 410.220 GFlop/s over 3 reps
+host,partition,job_id,git_commit,compiler,flags,modules,library,device,source,backend,case,dims,threads,places,bind,serial_init,seed,warmup,rep,flops,total_s,upload_s,download_s,transpose_B_s,gemm_s,transpose_A_s,thread_busy_s
+cmp265,compute-p2,1598389,24bf452e0c,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,ttgt-cpu,ilj,64x64x64x64,8,cores,close,0,1,2,0,33554432,0.00025361497,,,2.47529242e-05,0.000200184993,2.85210554e-05,5.05920034e-05;3.76820099e-05;3.77199613e-05;3.73709481e-05;3.72908544e-05;3.78252007e-05;3.86871397e-05;3.74820083e-05
+cmp265,compute-p2,1598389,24bf452e0c,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,ttgt-cpu,ilj,64x64x64x64,8,cores,close,0,1,2,1,33554432,0.000229035039,,,2.21468508e-05,0.000177797163,2.89389864e-05,4.83628828e-05;3.76380049e-05;3.81870195e-05;3.7499005e-05;3.74689698e-05;3.75909731e-05;3.86198517e-05;3.73679213e-05
+cmp265,compute-p2,1598389,24bf452e0c,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,ttgt-cpu,ilj,64x64x64x64,8,cores,close,0,1,2,2,33554432,0.000228371006,,,2.19959766e-05,0.000177334063,2.88549345e-05,4.8154965e-05;3.87188047e-05;3.77031974e-05;3.73122748e-05;3.77318356e-05;3.79208941e-05;3.86736356e-05;3.72431241e-05
+ttgt-cpu ilj 64x64x64x64 threads=8: median 0.000229035 s, 146.503 GFlop/s over 3 reps
