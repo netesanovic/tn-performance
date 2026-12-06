@@ -24,8 +24,11 @@ BUILD="build-${SLURM_JOB_PARTITION}"
 echo "node $(hostname), partition ${SLURM_JOB_PARTITION}, build folder ${BUILD}"
 lscpu | grep -E '^(Model name|CPU\(s\)|Socket\(s\)|NUMA node\(s\))' || true
 
-cmake -S . -B "${BUILD}" -DCMAKE_BUILD_TYPE=Release ${TN_CMAKE_OPTIONS}
+# --fresh: forget cached compiler and library paths, so a change in env-cpu.sh always takes effect.
+cmake --fresh -S . -B "${BUILD}" -DCMAKE_BUILD_TYPE=Release ${TN_CMAKE_OPTIONS}
 cmake --build "${BUILD}" -j "${SLURM_CPUS_PER_TASK}"
+# The runtime libraries actually loaded: libgomp and libstdc++ should come from GCC 13.4, like OpenBLAS's.
+ldd "${BUILD}/tn_bench" | grep -E 'gomp|stdc\+\+|openblas' || true
 
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK}"
 "${BUILD}/tn_bench" --info
