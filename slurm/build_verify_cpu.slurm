@@ -29,6 +29,8 @@ cmake --fresh -S . -B "${BUILD}" -DCMAKE_BUILD_TYPE=Release ${TN_CMAKE_OPTIONS}
 cmake --build "${BUILD}" -j "${SLURM_CPUS_PER_TASK}"
 # The runtime libraries actually loaded: libgomp and libstdc++ should come from GCC 13.4, like OpenBLAS's.
 ldd "${BUILD}/tn_bench" | grep -E 'gomp|stdc\+\+|openblas' || true
+# ttgt-cpu's AVX-512 transpose is compiled in if the binary contains vshuff64x2 (0 means the scalar transpose).
+echo "AVX-512 transpose instructions (vshuff64x2): $(objdump -d "${BUILD}/tn_bench" | grep -c vshuff64x2 || true)"
 
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK}"
 "${BUILD}/tn_bench" --info
