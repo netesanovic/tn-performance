@@ -1,0 +1,96 @@
+node cmp301.ethernet.delftblue, partition compute-p2, job 1597418
+Model name:                              Intel(R) Xeon(R) Gold 6448Y
+CPU supports AVX-512: yes
+
+=== module spider openblas, in tree 'cpu'
+
+----------------------------------------------------------------------------
+  openblas:
+----------------------------------------------------------------------------
+     Versions:
+        openblas/0.3.28_threads_none
+        openblas/0.3.28_threads_openmp
+        openblas/0.3.30_threads_none
+        openblas/0.3.30_threads_openmp
+
+----------------------------------------------------------------------------
+  For detailed information about a specific "openblas" package (including how to load the modules) use the module's full name.
+  Note that names that have a trailing (E) are extensions provided by other modules.
+  For example:
+
+     $ module spider openblas/0.3.30_threads_openmp
+----------------------------------------------------------------------------
+
+ 
+
+
+=== module tree 'cpu', module 'openblas/0.3.30_threads_none'
+library:  /apps/2026/cpu/software/linux-x86_64_v3/openblas-0.3.30-tqhvug2o72gikbrjii6bb6w2r4yqih4w/lib/libopenblas.so
+gcc:      gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)
+config:   OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_LOCKING Haswell SINGLE_THREADED
+core:     Haswell
+parallel: 0 (0 = sequential, 1 = pthreads, 2 = OpenMP)
+threads:  1
+linked:
+	libopenblas.so.0 => /apps/2026/cpu/software/linux-x86_64_v3/openblas-0.3.30-tqhvug2o72gikbrjii6bb6w2r4yqih4w/lib/libopenblas.so.0 (0x0000152613c00000)
+
+=== module tree 'cpu', module 'openblas/0.3.30_threads_openmp'
+library:  /apps/2026/cpu/software/linux-x86_64_v3/openblas-0.3.30-r245xpxo4r53vlbb6466itc623hfvm3z/lib/libopenblas.so
+gcc:      gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)
+config:   OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING Haswell MAX_THREADS=512
+core:     Haswell
+parallel: 2 (0 = sequential, 1 = pthreads, 2 = OpenMP)
+threads:  4
+linked:
+	libopenblas.so.0 => /apps/2026/cpu/software/linux-x86_64_v3/openblas-0.3.30-r245xpxo4r53vlbb6466itc623hfvm3z/lib/libopenblas.so.0 (0x0000154641b49000)
+	libgomp.so.1 => /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib64/libgomp.so.1 (0x0000154641a13000)
+
+=== module spider openblas, in tree 'cpu-avx512'
+
+----------------------------------------------------------------------------
+  openblas:
+----------------------------------------------------------------------------
+     Versions:
+        openblas/0.3.28_threads_none
+        openblas/0.3.28_threads_openmp
+        openblas/0.3.30_threads_none
+        openblas/0.3.30_threads_openmp
+
+----------------------------------------------------------------------------
+  For detailed information about a specific "openblas" package (including how to load the modules) use the module's full name.
+  Note that names that have a trailing (E) are extensions provided by other modules.
+  For example:
+
+     $ module spider openblas/0.3.30_threads_openmp
+----------------------------------------------------------------------------
+
+ 
+
+
+=== module tree 'cpu-avx512', module 'openblas/0.3.30_threads_none'
+library:  /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-ooow3cux3noxw44exuxpduscxydgjoij/lib/libopenblas.so
+gcc:      gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)
+config:   OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_LOCKING SapphireRapids SINGLE_THREADED
+core:     SapphireRapids
+parallel: 0 (0 = sequential, 1 = pthreads, 2 = OpenMP)
+threads:  1
+linked:
+	libopenblas.so.0 => /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-ooow3cux3noxw44exuxpduscxydgjoij/lib/libopenblas.so.0 (0x000014d8099ed000)
+
+=== module tree 'cpu-avx512', module 'openblas/0.3.30_threads_openmp'
+library:  /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so
+gcc:      gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)
+config:   OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512
+core:     SapphireRapids
+parallel: 2 (0 = sequential, 1 = pthreads, 2 = OpenMP)
+threads:  4
+linked:
+	libopenblas.so.0 => /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so.0 (0x0000147e418e3000)
+	libgomp.so.1 => /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib64/libgomp.so.1 (0x0000147e4188a000)
+
+How to read this:
+  parallel = 2 (OpenMP)      wanted; a pthreads build (1) combined with OMP_PROC_BIND/OMP_PLACES can halve dgemm speed
+  core = SapphireRapids, SkylakeX or CooperLake on Intel nodes: AVX-512 is used
+  core = Haswell or Zen      AVX2 only: dgemm does not use the full vector width of an AVX-512 node
+  config contains DYNAMIC_ARCH: the code path is chosen for the CPU at run time
+  linked: libgomp should appear for an OpenMP build
