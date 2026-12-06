@@ -24,6 +24,8 @@ src/
   verify.cpp          --verify
   build_info.hpp.in   template for build information (filled in by CMake)
   cpu/baseline.cpp    sequential reference implementation
+  cpu/blas.hpp/.cpp   the only place that knows the BLAS library (OpenBLAS)
+  cpu/batched_cpu.cpp batched-cpu: parallel over i, one single-threaded dgemm per slice (needs BLAS)
 slurm/                DelftBlue job scripts and module environment
 results/              raw CSV files and SLURM logs (never edited by hand)
 ```
@@ -41,6 +43,7 @@ OMP_NUM_THREADS=8 ./build/tn_bench --backend baseline --spec ilj --dims 64x64x32
 
 | CMake option | Default | Meaning |
 |---|---|---|
+| `TN_BLAS` | `OFF` | `OpenBLAS` adds the BLAS-based CPU backends (`batched-cpu`); configuring stops if it is missing |
 | `TN_ENABLE_CUDA` | `OFF` | Build the GPU track; also set `-DCMAKE_CUDA_ARCHITECTURES=80` (A100) or `70` (V100S) |
 | `TN_CUDA_STANDARD` | `20` | C++ standard of `.cu` files; 20 needs nvcc 12 or newer |
 | `TN_NATIVE` | `ON` | `-march=native`: build on the node type you measure on |
@@ -77,5 +80,6 @@ Submit jobs from this folder. Each partition gets its own build folder (`build-<
 sbatch slurm/build_verify_cpu.slurm
 ```
 
-`slurm/env-cpu.sh` holds the module list. **Not yet tested on DelftBlue:** the CMake and GCC modules still have to be
-added there (see the comment in that file).
+`slurm/env-cpu.sh` holds the module list and the CMake options for DelftBlue. It uses the `cpu-avx512` module tree,
+whose OpenBLAS uses AVX-512 (the one in the plain `cpu` tree is built for AVX2 only); do not use it on `gpu-v100`.
+**Not yet tested on DelftBlue:** the GCC 13.4 and CMake modules in that file.
