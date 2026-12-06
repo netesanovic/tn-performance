@@ -17,6 +17,9 @@ const std::vector<Backend> &backends()
     static const std::vector<Backend> table = {
         // ---- CPU track ----
         {.name = "baseline", .space = Space::host, .sequential = true, .create = make_baseline},
+#if defined(TN_HAVE_BLAS)
+        {.name = "batched-cpu", .space = Space::host, .sequential = false, .create = make_batched_cpu},
+#endif
         // ---- GPU track ----
     };
     return table;

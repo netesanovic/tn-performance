@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
 project(tn_performance LANGUAGES CXX)
 
+set(TN_BLAS "OFF" CACHE STRING "CPU BLAS library for the BLAS-based CPU backends: OFF or OpenBLAS")
+set_property(CACHE TN_BLAS PROPERTY STRINGS OFF OpenBLAS)
 option(TN_ENABLE_CUDA "Build the GPU track (needs a CUDA toolkit)" OFF)
 set(TN_CUDA_STANDARD 20 CACHE STRING "C++ standard of the .cu files (17 or 20; 20 needs nvcc 12 or newer)")
 option(TN_NATIVE "Optimise for the CPU that compiles the code (-march=native)" ON)
@@ -49,7 +51,25 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     endif()
 endif()
 
-# ---- CPU track: add BLAS-based kernels here ----
+# ---- CPU track: BLAS-based kernels ----
+# Off by default, so a laptop without BLAS can build. Requested but missing: configuring stops (no silent fallback).
+if(NOT TN_BLAS STREQUAL "OFF")
+    if(NOT TN_BLAS STREQUAL "OpenBLAS")
+        message(FATAL_ERROR "TN_BLAS must be OFF or OpenBLAS, not '${TN_BLAS}'")
+    endif()
+    set(BLA_VENDOR OpenBLAS)
+    find_package(BLAS REQUIRED)
+    # Prefer the cblas.h next to the library we link; blas.cpp checks that it is OpenBLAS's.
+    list(GET BLAS_LIBRARIES 0 TN_BLAS_LIBRARY)
+    get_filename_component(TN_BLAS_PREFIX "${TN_BLAS_LIBRARY}" DIRECTORY)
+    get_filename_component(TN_BLAS_PREFIX "${TN_BLAS_PREFIX}" DIRECTORY)
+    find_path(TN_CBLAS_INCLUDE cblas.h HINTS "${TN_BLAS_PREFIX}/include" PATH_SUFFIXES openblas REQUIRED)
+    target_sources(tn_bench PRIVATE src/cpu/blas.cpp src/cpu/batched_cpu.cpp)
+    target_include_directories(tn_bench PRIVATE ${TN_CBLAS_INCLUDE})
+    target_link_libraries(tn_bench PRIVATE BLAS::BLAS)
+    target_compile_definitions(tn_bench PRIVATE TN_HAVE_BLAS)
+    message(STATUS "tn_bench: BLAS ${TN_BLAS_LIBRARY}, cblas.h in ${TN_CBLAS_INCLUDE}")
+endif()
 
 # ---- GPU track (not tested yet) ----
 set(TN_CUDA_COMPILER "")
