@@ -112,14 +112,18 @@ likwid_ceilings()
 (
     local csv="results/ceil-cpu-${SLURM_JOB_PARTITION:-local}-${SLURM_JOB_ID:-dryrun}.csv" reps=5 failed=0
     local commit kernels per_domain=16 p kernel
-    # likwid is not in the normal software stack; loaded as in the course script MPI_PDE_solver/node_speed.slurm.
+    # likwid is not in the normal software stack; loaded as in the course script MPI_PDE_solver/node_speed.slurm, plus
+    # the lua module: likwid-bench needs its liblua.so.5.3, and the likwid scripts (likwid-topology, likwid-perfctr)
+    # name a Lua interpreter that does not exist on DelftBlue, so they are started with the module's lua
+    # (probe job 1635176 and a login-node test, 8 December).
     # Called in an if, so errexit is off in here: every step is checked.
     if [ "${DRYRUN:-0}" != 1 ]; then
         module purge && module load 2026 cpu && module load compilers gcc/13.4.0 &&
             module use /projects/unsupported/spack2026-cpu/share/spack/lmod/linux-almalinux9-x86_64/gcc/13.4.0/ &&
-            module load likwid || { echo "ERROR: likwid not loadable (plan N8)" >&2; return 1; }
+            module load lua/5.3.6 && module load likwid ||
+            { echo "ERROR: likwid not loadable (plan N8)" >&2; return 1; }
         module list 2>&1
-        likwid-topology || { echo "ERROR: likwid-topology failed" >&2; return 1; }
+        lua "$(command -v likwid-topology)" || { echo "ERROR: likwid-topology failed" >&2; return 1; }
         kernels=$(likwid-bench -a | awk '{ print $1 }')
         [ -n "${kernels}" ] || { echo "ERROR: likwid-bench -a lists no kernels" >&2; return 1; }
         echo "host,partition,job_id,git_commit,tool,kernel,threads,workgroups,rep,value,unit" > "${csv}"
