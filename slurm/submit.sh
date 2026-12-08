@@ -1,26 +1,58 @@
 #!/bin/bash
-# Submits one benchmark experiment with its job name and time limit. Run from the code/ folder on DelftBlue:
+# Submits one or more benchmark experiments as one job, with its job name and time limit. Run from code/ on DelftBlue:
 #   slurm/submit.sh e1                                    E1 on compute-p2
-#   slurm/submit.sh g1 --dependency=afterok:1600000      extra options go to sbatch
-# Experiments (benchmark plan, section 3): e0 ceilings; e1-e7 CPU sweeps; g0-g2 GPU sweeps. The time limits are the
-# plan's requests, about twice its estimates.
+#   slurm/submit.sh e2 e3 e4                              E2, E3, E4 in one job on one node, in this order
+#   slurm/submit.sh cpu-all                               e0 e1 e3 e2 e4 e5 e7 e6 (priority order)
+#   slurm/submit.sh gpu-all                               g0 g1 g2
+#   slurm/submit.sh g1 --dependency=afterok:1600000      options after the experiments go to sbatch
+# Experiments (benchmark plan, section 3): e0 ceilings and e1-e7 sweeps (slurm/sweep_cpu.slurm);
+# g0-g2 (slurm/sweep_gpu.slurm). An experiment may appear only once per job.
+# CPU and GPU experiments cannot share a job. The time limit is the sum of the plan's requests (about twice its
+# estimates); the job name is tn-<experiments>, e.g. tn-e2-e3-e4, so the log is results/tn-e2-e3-e4-<job>.out.
 set -eo pipefail
 [ -f CMakeLists.txt ] || { echo "Run this from the code/ folder." >&2; exit 1; }
-EXP="${1:?usage: slurm/submit.sh e0|e1|...|e7|g0|g1|g2 [sbatch options]}"
-shift
 
-case "${EXP}" in
-    e0) exec sbatch --job-name=tn-e0 --time=01:00:00 "$@" slurm/ceilings_cpu.slurm ;;
-    e1) TIME=01:15:00 ;;
-    e2) TIME=01:30:00 ;;
-    e3) TIME=01:15:00 ;;
-    e4) TIME=00:45:00 ;;
-    e5) TIME=00:30:00 ;;
-    e6) TIME=00:30:00 ;;
-    e7) TIME=00:45:00 ;;
-    g0) exec sbatch --job-name=tn-g0 --time=00:20:00 "$@" slurm/sweep_gpu.slurm g0 ;;
-    g1) exec sbatch --job-name=tn-g1 --time=00:40:00 "$@" slurm/sweep_gpu.slurm g1 ;;
-    g2) exec sbatch --job-name=tn-g2 --time=01:00:00 "$@" slurm/sweep_gpu.slurm g2 ;;
-    *) echo "unknown experiment '${EXP}'" >&2; exit 1 ;;
-esac
-exec sbatch --job-name="tn-${EXP}" --time="${TIME}" "$@" slurm/sweep_cpu.slurm "${EXP}"
+# Time limit per experiment, in minutes.
+minutes()
+{
+    case "$1" in
+        e0) echo 60 ;; e1) echo 75 ;; e2) echo 90 ;; e3) echo 75 ;; e4) echo 45 ;; e5) echo 30 ;; e6) echo 30 ;;
+        e7) echo 45 ;; g0) echo 20 ;; g1) echo 40 ;; g2) echo 60 ;;
+        *) return 1 ;;
+    esac
+}
+
+exps=()
+while [ $# -gt 0 ] && [ "${1#-}" = "$1" ]; do
+    case "$1" in
+        cpu-all) exps+=(e0 e1 e3 e2 e4 e5 e7 e6) ;;
+        gpu-all) exps+=(g0 g1 g2) ;;
+        *) exps+=("$1") ;;
+    esac
+    shift
+done
+if [ ${#exps[@]} = 0 ]; then
+    echo "usage: slurm/submit.sh EXP... [sbatch options]  (e0..e7, g0..g2, cpu-all, gpu-all)" >&2
+    exit 1
+fi
+
+total=0
+script=""
+seen=" "
+for exp in "${exps[@]}"; do
+    m=$(minutes "${exp}") || { echo "unknown experiment '${exp}'" >&2; exit 1; }
+    case "${seen}" in *" ${exp} "*) echo "experiment '${exp}' given twice" >&2; exit 1 ;; esac
+    seen="${seen}${exp} "
+    total=$((total + m))
+    case "${exp}" in e*) s=slurm/sweep_cpu.slurm ;; g*) s=slurm/sweep_gpu.slurm ;; esac
+    if [ -n "${script}" ] && [ "${script}" != "${s}" ]; then
+        echo "CPU (e*) and GPU (g*) experiments need separate jobs" >&2
+        exit 1
+    fi
+    script="${s}"
+done
+name="tn-$(IFS=-; echo "${exps[*]}")"
+time=$(printf '%02d:%02d:00' $((total / 60)) $((total % 60)))
+
+echo "sbatch --job-name=${name} --time=${time} $* ${script} ${exps[*]}"
+exec sbatch --job-name="${name}" --time="${time}" "$@" "${script}" "${exps[@]}"
