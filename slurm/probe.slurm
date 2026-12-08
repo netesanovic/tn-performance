@@ -32,8 +32,11 @@ module purge
 module load 2026 cpu
 module load compilers gcc/13.4.0
 module use /projects/unsupported/spack2026-cpu/share/spack/lmod/linux-almalinux9-x86_64/gcc/13.4.0/
-if module load likwid; then
-    likwid-topology
+# The lua module: likwid-bench needs its liblua.so.5.3, and the likwid scripts name a Lua interpreter that does not
+# exist on DelftBlue, so they are started with the module's lua (job 1635176 and a login-node test, 8 December).
+if module load lua/5.3.6 && module load likwid; then
+    likwid-perfctr() { lua "$(command -v likwid-perfctr)" "$@"; }
+    lua "$(command -v likwid-topology)"
     section "likwid-bench kernels (likwid-bench -a)"
     likwid-bench -a
     section "hardware counter access (likwid-perfctr)"
