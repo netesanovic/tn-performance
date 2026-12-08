@@ -1,0 +1,94 @@
+
+=== node cmp220.ethernet.delftblue, partition compute-p2, job 1635176
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  64
+On-line CPU(s) list:                     0-63
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) Gold 6448Y
+CPU family:                              6
+Model:                                   143
+Thread(s) per core:                      1
+Core(s) per socket:                      32
+Socket(s):                               2
+Stepping:                                8
+CPU(s) scaling MHz:                      55%
+CPU max MHz:                             4100.0000
+CPU min MHz:                             800.0000
+BogoMIPS:                                4200.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 intel_ppin cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect user_shstk avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts hwp hwp_act_window hwp_epp hwp_pkg_req hfi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm md_clear serialize tsxldtrk pconfig arch_lbr ibt amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+L1d cache:                               3 MiB (64 instances)
+L1i cache:                               2 MiB (64 instances)
+L2 cache:                                128 MiB (64 instances)
+L3 cache:                                120 MiB (2 instances)
+NUMA node(s):                            4
+NUMA node0 CPU(s):                       0-15
+NUMA node1 CPU(s):                       16-31
+NUMA node2 CPU(s):                       32-47
+NUMA node3 CPU(s):                       48-63
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Vulnerable
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+
+=== caches (lscpu -C)
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL  SETS PHY-LINE COHERENCY-SIZE
+L1d       48K       3M   12 Data            1    64        1             64
+L1i       32K       2M    8 Instruction     1    64        1             64
+L2         2M     128M   16 Unified         2  2048        1             64
+L3        60M     120M   15 Unified         3 65536        1             64
+
+=== NUMA (numactl -H)
+available: 4 nodes (0-3)
+node 0 cpus: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+node 0 size: 64157 MB
+node 0 free: 50261 MB
+node 1 cpus: 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+node 1 size: 64462 MB
+node 1 free: 21753 MB
+node 2 cpus: 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
+node 2 size: 64507 MB
+node 2 free: 36545 MB
+node 3 cpus: 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
+node 3 size: 64502 MB
+node 3 free: 48051 MB
+node distances:
+node     0    1    2    3 
+   0:   10   12   21   21 
+   1:   12   10   21   21 
+   2:   21   21   10   12 
+   3:   21   21   12   10 
+
+=== core numbering: CPU,CORE,SOCKET,NODE (close binding fills domain 0 first if cores 0-15 are in node 0)
+node 0: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+node 1: 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+node 2: 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
+node 3: 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
+
+=== likwid, loaded as in the course script MPI_PDE_solver/node_speed.slurm
+/var/spool/slurmd/job1635176/slurm_script: /projects/unsupported/spack2026-cpu/opt/spack/linux-cascadelake/likwid-5.5.1-zslceg72vtpibplzfmpdte5rhybmcrcx/bin/likwid-topology: /apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-ns4mdbkht23jmfj7yrypysof2na2b7ce/bin/lua: bad interpreter: No such file or directory
+
+=== likwid-bench kernels (likwid-bench -a)
+likwid-bench: error while loading shared libraries: liblua.so.5.3: cannot open shared object file: No such file or directory
+
+=== hardware counter access (likwid-perfctr)
+/var/spool/slurmd/job1635176/slurm_script: /projects/unsupported/spack2026-cpu/opt/spack/linux-cascadelake/likwid-5.5.1-zslceg72vtpibplzfmpdte5rhybmcrcx/bin/likwid-perfctr: /apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-ns4mdbkht23jmfj7yrypysof2na2b7ce/bin/lua: bad interpreter: No such file or directory
+/var/spool/slurmd/job1635176/slurm_script: /projects/unsupported/spack2026-cpu/opt/spack/linux-cascadelake/likwid-5.5.1-zslceg72vtpibplzfmpdte5rhybmcrcx/bin/likwid-perfctr: /apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-ns4mdbkht23jmfj7yrypysof2na2b7ce/bin/lua: bad interpreter: No such file or directory
+/var/spool/slurmd/job1635176/slurm_script: /projects/unsupported/spack2026-cpu/opt/spack/linux-cascadelake/likwid-5.5.1-zslceg72vtpibplzfmpdte5rhybmcrcx/bin/likwid-perfctr: /apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-ns4mdbkht23jmfj7yrypysof2na2b7ce/bin/lua: bad interpreter: No such file or directory
+RESULT: counters not readable on core 32; E8 is probably not possible (check the message above)
