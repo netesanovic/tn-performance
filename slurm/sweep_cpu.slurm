@@ -9,6 +9,7 @@
 #   slurm/submit.sh cpu-all                e0 e1 e3 e2 e4 e5 e7 e6 (priority order: a time-out cuts the least important)
 #   by hand:  sbatch --job-name=tn-e1 --time=01:15:00 slurm/sweep_cpu.slurm e1
 #   DRYRUN=1 bash slurm/sweep_cpu.slurm e0 e1    (laptop: print the calls, run nothing)
+# --exclusive needs --mem=0 (all of the node's memory) on DelftBlue; sbatch refuses a smaller request.
 # Results: results/<exp>-compute-p2-<job>.csv per experiment (one row per repetition), for e0 also
 # results/ceil-cpu-compute-p2-<job>.csv (likwid), and the log results/<job name>-<job>.out.
 #   e0  roofline ceilings: dgemm rate with tn_bench; bandwidth, cache bandwidth and FMA peak with likwid-bench
@@ -26,7 +27,7 @@
 #SBATCH --exclusive
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=64
-#SBATCH --mem=100G
+#SBATCH --mem=0
 #SBATCH --output=results/%x-%j.out
 
 set -eo pipefail
