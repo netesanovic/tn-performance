@@ -1,0 +1,156 @@
+
+Currently Loaded Modules:
+  1) 2026                             8) binutils/2.46.0
+  2) gpu                              9) gmp/6.3.0-ohaxjlw  (H)
+  3) compilers                       10) mpfr/4.2.2-ph2v5q3 (H)
+  4) cuda/12.9                       11) mpc/1.3.1-ihp4wjl  (H)
+  5) gcc-runtime/11.5.0-dochoxh (H)  12) gcc/13.4.0
+  6) zlib/1.3.2-pcitqua         (H)  13) cmake/3.31.11
+  7) zstd/1.5.7-kjuyfvy         (H)
+
+  Where:
+   H:  Hidden Module
+
+ 
+
+gcc: g++ (Spack GCC) 13.4.0
+nvcc: Build cuda_12.9.r12.9/compiler.36037853_0
+cmake: cmake version 3.31.11
+node gpu020.ethernet.delftblue, partition gpu-a100-small, build folder build-gpu-a100-small, sm_80
+Tue Dec  8 14:09:19 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100 80GB PCIe          On  |   00000000:16:00.0 Off |                   On |
+| N/A   61C    P0            133W /  300W |    2463MiB /  81920MiB |     N/A      Default |
+|                                         |                        |              Enabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| MIG devices:                                                                            |
++------------------+----------------------------------+-----------+-----------------------+
+| GPU  GI  CI  MIG |              Shared Memory-Usage |        Vol|        Shared         |
+|      ID  ID  Dev |                Shared BAR1-Usage | SM     Unc| CE ENC  DEC  OFA  JPG |
+|                  |                                  |        ECC|                       |
+|==================+==================================+===========+=======================|
+|  0    8   0   0  |              30MiB /  9728MiB    | 14      0 |  1   0    0    0    0 |
+|                  |               0MiB /  6132MiB    |           |                       |
++------------------+----------------------------------+-----------+-----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- The CUDA compiler identification is NVIDIA 12.9.86 with host compiler GNU 13.4.0
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /apps/generic/cuda/12.9u1/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /apps/generic/cuda/12.9u1/targets/x86_64-linux/include (found version "12.9.86")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- tn_bench: commit 3461e09c67-dirty, flags 'Release: -O3 -DNDEBUG -march=native', CUDA ON
+-- Configuring done (7.7s)
+-- Generating done (0.4s)
+-- Build files have been written to: /home/atomatis/tn-performance/build-gpu-a100-small
+[  8%] Building CXX object CMakeFiles/tn_bench.dir/src/main.cpp.o
+[ 16%] Building CXX object CMakeFiles/tn_bench.dir/src/backends.cpp.o
+[ 25%] Building CXX object CMakeFiles/tn_bench.dir/src/memory.cpp.o
+[ 33%] Building CXX object CMakeFiles/tn_bench.dir/src/bench.cpp.o
+[ 41%] Building CXX object CMakeFiles/tn_bench.dir/src/verify.cpp.o
+[ 50%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/baseline.cpp.o
+[ 58%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/direct_cpu.cpp.o
+[ 66%] Building CXX object CMakeFiles/tn_bench.dir/src/tt_train.cpp.o
+/home/atomatis/tn-performance/src/tt_train.cpp: In member function 'std::pair<int, int> {anonymous}::BracketParser::parse_pair()':
+/home/atomatis/tn-performance/src/tt_train.cpp:143:88: error: 'const struct std::pair<int, int>' has no member named 'last'
+  143 |         order.push_back(Merge{.first = left.first, .split = left.second, .last = right.last});
+      |                                                                                        ^~~~
+/home/atomatis/tn-performance/src/tt_train.cpp: In function 'ChainOrder parse_order(const std::string&, const ChainDims&)':
+/home/atomatis/tn-performance/src/tt_train.cpp:363:43: warning: missing initializer for member '{anonymous}::BracketParser::order' [-Wmissing-field-initializers]
+  363 |     BracketParser parser{.s = text, .d = d};
+      |                                           ^
+/home/atomatis/tn-performance/src/tt_train.cpp: In function 'int verify_chains(int)':
+/home/atomatis/tn-performance/src/tt_train.cpp:496:20: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  496 |     const Backend &base_backend = find_backend("baseline");
+      |                    ^~~~~~~~~~~~
+/home/atomatis/tn-performance/src/tt_train.cpp:496:47: note: the temporary was destroyed at the end of the full expression 'find_backend(std::__cxx11::basic_string<char>(((const char*)"baseline"), std::allocator<char>()))'
+  496 |     const Backend &base_backend = find_backend("baseline");
+      |                                   ~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/memory:69,
+                 from /home/atomatis/tn-performance/src/kernel.hpp:8,
+                 from /home/atomatis/tn-performance/src/driver.hpp:4,
+                 from /home/atomatis/tn-performance/src/tt_train.cpp:1:
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_uninitialized.h: In instantiation of 'constexpr bool std::__check_constructible() [with _ValueType = Buffer; _Tp = Buffer&&]':
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_uninitialized.h:182:4:   required from '_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = move_iterator<Buffer*>; _ForwardIterator = Buffer*]'
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_uninitialized.h:373:37:   required from 'constexpr _ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, allocator<_Tp>&) [with _InputIterator = move_iterator<Buffer*>; _ForwardIterator = Buffer*; _Tp = Buffer]'
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_vector.h:1622:35:   required from 'constexpr std::vector<_Tp, _Alloc>::pointer std::vector<_Tp, _Alloc>::_M_allocate_and_copy(size_type, _ForwardIterator, _ForwardIterator) [with _ForwardIterator = std::move_iterator<Buffer*>; _Tp = Buffer; _Alloc = std::allocator<Buffer>; pointer = Buffer*; size_type = long unsigned int]'
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/vector.tcc:86:36:   required from 'constexpr void std::vector<_Tp, _Alloc>::reserve(size_type) [with _Tp = Buffer; _Alloc = std::allocator<Buffer>; size_type = long unsigned int]'
+/home/atomatis/tn-performance/src/tt_train.cpp:171:23:   required from here
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_uninitialized.h:90:56: error: static assertion failed: result type must be constructible from input type
+   90 |       static_assert(is_constructible<_ValueType, _Tp>::value,
+      |                                                        ^~~~~
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_uninitialized.h:90:56: note: 'std::integral_constant<bool, false>::value' evaluates to false
+In file included from /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_iterator.h:85,
+                 from /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_algobase.h:67,
+                 from /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/algorithm:60,
+                 from /home/atomatis/tn-performance/src/memory.hpp:5,
+                 from /home/atomatis/tn-performance/src/kernel.hpp:5:
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_construct.h: In instantiation of 'constexpr void std::_Construct(_Tp*, _Args&& ...) [with _Tp = Buffer; _Args = {Buffer}]':
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_uninitialized.h:120:21:   required from 'constexpr _ForwardIterator std::__do_uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = move_iterator<Buffer*>; _ForwardIterator = Buffer*]'
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_uninitialized.h:371:30:   required from 'constexpr _ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, allocator<_Tp>&) [with _InputIterator = move_iterator<Buffer*>; _ForwardIterator = Buffer*; _Tp = Buffer]'
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_vector.h:1622:35:   required from 'constexpr std::vector<_Tp, _Alloc>::pointer std::vector<_Tp, _Alloc>::_M_allocate_and_copy(size_type, _ForwardIterator, _ForwardIterator) [with _ForwardIterator = std::move_iterator<Buffer*>; _Tp = Buffer; _Alloc = std::allocator<Buffer>; pointer = Buffer*; size_type = long unsigned int]'
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/vector.tcc:86:36:   required from 'constexpr void std::vector<_Tp, _Alloc>::reserve(size_type) [with _Tp = Buffer; _Alloc = std::allocator<Buffer>; size_type = long unsigned int]'
+/home/atomatis/tn-performance/src/tt_train.cpp:171:23:   required from here
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_construct.h:115:28: error: no matching function for call to 'construct_at(Buffer*&, Buffer)'
+  115 |           std::construct_at(__p, std::forward<_Args>(__args)...);
+      |           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_construct.h:94:5: note: candidate: 'template<class _Tp, class ... _Args> constexpr decltype (::new(void*(0)) _Tp) std::construct_at(_Tp*, _Args&& ...)'
+   94 |     construct_at(_Tp* __location, _Args&&... __args)
+      |     ^~~~~~~~~~~~
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_construct.h:94:5: note:   template argument deduction/substitution failed:
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_construct.h: In substitution of 'template<class _Tp, class ... _Args> constexpr decltype (::new(void*(0)) _Tp) std::construct_at(_Tp*, _Args&& ...) [with _Tp = Buffer; _Args = {Buffer}]':
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_construct.h:115:21:   required from 'constexpr void std::_Construct(_Tp*, _Args&& ...) [with _Tp = Buffer; _Args = {Buffer}]'
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_uninitialized.h:120:21:   required from 'constexpr _ForwardIterator std::__do_uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = move_iterator<Buffer*>; _ForwardIterator = Buffer*]'
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_uninitialized.h:371:30:   required from 'constexpr _ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, allocator<_Tp>&) [with _InputIterator = move_iterator<Buffer*>; _ForwardIterator = Buffer*; _Tp = Buffer]'
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_vector.h:1622:35:   required from 'constexpr std::vector<_Tp, _Alloc>::pointer std::vector<_Tp, _Alloc>::_M_allocate_and_copy(size_type, _ForwardIterator, _ForwardIterator) [with _ForwardIterator = std::move_iterator<Buffer*>; _Tp = Buffer; _Alloc = std::allocator<Buffer>; pointer = Buffer*; size_type = long unsigned int]'
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/vector.tcc:86:36:   required from 'constexpr void std::vector<_Tp, _Alloc>::reserve(size_type) [with _Tp = Buffer; _Alloc = std::allocator<Buffer>; size_type = long unsigned int]'
+/home/atomatis/tn-performance/src/tt_train.cpp:171:23:   required from here
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_construct.h:96:17: error: use of deleted function 'Buffer::Buffer(const Buffer&)'
+   96 |     -> decltype(::new((void*)0) _Tp(std::declval<_Args>()...))
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/atomatis/tn-performance/src/memory.hpp:24:5: note: declared here
+   24 |     Buffer(const Buffer &) = delete;
+      |     ^~~~~~
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_construct.h: In instantiation of 'constexpr void std::_Construct(_Tp*, _Args&& ...) [with _Tp = Buffer; _Args = {Buffer}]':
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_uninitialized.h:120:21:   required from 'constexpr _ForwardIterator std::__do_uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = move_iterator<Buffer*>; _ForwardIterator = Buffer*]'
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_uninitialized.h:371:30:   required from 'constexpr _ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, allocator<_Tp>&) [with _InputIterator = move_iterator<Buffer*>; _ForwardIterator = Buffer*; _Tp = Buffer]'
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_vector.h:1622:35:   required from 'constexpr std::vector<_Tp, _Alloc>::pointer std::vector<_Tp, _Alloc>::_M_allocate_and_copy(size_type, _ForwardIterator, _ForwardIterator) [with _ForwardIterator = std::move_iterator<Buffer*>; _Tp = Buffer; _Alloc = std::allocator<Buffer>; pointer = Buffer*; size_type = long unsigned int]'
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/vector.tcc:86:36:   required from 'constexpr void std::vector<_Tp, _Alloc>::reserve(size_type) [with _Tp = Buffer; _Alloc = std::allocator<Buffer>; size_type = long unsigned int]'
+/home/atomatis/tn-performance/src/tt_train.cpp:171:23:   required from here
+/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib/gcc/x86_64-pc-linux-gnu/13.4.0/../../../../include/c++/13.4.0/bits/stl_construct.h:119:7: error: use of deleted function 'Buffer::Buffer(const Buffer&)'
+  119 |       ::new((void*)__p) _Tp(std::forward<_Args>(__args)...);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/atomatis/tn-performance/src/memory.hpp:24:5: note: declared here
+   24 |     Buffer(const Buffer &) = delete;
+      |     ^~~~~~
+gmake[2]: *** [CMakeFiles/tn_bench.dir/build.make:177: CMakeFiles/tn_bench.dir/src/tt_train.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/tn_bench.dir/all] Error 2
+gmake: *** [Makefile:91: all] Error 2

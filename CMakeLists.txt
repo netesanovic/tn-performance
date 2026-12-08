@@ -35,6 +35,7 @@ add_executable(tn_bench
     src/verify.cpp
     src/cpu/baseline.cpp
     src/cpu/direct_cpu.cpp
+    src/tt_chain.cpp
 )
 target_include_directories(tn_bench PRIVATE src ${CMAKE_CURRENT_BINARY_DIR}/generated)
 if(NOT TN_PACK_DIRECT)

@@ -1,0 +1,81 @@
+
+Currently Loaded Modules:
+  1) 2026                             8) binutils/2.46.0
+  2) gpu                              9) gmp/6.3.0-ohaxjlw  (H)
+  3) compilers                       10) mpfr/4.2.2-ph2v5q3 (H)
+  4) cuda/12.9                       11) mpc/1.3.1-ihp4wjl  (H)
+  5) gcc-runtime/11.5.0-dochoxh (H)  12) gcc/13.4.0
+  6) zlib/1.3.2-pcitqua         (H)  13) cmake/3.31.11
+  7) zstd/1.5.7-kjuyfvy         (H)
+
+  Where:
+   H:  Hidden Module
+
+ 
+
+gcc: g++ (Spack GCC) 13.4.0
+nvcc: Build cuda_12.9.r12.9/compiler.36037853_0
+cmake: cmake version 3.31.11
+node gpu020.ethernet.delftblue, partition gpu-a100-small, build folder build-gpu-a100-small, sm_80
+Tue Dec  8 14:07:40 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100 80GB PCIe          On  |   00000000:98:00.0 Off |                   On |
+| N/A   49C    P0             95W /  300W |    1239MiB /  81920MiB |     N/A      Default |
+|                                         |                        |              Enabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| MIG devices:                                                                            |
++------------------+----------------------------------+-----------+-----------------------+
+| GPU  GI  CI  MIG |              Shared Memory-Usage |        Vol|        Shared         |
+|      ID  ID  Dev |                Shared BAR1-Usage | SM     Unc| CE ENC  DEC  OFA  JPG |
+|                  |                                  |        ECC|                       |
+|==================+==================================+===========+=======================|
+|  0    7   0   0  |              30MiB /  9728MiB    | 14      0 |  1   0    0    0    0 |
+|                  |               0MiB /  6132MiB    |           |                       |
++------------------+----------------------------------+-----------+-----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- The CUDA compiler identification is NVIDIA 12.9.86 with host compiler GNU 13.4.0
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /apps/generic/cuda/12.9u1/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /apps/generic/cuda/12.9u1/targets/x86_64-linux/include (found version "12.9.86")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- tn_bench: commit 3461e09c67-dirty, flags 'Release: -O3 -DNDEBUG -march=native', CUDA ON
+-- Configuring done (19.0s)
+CMake Error at CMakeLists.txt:30 (add_executable):
+  Cannot find source file:
+
+    src/tt_chain.cpp
+
+
+CMake Error at CMakeLists.txt:30 (add_executable):
+  No SOURCES given to target: tn_bench
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.

@@ -139,6 +139,8 @@ int run(int argc, char **argv)
     bool info = false, list = false, verify = false, have_backend = false;
     Spec spec = Spec::ilj;
     std::string_view dims;
+    std::string chain_dims;
+    std::string order = "left";
 
     for (std::size_t a = 0; a < args.size(); ++a)
     {
@@ -171,7 +173,11 @@ int run(int argc, char **argv)
             spec = parse_spec(value());
         else if (arg == "--dims")
             dims = value();
-        else if (arg == "--reps")
+        else if (arg == "--chain-dims")
+            chain_dims = std::string(value());
+        else if (arg == "--order")
+            order = std::string(value());
+	else if (arg == "--reps")
             config.reps = parse_number<int>(value(), "--reps");
         else if (arg == "--warmup")
             config.warmup = parse_number<int>(value(), "--warmup");
@@ -207,11 +213,23 @@ int run(int argc, char **argv)
     }
     if (have_backend)
     {
-        if (dims.empty())
+        if (!dims.empty() && !chain_dims.empty())
         {
-            throw std::invalid_argument("--backend needs --dims NIxNJxNKxNL");
+            throw std::invalid_argument("use either --dims or --chain-dims, not both");
         }
-        run_contraction(config, spec, parse_dims(dims));
+        if (!chain_dims.empty())
+        {
+            run_chain(config, parse_chain_dims(chain_dims), order);
+        }
+        else if (!dims.empty())
+        {
+            run_contraction(config, spec, parse_dims(dims));
+        }
+        else
+        {
+            throw std::invalid_argument(
+                "--backend needs --dims NIxNJxNKxNL or --chain-dims r0xn1xr1x...");
+        }
     }
     else if (!info && !list && !verify)
     {

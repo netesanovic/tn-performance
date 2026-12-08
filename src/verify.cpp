@@ -208,5 +208,6 @@ int run_verify(int threads)
         }
     }
     std::printf("verify: %d passed, %d failed, %d skipped (tolerance %.0e)\n", passed, failures, skipped, tolerance);
+    failures += verify_chains(threads);
     return failures;
 }

@@ -62,6 +62,29 @@ class CsvOutput
 int run_verify(int threads); // returns the number of failures
 void run_contraction(const RunConfig &config, Spec spec, const Extents &n);
 
+// TT chain G_1 ... G_d with d >= 2 cores; core q has shape (r_{q-1}, n_q, r_q).
+struct ChainDims
+{
+    std::vector<std::size_t> n; // n_1 ... n_d
+    std::vector<std::size_t> r; // r_0 ... r_d (size d + 1)
+};
+
+// One merge step: contract neighbouring blocks [first, split] and [split + 1, last] (1-based).
+struct Merge
+{
+    int first = 0;
+    int split = 0;
+    int last = 0;
+};
+using ChainOrder = std::vector<Merge>; // d - 1 merges in execution order
+
+ChainDims parse_chain_dims(const std::string &text);
+std::string chain_dims_string(const ChainDims &dims);
+ChainOrder parse_order(const std::string &text, const ChainDims &dims);
+
+int verify_chains(int threads); // returns the number of failures
+void run_chain(const RunConfig &config, const ChainDims &dims, const std::string &order_text);
+
 // Facts about this binary and machine, shared by --info and the CSV output (defined in bench.cpp).
 std::string dims_string(const Extents &n); // "NIxNJxNKxNL"
 std::string host_name();
