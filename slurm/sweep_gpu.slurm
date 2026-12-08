@@ -1,19 +1,21 @@
 #!/bin/bash
 # GPU benchmark sweeps on one full A100 (gpu-a100; docs: experiments G0-G2 of the benchmark plan).
 # Submit from the code/ folder, after `sbatch --partition=gpu-a100 slurm/build_verify_gpu.slurm` has built
-# build-gpu-a100 from the same commit. slurm/submit.sh sets the job name and time limit per experiment:
+# build-gpu-a100 from the same commit. One job runs one or more experiments, in the order given. slurm/submit.sh sets
+# the job name and the time limit (the sum of the experiments' limits):
 #   slurm/submit.sh g1                    or by hand:  sbatch --job-name=tn-g1 --time=00:40:00 slurm/sweep_gpu.slurm g1
+#   slurm/submit.sh gpu-all               g0 g1 g2 in one job
 #   DRYRUN=1 bash slurm/sweep_gpu.slurm g1    (laptop: print the calls, run nothing)
-# Results: results/<exp>-gpu-a100-<job>.csv, the log results/tn-<exp>-<job>.out, and the GPU clocks, power and
-# temperature every 200 ms in results/clocks-<exp>-gpu-a100-<job>.csv.
+# Results: results/<exp>-gpu-a100-<job>.csv per experiment, the log results/<job name>-<job>.out, and the GPU clocks,
+# power and temperature every 200 ms in results/clocks-gpu-a100-<job>.csv (the log gives each experiment's end time).
 #   g0  cuBLAS dgemm ceiling: ttgt-gpu ijl 1xNxNxN is one cublasDgemm (a rate above 9.7 TFLOP/s needs Tensor Cores)
 #   g1  rank sweep, the shapes of e1 plus r = 20
 #   g2  cubic sweep N = 56..1032 (as e2) plus 1, 8, 16, 32 for the latency end of the transfer fit
 # The bandwidth and FMA ceilings of G0 need tn_gpu_stream, which does not exist yet.
 # Grid-stride loops: g1 at r = 1 (ni > 65535 slices) and the ijl shapes of g1 up to r = 192 and of g2 at N = 1024 and
 # 1032 (more than 65535 row tiles of direct-gpu) run the grid-stride paths of ttgt-gpu and direct-gpu and a cuBLAS batch
-# above 65535, which --verify does not cover until it has the case 70000x16x3x5 (benchmark plan N7). Until then g1
-# refuses to start and g2 leaves out those two sizes for ijl.
+# above 65535, which --verify does not cover until it has the case 70000x16x3x5 (benchmark plan N7). Until then g1 is
+# skipped (and counted as failed) and g2 leaves out those two sizes for ijl.
 #SBATCH --job-name=tn-sweep-gpu
 #SBATCH --partition=gpu-a100
 #SBATCH --account=Education-EEMCS-Courses-WI4049TU
@@ -26,7 +28,17 @@
 
 set -eo pipefail
 [ -f CMakeLists.txt ] || { echo "Submit this job from the code/ folder." >&2; exit 1; }
-EXP="${1:?usage: sweep_gpu.slurm g0|g1|g2}"
+[ $# -gt 0 ] || { echo "usage: sweep_gpu.slurm EXP... (g0, g1, g2)" >&2; exit 1; }
+seen=" "
+for exp in "$@"; do
+    case "${exp}" in
+        g0 | g1 | g2) ;;
+        *) echo "unknown experiment '${exp}'; use g0, g1 or g2" >&2; exit 1 ;;
+    esac
+    # A repeated experiment would append to the same CSV file.
+    case "${seen}" in *" ${exp} "*) echo "experiment '${exp}' given twice" >&2; exit 1 ;; esac
+    seen="${seen}${exp} "
+done
 
 if [ "${DRYRUN:-0}" != 1 ]; then
     source slurm/env-gpu.sh
@@ -62,8 +74,9 @@ g0()
 g1()
 {
     if ! tn_verified 70000x16x3x5; then
-        echo "ERROR: --verify has no grid-stride case (70000x16x3x5); add it first (benchmark plan N7)" >&2
-        exit 1
+        echo "ERROR: g1 skipped: --verify has no grid-stride case (70000x16x3x5); add it first (plan N7)" >&2
+        TN_SKIPPED=$((TN_SKIPPED + 1))
+        return 0
     fi
     local r spec
     for r in ${RANKS}; do
@@ -87,11 +100,6 @@ g2()
     done
 }
 
-case "${EXP}" in
-    g0 | g1 | g2) ;;
-    *) echo "unknown experiment '${EXP}'; use g0, g1 or g2" >&2; exit 1 ;;
-esac
-tn_init "${EXP}"
 tn_preflight "${B}"
 
 # Clock, power and temperature under load, in the background until the job script ends.
@@ -99,10 +107,14 @@ if [ "${DRYRUN:-0}" != 1 ]; then
     echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset}"
     nvidia-smi ${CUDA_VISIBLE_DEVICES:+-i "${CUDA_VISIBLE_DEVICES}"} \
         --query-gpu=timestamp,index,uuid,clocks.sm,clocks.mem,power.draw,temperature.gpu,utilization.gpu \
-        --format=csv -lms 200 -f "results/clocks-${EXP}-${SLURM_JOB_PARTITION}-${SLURM_JOB_ID}.csv" &
+        --format=csv -lms 200 -f "results/clocks-${SLURM_JOB_PARTITION}-${SLURM_JOB_ID}.csv" &
     CLOCK_LOGGER=$!
     trap 'kill "${CLOCK_LOGGER}" 2> /dev/null || true' EXIT
 fi
 
-"${EXP}"
-tn_finish
+for exp in "$@"; do
+    tn_init "${exp}"
+    "${exp}"
+    tn_finish
+done
+tn_exit_status
