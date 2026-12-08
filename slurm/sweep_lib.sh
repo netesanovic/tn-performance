@@ -1,9 +1,11 @@
-# Shell functions shared by the benchmark jobs (sweep_cpu.slurm, sweep_gpu.slurm, ceilings_cpu.slurm). Source it
-# from code/, after the module environment:
+# Shell functions shared by the benchmark jobs (sweep_cpu.slurm, sweep_gpu.slurm). Source it from code/, after the
+# module environment:
 #   source slurm/sweep_lib.sh
-#   tn_preflight build-compute-p2 build-compute-p2-unpacked      checks, machine log, --verify of every build
+#   tn_preflight build-compute-p2 build-compute-p2-unpacked      checks, machine log, --verify of every build (once)
+#   tn_init e1                                                    start an experiment: its CSV, default settings
 #   tn_run build-compute-p2 direct-cpu ilj 15625x2000x8x8 64      one tn_bench call, appended to ${TN_CSV}
-#   tn_finish                                                     summary; exit code 1 if a call failed
+#   tn_finish                                                     summary of the experiment
+#   tn_exit_status                                                last command of a job: 1 if any call failed
 #
 # DRYRUN=1 prints the tn_bench commands instead of running them, and tn_finish prints the number of calls and the
 # floating-point work, so a grid can be checked on the laptop:  DRYRUN=1 bash slurm/sweep_cpu.slurm e1
@@ -13,21 +15,23 @@
 #   TN_WARMUP   untimed repetitions (2)       TN_REPS   timed repetitions (10)
 #   TN_BIND     OMP_PROC_BIND for the call (close)
 
-TN_CALLS=0
-TN_FAILED=0
-TN_WORK=0 # sum of flops x (warmup + reps), in GFLOP
+TN_FAILED_TOTAL=0 # failed calls over all experiments of the job
 
-# tn_init EXP: names the job's CSV results/<exp>-<partition>-<jobid>.csv and resets the settings.
+# tn_init EXP: names the experiment's CSV results/<exp>-<partition>-<jobid>.csv, resets the settings and counters.
 tn_init()
 {
     local partition="${SLURM_JOB_PARTITION:-local}" job="${SLURM_JOB_ID:-dryrun}"
     TN_EXP="$1"
+    TN_CALLS=0
+    TN_FAILED=0  # failed tn_bench calls
+    TN_SKIPPED=0 # other parts that failed or were skipped (likwid in e0, g1 without its verify case)
+    TN_WORK=0    # sum of flops x (warmup + reps), in GFLOP
     TN_CSV="results/${TN_EXP}-${partition}-${job}.csv"
     TN_WARMUP=2
     TN_REPS=10
     TN_BIND=close
     mkdir -p results
-    echo "experiment ${TN_EXP}: results in ${TN_CSV}"
+    echo "=== experiment ${TN_EXP}: results in ${TN_CSV} ($(date '+%F %T'))"
 }
 
 # The commit as CMake records it in tn_bench (CMakeLists.txt: git describe --always --dirty --abbrev=10).
@@ -148,7 +152,14 @@ rank_ni()
 
 tn_finish()
 {
-    echo "=== ${TN_CALLS} tn_bench calls, ${TN_FAILED} failed, $(printf '%.0f' "${TN_WORK}") GFLOP in total" \
-        "(warm-up included), results in ${TN_CSV}"
-    [ "${TN_FAILED}" = 0 ]
+    echo "=== ${TN_EXP}: ${TN_CALLS} tn_bench calls, ${TN_FAILED} failed, ${TN_SKIPPED} other parts failed or" \
+        "skipped; $(printf '%.0f' "${TN_WORK}") GFLOP (warm-up included); ${TN_CSV} ($(date '+%F %T'))"
+    TN_FAILED_TOTAL=$((TN_FAILED_TOTAL + TN_FAILED + TN_SKIPPED))
+}
+
+# Last command of a job: exit code 1 if any call or part of any experiment failed.
+tn_exit_status()
+{
+    echo "=== job done: ${TN_FAILED_TOTAL} failed calls or parts in total"
+    [ "${TN_FAILED_TOTAL}" = 0 ]
 }
