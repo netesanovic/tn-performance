@@ -1,0 +1,441 @@
+host,partition,job_id,git_commit,tool,kernel,threads,workgroups,rep,value,unit
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:2GB:1",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:2GB:1",1,19998.26,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:2GB:1",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:2GB:1",2,20003.34,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:2GB:1",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:2GB:1",3,19998.38,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:2GB:1",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:2GB:1",4,20001.10,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:2GB:1",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:2GB:1",5,20000.98,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:2GB:1",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:2GB:1",1,15815.39,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:2GB:1",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:2GB:1",2,15824.53,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:2GB:1",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:2GB:1",3,15815.72,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:2GB:1",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:2GB:1",4,15816.41,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:2GB:1",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:2GB:1",5,15819.07,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,2,"-w M0:2GB:2",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,2,"-w M0:2GB:2",1,39230.94,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,2,"-w M0:2GB:2",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,2,"-w M0:2GB:2",2,39242.70,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,2,"-w M0:2GB:2",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,2,"-w M0:2GB:2",3,39240.97,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,2,"-w M0:2GB:2",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,2,"-w M0:2GB:2",4,39210.85,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,2,"-w M0:2GB:2",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,2,"-w M0:2GB:2",5,39235.67,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,2,"-w M0:2GB:2",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,2,"-w M0:2GB:2",1,29209.69,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,2,"-w M0:2GB:2",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,2,"-w M0:2GB:2",2,29208.98,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,2,"-w M0:2GB:2",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,2,"-w M0:2GB:2",3,29219.77,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,2,"-w M0:2GB:2",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,2,"-w M0:2GB:2",4,29201.68,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,2,"-w M0:2GB:2",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,2,"-w M0:2GB:2",5,29225.53,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,4,"-w M0:2GB:4",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,4,"-w M0:2GB:4",1,74487.67,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,4,"-w M0:2GB:4",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,4,"-w M0:2GB:4",2,74413.09,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,4,"-w M0:2GB:4",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,4,"-w M0:2GB:4",3,74457.57,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,4,"-w M0:2GB:4",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,4,"-w M0:2GB:4",4,74509.93,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,4,"-w M0:2GB:4",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,4,"-w M0:2GB:4",5,74505.27,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,4,"-w M0:2GB:4",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,4,"-w M0:2GB:4",1,47182.24,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,4,"-w M0:2GB:4",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,4,"-w M0:2GB:4",2,47181.89,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,4,"-w M0:2GB:4",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,4,"-w M0:2GB:4",3,47187.03,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,4,"-w M0:2GB:4",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,4,"-w M0:2GB:4",4,47201.01,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,4,"-w M0:2GB:4",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,4,"-w M0:2GB:4",5,47179.00,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,8,"-w M0:2GB:8",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,8,"-w M0:2GB:8",1,105913.64,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,8,"-w M0:2GB:8",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,8,"-w M0:2GB:8",2,105907.81,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,8,"-w M0:2GB:8",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,8,"-w M0:2GB:8",3,105907.18,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,8,"-w M0:2GB:8",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,8,"-w M0:2GB:8",4,105907.61,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,8,"-w M0:2GB:8",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,8,"-w M0:2GB:8",5,105926.73,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,8,"-w M0:2GB:8",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,8,"-w M0:2GB:8",1,62750.84,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,8,"-w M0:2GB:8",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,8,"-w M0:2GB:8",2,62765.84,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,8,"-w M0:2GB:8",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,8,"-w M0:2GB:8",3,62775.11,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,8,"-w M0:2GB:8",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,8,"-w M0:2GB:8",4,62765.87,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,8,"-w M0:2GB:8",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,8,"-w M0:2GB:8",5,62761.84,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,16,"-w M0:2GB:16",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,16,"-w M0:2GB:16",1,122703.04,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,16,"-w M0:2GB:16",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,16,"-w M0:2GB:16",2,122542.47,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,16,"-w M0:2GB:16",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,16,"-w M0:2GB:16",3,122744.82,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,16,"-w M0:2GB:16",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,16,"-w M0:2GB:16",4,122810.39,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,16,"-w M0:2GB:16",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,16,"-w M0:2GB:16",5,122451.58,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,16,"-w M0:2GB:16",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,16,"-w M0:2GB:16",1,71479.50,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,16,"-w M0:2GB:16",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,16,"-w M0:2GB:16",2,71553.12,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,16,"-w M0:2GB:16",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,16,"-w M0:2GB:16",3,71462.69,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,16,"-w M0:2GB:16",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,16,"-w M0:2GB:16",4,71559.24,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,16,"-w M0:2GB:16",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,16,"-w M0:2GB:16",5,71472.20,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",1,199454.67,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",2,199441.63,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",3,199391.21,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",4,199326.11,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",5,199328.00,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",1,121733.34,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",2,121635.79,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",3,121706.46,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",4,121668.33,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,24,"-w M0:2GB:16 -w M1:2GB:8",5,121753.71,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",1,241464.65,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",2,241493.72,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",3,241484.48,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",4,241523.50,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",5,241475.12,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",1,147261.14,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",2,147377.57,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",3,147271.21,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",4,147212.03,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",5,147250.85,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",1,317821.30,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",2,317944.48,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",3,318009.94,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",4,317560.54,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",5,317920.09,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",1,188840.43,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",2,188734.34,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",3,188799.47,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",4,188885.85,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,40,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:8",5,188762.92,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",1,361957.10,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",2,361993.85,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",3,361931.16,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",4,362011.98,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",5,361967.78,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",1,214406.82,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",2,214502.57,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",3,214438.71,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",4,214532.16,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,48,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16",5,214361.23,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",1,411172.63,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",2,410993.22,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",3,410934.20,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",4,410811.36,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",5,409916.39,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",1,243512.57,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",2,243647.27,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",3,243466.80,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",4,243707.09,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,56,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:8",5,243481.61,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",1,478917.82,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",2,482532.92,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",3,482476.43,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",4,482657.25,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",5,482550.98,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",1,294330.29,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",2,294509.17,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",3,293897.66,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",4,294490.60,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",5,294361.86,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,1,"-w M0:2GB:1",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,1,"-w M0:2GB:1",1,24329.96,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,1,"-w M0:2GB:1",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,1,"-w M0:2GB:1",2,24289.36,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,1,"-w M0:2GB:1",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,1,"-w M0:2GB:1",3,24303.92,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,1,"-w M0:2GB:1",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,1,"-w M0:2GB:1",4,24305.57,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,1,"-w M0:2GB:1",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,1,"-w M0:2GB:1",5,24321.43,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,1,"-w M0:2GB:1",1,1416.94,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,1,"-w M0:2GB:1",1,17003.24,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,1,"-w M0:2GB:1",2,1417.63,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,1,"-w M0:2GB:1",2,17011.57,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,1,"-w M0:2GB:1",3,1416.47,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,1,"-w M0:2GB:1",3,16997.69,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,1,"-w M0:2GB:1",4,1416.46,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,1,"-w M0:2GB:1",4,16997.57,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,1,"-w M0:2GB:1",5,1416.40,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,1,"-w M0:2GB:1",5,16996.84,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,1,"-w M0:16kB:1",1,89201.57,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,1,"-w M0:16kB:1",1,23787.08,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,1,"-w M0:16kB:1",2,89198.94,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,1,"-w M0:16kB:1",2,23786.38,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,1,"-w M0:16kB:1",3,89207.74,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,1,"-w M0:16kB:1",3,23788.73,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,1,"-w M0:16kB:1",4,89193.74,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,1,"-w M0:16kB:1",4,23785.00,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,1,"-w M0:16kB:1",5,89196.99,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,1,"-w M0:16kB:1",5,23785.86,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,16,"-w M0:2GB:16",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,16,"-w M0:2GB:16",1,93775.00,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,16,"-w M0:2GB:16",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,16,"-w M0:2GB:16",2,93874.29,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,16,"-w M0:2GB:16",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,16,"-w M0:2GB:16",3,93774.88,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,16,"-w M0:2GB:16",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,16,"-w M0:2GB:16",4,93770.36,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,16,"-w M0:2GB:16",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,16,"-w M0:2GB:16",5,93803.48,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,16,"-w M0:2GB:16",1,8156.52,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,16,"-w M0:2GB:16",1,97878.20,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,16,"-w M0:2GB:16",2,8155.08,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,16,"-w M0:2GB:16",2,97861.00,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,16,"-w M0:2GB:16",3,8154.80,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,16,"-w M0:2GB:16",3,97857.62,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,16,"-w M0:2GB:16",4,8154.05,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,16,"-w M0:2GB:16",4,97848.62,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,16,"-w M0:2GB:16",5,8157.73,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,16,"-w M0:2GB:16",5,97892.70,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,16,"-w M0:256kB:16",1,1423685.86,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,16,"-w M0:256kB:16",1,379649.56,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,16,"-w M0:256kB:16",2,1423850.42,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,16,"-w M0:256kB:16",2,379693.45,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,16,"-w M0:256kB:16",3,1423974.70,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,16,"-w M0:256kB:16",3,379726.59,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,16,"-w M0:256kB:16",4,1423456.90,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,16,"-w M0:256kB:16",4,379588.51,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,16,"-w M0:256kB:16",5,1424123.58,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,16,"-w M0:256kB:16",5,379766.29,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",1,184960.80,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",2,184851.19,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",3,184934.68,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",4,184879.12,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",5,184901.44,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",1,16124.76,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",1,193497.17,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",2,16122.96,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",2,193475.49,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",3,16123.43,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",3,193481.10,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",4,16132.36,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",4,193588.36,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",5,16123.77,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,32,"-w M0:2GB:16 -w M1:2GB:16",5,193485.24,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,32,"-w M0:256kB:16 -w M1:256kB:16",1,2843284.17,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,32,"-w M0:256kB:16 -w M1:256kB:16",1,758209.11,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,32,"-w M0:256kB:16 -w M1:256kB:16",2,2844765.98,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,32,"-w M0:256kB:16 -w M1:256kB:16",2,758604.26,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,32,"-w M0:256kB:16 -w M1:256kB:16",3,2842923.67,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,32,"-w M0:256kB:16 -w M1:256kB:16",3,758112.98,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,32,"-w M0:256kB:16 -w M1:256kB:16",4,2843619.38,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,32,"-w M0:256kB:16 -w M1:256kB:16",4,758298.50,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,32,"-w M0:256kB:16 -w M1:256kB:16",5,2845399.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,32,"-w M0:256kB:16 -w M1:256kB:16",5,758773.07,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",1,368398.07,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",2,368323.63,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",3,368205.43,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",4,368188.84,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_mem_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",5,368164.36,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",1,32031.12,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",1,384373.42,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",2,32115.61,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",2,385387.36,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",3,32106.55,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",3,385278.54,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",4,32029.97,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",4,384359.67,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",5,32112.11,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,stream_avx512,64,"-w M0:2GB:16 -w M1:2GB:16 -w M2:2GB:16 -w M3:2GB:16",5,385345.37,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,64,"-w M0:256kB:16 -w M1:256kB:16 -w M2:256kB:16 -w M3:256kB:16",1,5679517.57,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,64,"-w M0:256kB:16 -w M1:256kB:16 -w M2:256kB:16 -w M3:256kB:16",1,1514538.02,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,64,"-w M0:256kB:16 -w M1:256kB:16 -w M2:256kB:16 -w M3:256kB:16",2,5281720.84,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,64,"-w M0:256kB:16 -w M1:256kB:16 -w M2:256kB:16 -w M3:256kB:16",2,1408458.89,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,64,"-w M0:256kB:16 -w M1:256kB:16 -w M2:256kB:16 -w M3:256kB:16",3,5678795.38,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,64,"-w M0:256kB:16 -w M1:256kB:16 -w M2:256kB:16 -w M3:256kB:16",3,1514345.43,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,64,"-w M0:256kB:16 -w M1:256kB:16 -w M2:256kB:16 -w M3:256kB:16",4,5679709.29,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,64,"-w M0:256kB:16 -w M1:256kB:16 -w M2:256kB:16 -w M3:256kB:16",4,1514589.14,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,64,"-w M0:256kB:16 -w M1:256kB:16 -w M2:256kB:16 -w M3:256kB:16",5,5678215.29,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,peakflops_avx512_fma,64,"-w M0:256kB:16 -w M1:256kB:16 -w M2:256kB:16 -w M3:256kB:16",5,1514190.74,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:10kiB:1",1,23869.08,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:10kiB:1",1,286428.97,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:10kiB:1",2,23877.06,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:10kiB:1",2,286524.74,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:10kiB:1",3,23875.95,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:10kiB:1",3,286511.44,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:10kiB:1",4,23874.31,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:10kiB:1",4,286491.72,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:10kiB:1",5,23941.50,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:10kiB:1",5,287298.00,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:2GiB:1",1,2177.59,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:2GiB:1",1,26131.07,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:2GiB:1",2,2176.17,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:2GiB:1",2,26114.08,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:2GiB:1",3,2178.90,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:2GiB:1",3,26146.85,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:2GiB:1",4,2177.35,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:2GiB:1",4,26128.24,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:2GiB:1",5,2176.65,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,daxpy_avx_fma,1,"-w S0:2GiB:1",5,26119.80,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:1024kB:1",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:1024kB:1",1,78071.83,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:1024kB:1",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:1024kB:1",2,74490.18,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:1024kB:1",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:1024kB:1",3,77993.13,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:1024kB:1",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:1024kB:1",4,78075.94,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:1024kB:1",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:1024kB:1",5,78048.35,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",1,4979060.62,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",2,4980003.77,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",3,4700828.29,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",4,4977368.68,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",5,4791562.11,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:16MB:1",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:16MB:1",1,30102.21,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:16MB:1",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:16MB:1",2,30101.00,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:16MB:1",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:16MB:1",3,30083.12,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:16MB:1",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:16MB:1",4,30101.72,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:16MB:1",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:16MB:1",5,30083.22,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:30MB:1",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:30MB:1",1,29242.98,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:30MB:1",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:30MB:1",2,29279.15,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:30MB:1",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:30MB:1",3,29354.06,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:30MB:1",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:30MB:1",4,29579.26,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:30MB:1",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,copy_avx512,1,"-w M0:30MB:1",5,29231.42,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:1024kB:1",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:1024kB:1",1,149267.02,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:1024kB:1",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:1024kB:1",2,149265.31,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:1024kB:1",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:1024kB:1",3,149265.94,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:1024kB:1",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:1024kB:1",4,149277.36,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:1024kB:1",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:1024kB:1",5,149248.20,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",1,8405374.66,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",2,9523251.12,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",3,9521608.67,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",4,8080119.16,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,64,"-w M0:16384kB:16 -w M1:16384kB:16 -w M2:16384kB:16 -w M3:16384kB:16",5,8967523.89,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:16MB:1",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:16MB:1",1,32025.53,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:16MB:1",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:16MB:1",2,32025.91,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:16MB:1",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:16MB:1",3,32028.73,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:16MB:1",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:16MB:1",4,32025.12,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:16MB:1",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:16MB:1",5,32022.72,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:30MB:1",1,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:30MB:1",1,31713.74,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:30MB:1",2,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:30MB:1",2,31729.76,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:30MB:1",3,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:30MB:1",3,31728.71,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:30MB:1",4,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:30MB:1",4,31727.07,MByte/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:30MB:1",5,0.00,MFlops/s
+cmp260.ethernet.delftblue,compute-p2,1637339,62201ce9e0,likwid-bench,load_avx512,1,"-w M0:30MB:1",5,31767.81,MByte/s
