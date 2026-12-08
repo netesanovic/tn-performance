@@ -101,3 +101,36 @@ whose OpenBLAS uses AVX-512 (the one in the plain `cpu` tree is built for AVX2 o
 code path on the node it runs on; its report (job 1597418) is the evidence for this choice.
 Tested on `compute-p2` (job 1597593, commit `4b35eb8`): builds with GCC 13.4 and CMake 3.31, and `--verify` passes
 with 1 and 8 threads.
+
+### Benchmarks
+
+Run from a git clone, with no local changes to tracked files (`git pull` first): every job checks that its builds were
+made from the clone's code, so that each CSV row records a real commit, and runs `--verify` of every build before it
+measures anything.
+
+```bash
+sbatch slurm/probe.slurm                                         # machine facts: caches, NUMA numbering, likwid
+sbatch --export=ALL,TN_VARIANTS=all slurm/build_verify_cpu.slurm # build-compute-p2, -unpacked, -scalartr
+sbatch --partition=gpu-a100 slurm/build_verify_gpu.slurm         # build-gpu-a100
+bash slurm/submit.sh e0                                          # one experiment; extra options go to sbatch,
+bash slurm/submit.sh e1 --dependency=afterok:<build job id>      # e.g. wait for the build job
+```
+
+| Experiment | Script | What |
+|---|---|---|
+| `e0` | `slurm/ceilings_cpu.slurm` | CPU ceilings: `dgemm` rate with `tn_bench`; memory, cache and FMA rates with `likwid-bench` |
+| `e1` | `slurm/sweep_cpu.slurm` | Rank sweep, `r = nk = nl` from 1 to 256 at 4 GB (memory-bound regime) |
+| `e2` | `slurm/sweep_cpu.slurm` | Cubic sweep, N = 56 to 1032, 1 and 64 threads |
+| `e3` | `slurm/sweep_cpu.slurm` | Strong scaling, 1 to 64 threads, compute- and memory-bound case |
+| `e4` | `slurm/sweep_cpu.slurm` | NUMA: serial vs parallel first touch; `close` vs `spread` |
+| `e5` | `slurm/sweep_cpu.slurm` | Weak scaling (`ni` grows with the thread count) |
+| `e6` | `slurm/sweep_cpu.slurm` | `ttgt-cpu`: scalar vs AVX-512 transpose |
+| `e7` | `slurm/sweep_cpu.slurm` | TT chain of three cores, both contraction orders, as two `ijl` calls each |
+| `g0` | `slurm/sweep_gpu.slurm` | cuBLAS `dgemm` rate on a full A100 |
+| `g1` | `slurm/sweep_gpu.slurm` | GPU rank sweep (as `e1`, plus `r = 20`) |
+| `g2` | `slurm/sweep_gpu.slurm` | GPU cubic sweep, with transfer times |
+
+Each job writes `results/<experiment>-<partition>-<job id>.csv` (one row per repetition) and its log
+`results/tn-<experiment>-<job id>.out`. A failed `tn_bench` call is logged and the sweep continues; the job then ends
+with exit code 1. `DRYRUN=1 bash slurm/sweep_cpu.slurm e1` prints the calls of an experiment without running them.
+The shared shell functions are in `slurm/sweep_lib.sh`.
