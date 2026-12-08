@@ -1,0 +1,799 @@
+
+Currently Loaded Modules:
+  1) 2026                             8) gmp/6.3.0-ohaxjlw              (H)
+  2) cpu-avx512                       9) mpfr/4.2.2-ph2v5q3             (H)
+  3) compilers                       10) mpc/1.3.1-ihp4wjl              (H)
+  4) gcc-runtime/11.5.0-dochoxh (H)  11) gcc/13.4.0
+  5) zlib/1.3.2-pcitqua         (H)  12) openblas/0.3.30_threads_openmp
+  6) zstd/1.5.7-kjuyfvy         (H)  13) cmake/3.31.11
+  7) binutils/2.46.0
+
+  Where:
+   H:  Hidden Module
+
+ 
+
+gcc: gcc (Spack GCC) 13.4.0
+cmake: cmake version 3.31.11
+node cmp224.ethernet.delftblue, partition compute-p2
+CPU(s):                                  64
+Model name:                              Intel(R) Xeon(R) Gold 6448Y
+Socket(s):                               2
+CPU(s) scaling MHz:                      52%
+NUMA node(s):                            4
+=== variant default: build folder build-compute-p2, extra CMake options ''
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- Looking for sgemm_
+-- Looking for sgemm_ - found
+-- Found BLAS: /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so
+-- tn_bench: BLAS /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so, cblas.h in /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/include
+-- tn_bench: commit 62201ce9e0, flags 'Release: -O3 -DNDEBUG -march=native', CUDA OFF
+-- Configuring done (25.0s)
+-- Generating done (0.3s)
+-- Build files have been written to: /home/ntesanovic/tn-performance/code/build-compute-p2
+[ 27%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/direct_cpu.cpp.o
+[ 27%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/baseline.cpp.o
+[ 27%] Building CXX object CMakeFiles/tn_bench.dir/src/bench.cpp.o
+[ 72%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/blas.cpp.o
+[ 72%] Building CXX object CMakeFiles/tn_bench.dir/src/memory.cpp.o
+[ 72%] Building CXX object CMakeFiles/tn_bench.dir/src/verify.cpp.o
+[ 72%] Building CXX object CMakeFiles/tn_bench.dir/src/backends.cpp.o
+[ 72%] Building CXX object CMakeFiles/tn_bench.dir/src/main.cpp.o
+[ 90%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/ttgt_cpu.cpp.o
+[ 90%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/batched_cpu.cpp.o
+[100%] Linking CXX executable tn_bench
+[100%] Built target tn_bench
+	libgomp.so.1 => /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib64/libgomp.so.1 (0x00001481d59be000)
+	libopenblas.so.0 => /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so.0 (0x00001481d31fb000)
+	libstdc++.so.6 => /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib64/libstdc++.so.6 (0x00001481d2f98000)
+AVX-512 transpose instructions (vshuff64x2): 8
+git commit:   62201ce9e0
+compiler:     GNU 13.4.0, C++ 202002
+flags:        Release: -O3 -DNDEBUG -march=native
+host:         cmp224
+cpu:          Intel(R) Xeon(R) Gold 6448Y
+threads:      8 (OMP_PLACES=cores, OMP_PROC_BIND=close)
+BLAS:         OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP
+CUDA:         disabled
+backends:     baseline direct-cpu ttgt-cpu batched-cpu
+backend        spec dims           threads  rel. error  result
+baseline       ijl  2x2x2x2 hand         1  exact       PASS
+baseline       ilj  2x2x2x2 hand         1  exact       PASS
+baseline       ijl  2x3x4x5 hand         1  exact       PASS
+baseline       ilj  2x3x4x5 hand         1  exact       PASS
+direct-cpu     ilj  7x5x3x9              1  1.15e-16    PASS
+direct-cpu     ilj  7x5x3x9              8  1.15e-16    PASS
+ttgt-cpu       ilj  7x5x3x9              1  1.15e-16    PASS
+ttgt-cpu       ilj  7x5x3x9              8  1.15e-16    PASS
+batched-cpu    ilj  7x5x3x9              1  1.15e-16    PASS
+batched-cpu    ilj  7x5x3x9              8  1.15e-16    PASS
+direct-cpu     ilj  1x1x1x1              1  0           PASS
+direct-cpu     ilj  1x1x1x1              8  0           PASS
+ttgt-cpu       ilj  1x1x1x1              1  0           PASS
+ttgt-cpu       ilj  1x1x1x1              8  0           PASS
+batched-cpu    ilj  1x1x1x1              1  0           PASS
+batched-cpu    ilj  1x1x1x1              8  0           PASS
+direct-cpu     ilj  1x17x13x5            1  8.18e-17    PASS
+direct-cpu     ilj  1x17x13x5            8  8.18e-17    PASS
+ttgt-cpu       ilj  1x17x13x5            1  8.18e-17    PASS
+ttgt-cpu       ilj  1x17x13x5            8  8.18e-17    PASS
+batched-cpu    ilj  1x17x13x5            1  8.18e-17    PASS
+batched-cpu    ilj  1x17x13x5            8  8.18e-17    PASS
+direct-cpu     ilj  33x1x8x3             1  7.56e-17    PASS
+direct-cpu     ilj  33x1x8x3             8  7.56e-17    PASS
+ttgt-cpu       ilj  33x1x8x3             1  7.56e-17    PASS
+ttgt-cpu       ilj  33x1x8x3             8  7.56e-17    PASS
+batched-cpu    ilj  33x1x8x3             1  7.56e-17    PASS
+batched-cpu    ilj  33x1x8x3             8  7.56e-17    PASS
+direct-cpu     ilj  12x8x1x1             1  0           PASS
+direct-cpu     ilj  12x8x1x1             8  0           PASS
+ttgt-cpu       ilj  12x8x1x1             1  0           PASS
+ttgt-cpu       ilj  12x8x1x1             8  0           PASS
+batched-cpu    ilj  12x8x1x1             1  0           PASS
+batched-cpu    ilj  12x8x1x1             8  0           PASS
+direct-cpu     ilj  5x7x1x9              1  1.12e-16    PASS
+direct-cpu     ilj  5x7x1x9              8  1.12e-16    PASS
+ttgt-cpu       ilj  5x7x1x9              1  1.12e-16    PASS
+ttgt-cpu       ilj  5x7x1x9              8  1.12e-16    PASS
+batched-cpu    ilj  5x7x1x9              1  1.12e-16    PASS
+batched-cpu    ilj  5x7x1x9              8  1.12e-16    PASS
+direct-cpu     ilj  5x7x9x1              1  0           PASS
+direct-cpu     ilj  5x7x9x1              8  0           PASS
+ttgt-cpu       ilj  5x7x9x1              1  0           PASS
+ttgt-cpu       ilj  5x7x9x1              8  0           PASS
+batched-cpu    ilj  5x7x9x1              1  0           PASS
+batched-cpu    ilj  5x7x9x1              8  0           PASS
+direct-cpu     ilj  3x6x10x14            1  1.21e-16    PASS
+direct-cpu     ilj  3x6x10x14            8  1.21e-16    PASS
+ttgt-cpu       ilj  3x6x10x14            1  1.21e-16    PASS
+ttgt-cpu       ilj  3x6x10x14            8  1.21e-16    PASS
+batched-cpu    ilj  3x6x10x14            1  1.21e-16    PASS
+batched-cpu    ilj  3x6x10x14            8  1.21e-16    PASS
+direct-cpu     ilj  16x31x29x64          1  2.12e-16    PASS
+direct-cpu     ilj  16x31x29x64          8  2.12e-16    PASS
+ttgt-cpu       ilj  16x31x29x64          1  2.12e-16    PASS
+ttgt-cpu       ilj  16x31x29x64          8  2.12e-16    PASS
+batched-cpu    ilj  16x31x29x64          1  2.12e-16    PASS
+batched-cpu    ilj  16x31x29x64          8  2.12e-16    PASS
+direct-cpu     ilj  65x33x17x129         1  2.57e-16    PASS
+direct-cpu     ilj  65x33x17x129         8  2.57e-16    PASS
+ttgt-cpu       ilj  65x33x17x129         1  2.58e-16    PASS
+ttgt-cpu       ilj  65x33x17x129         8  2.58e-16    PASS
+batched-cpu    ilj  65x33x17x129         1  2.58e-16    PASS
+batched-cpu    ilj  65x33x17x129         8  2.58e-16    PASS
+direct-cpu     ilj  3x131x67x70          1  2.24e-16    PASS
+direct-cpu     ilj  3x131x67x70          8  2.24e-16    PASS
+ttgt-cpu       ilj  3x131x67x70          1  2.24e-16    PASS
+ttgt-cpu       ilj  3x131x67x70          8  2.24e-16    PASS
+batched-cpu    ilj  3x131x67x70          1  2.24e-16    PASS
+batched-cpu    ilj  3x131x67x70          8  2.24e-16    PASS
+direct-cpu     ilj  2x70x66x300          1  6.06e-16    PASS
+direct-cpu     ilj  2x70x66x300          8  6.06e-16    PASS
+ttgt-cpu       ilj  2x70x66x300          1  3.22e-16    PASS
+ttgt-cpu       ilj  2x70x66x300          8  3.22e-16    PASS
+batched-cpu    ilj  2x70x66x300          1  3.22e-16    PASS
+batched-cpu    ilj  2x70x66x300          8  3.22e-16    PASS
+direct-cpu     ilj  3x64x40x48           1  1.97e-16    PASS
+direct-cpu     ilj  3x64x40x48           8  1.97e-16    PASS
+ttgt-cpu       ilj  3x64x40x48           1  1.97e-16    PASS
+ttgt-cpu       ilj  3x64x40x48           8  1.97e-16    PASS
+batched-cpu    ilj  3x64x40x48           1  1.97e-16    PASS
+batched-cpu    ilj  3x64x40x48           8  1.97e-16    PASS
+direct-cpu     ilj  2x101x101x131        1  2.74e-16    PASS
+direct-cpu     ilj  2x101x101x131        8  2.74e-16    PASS
+ttgt-cpu       ilj  2x101x101x131        1  2.67e-16    PASS
+ttgt-cpu       ilj  2x101x101x131        8  2.67e-16    PASS
+batched-cpu    ilj  2x101x101x131        1  2.6e-16     PASS
+batched-cpu    ilj  2x101x101x131        8  2.6e-16     PASS
+direct-cpu     ilj  1x136x7x130          1  2.58e-16    PASS
+direct-cpu     ilj  1x136x7x130          8  2.53e-16    PASS
+ttgt-cpu       ilj  1x136x7x130          1  2.52e-16    PASS
+ttgt-cpu       ilj  1x136x7x130          8  2.52e-16    PASS
+batched-cpu    ilj  1x136x7x130          1  2.52e-16    PASS
+batched-cpu    ilj  1x136x7x130          8  2.52e-16    PASS
+direct-cpu     ilj  8x136x100x130        1  2.68e-16    PASS
+direct-cpu     ilj  8x136x100x130        8  2.68e-16    PASS
+ttgt-cpu       ilj  8x136x100x130        1  2.59e-16    PASS
+ttgt-cpu       ilj  8x136x100x130        8  2.59e-16    PASS
+batched-cpu    ilj  8x136x100x130        1  2.59e-16    PASS
+batched-cpu    ilj  8x136x100x130        8  2.59e-16    PASS
+direct-cpu     ilj  70001x15x3x5         1  9.84e-17    PASS
+direct-cpu     ilj  70001x15x3x5         8  9.84e-17    PASS
+ttgt-cpu       ilj  70001x15x3x5         1  9.84e-17    PASS
+ttgt-cpu       ilj  70001x15x3x5         8  9.84e-17    PASS
+batched-cpu    ilj  70001x15x3x5         1  9.84e-17    PASS
+batched-cpu    ilj  70001x15x3x5         8  9.84e-17    PASS
+direct-cpu     ijl  7x5x3x9              1  1.24e-16    PASS
+direct-cpu     ijl  7x5x3x9              8  1.24e-16    PASS
+ttgt-cpu       ijl  7x5x3x9              1  1.24e-16    PASS
+ttgt-cpu       ijl  7x5x3x9              8  1.24e-16    PASS
+batched-cpu    ijl  7x5x3x9              1  1.24e-16    PASS
+batched-cpu    ijl  7x5x3x9              8  1.24e-16    PASS
+direct-cpu     ijl  1x1x1x1              1  0           PASS
+direct-cpu     ijl  1x1x1x1              8  0           PASS
+ttgt-cpu       ijl  1x1x1x1              1  0           PASS
+ttgt-cpu       ijl  1x1x1x1              8  0           PASS
+batched-cpu    ijl  1x1x1x1              1  0           PASS
+batched-cpu    ijl  1x1x1x1              8  0           PASS
+direct-cpu     ijl  1x17x13x5            1  1e-16       PASS
+direct-cpu     ijl  1x17x13x5            8  1e-16       PASS
+ttgt-cpu       ijl  1x17x13x5            1  1e-16       PASS
+ttgt-cpu       ijl  1x17x13x5            8  1e-16       PASS
+batched-cpu    ijl  1x17x13x5            1  1e-16       PASS
+batched-cpu    ijl  1x17x13x5            8  1e-16       PASS
+direct-cpu     ijl  33x1x8x3             1  5.67e-17    PASS
+direct-cpu     ijl  33x1x8x3             8  5.67e-17    PASS
+ttgt-cpu       ijl  33x1x8x3             1  5.01e-17    PASS
+ttgt-cpu       ijl  33x1x8x3             8  5.01e-17    PASS
+batched-cpu    ijl  33x1x8x3             1  5.01e-17    PASS
+batched-cpu    ijl  33x1x8x3             8  5.01e-17    PASS
+direct-cpu     ijl  12x8x1x1             1  0           PASS
+direct-cpu     ijl  12x8x1x1             8  0           PASS
+ttgt-cpu       ijl  12x8x1x1             1  0           PASS
+ttgt-cpu       ijl  12x8x1x1             8  0           PASS
+batched-cpu    ijl  12x8x1x1             1  0           PASS
+batched-cpu    ijl  12x8x1x1             8  0           PASS
+direct-cpu     ijl  5x7x1x9              1  8.92e-17    PASS
+direct-cpu     ijl  5x7x1x9              8  8.92e-17    PASS
+ttgt-cpu       ijl  5x7x1x9              1  8.92e-17    PASS
+ttgt-cpu       ijl  5x7x1x9              8  8.92e-17    PASS
+batched-cpu    ijl  5x7x1x9              1  8.92e-17    PASS
+batched-cpu    ijl  5x7x1x9              8  8.92e-17    PASS
+direct-cpu     ijl  5x7x9x1              1  0           PASS
+direct-cpu     ijl  5x7x9x1              8  0           PASS
+ttgt-cpu       ijl  5x7x9x1              1  0           PASS
+ttgt-cpu       ijl  5x7x9x1              8  0           PASS
+batched-cpu    ijl  5x7x9x1              1  0           PASS
+batched-cpu    ijl  5x7x9x1              8  0           PASS
+direct-cpu     ijl  3x6x10x14            1  1.46e-16    PASS
+direct-cpu     ijl  3x6x10x14            8  1.46e-16    PASS
+ttgt-cpu       ijl  3x6x10x14            1  1.46e-16    PASS
+ttgt-cpu       ijl  3x6x10x14            8  1.46e-16    PASS
+batched-cpu    ijl  3x6x10x14            1  1.46e-16    PASS
+batched-cpu    ijl  3x6x10x14            8  1.46e-16    PASS
+direct-cpu     ijl  16x31x29x64          1  2.15e-16    PASS
+direct-cpu     ijl  16x31x29x64          8  2.15e-16    PASS
+ttgt-cpu       ijl  16x31x29x64          1  2.16e-16    PASS
+ttgt-cpu       ijl  16x31x29x64          8  2.16e-16    PASS
+batched-cpu    ijl  16x31x29x64          1  2.16e-16    PASS
+batched-cpu    ijl  16x31x29x64          8  2.16e-16    PASS
+direct-cpu     ijl  65x33x17x129         1  2.57e-16    PASS
+direct-cpu     ijl  65x33x17x129         8  2.57e-16    PASS
+ttgt-cpu       ijl  65x33x17x129         1  2.56e-16    PASS
+ttgt-cpu       ijl  65x33x17x129         8  2.56e-16    PASS
+batched-cpu    ijl  65x33x17x129         1  2.68e-16    PASS
+batched-cpu    ijl  65x33x17x129         8  2.68e-16    PASS
+direct-cpu     ijl  3x131x67x70          1  2.22e-16    PASS
+direct-cpu     ijl  3x131x67x70          8  2.22e-16    PASS
+ttgt-cpu       ijl  3x131x67x70          1  2.22e-16    PASS
+ttgt-cpu       ijl  3x131x67x70          8  2.22e-16    PASS
+batched-cpu    ijl  3x131x67x70          1  2.27e-16    PASS
+batched-cpu    ijl  3x131x67x70          8  2.28e-16    PASS
+direct-cpu     ijl  2x70x66x300          1  5.96e-16    PASS
+direct-cpu     ijl  2x70x66x300          8  5.96e-16    PASS
+ttgt-cpu       ijl  2x70x66x300          1  3.13e-16    PASS
+ttgt-cpu       ijl  2x70x66x300          8  3.13e-16    PASS
+batched-cpu    ijl  2x70x66x300          1  3.13e-16    PASS
+batched-cpu    ijl  2x70x66x300          8  3.31e-16    PASS
+direct-cpu     ijl  3x64x40x48           1  2e-16       PASS
+direct-cpu     ijl  3x64x40x48           8  2e-16       PASS
+ttgt-cpu       ijl  3x64x40x48           1  2e-16       PASS
+ttgt-cpu       ijl  3x64x40x48           8  2e-16       PASS
+batched-cpu    ijl  3x64x40x48           1  2e-16       PASS
+batched-cpu    ijl  3x64x40x48           8  2e-16       PASS
+direct-cpu     ijl  2x101x101x131        1  2.7e-16     PASS
+direct-cpu     ijl  2x101x101x131        8  2.7e-16     PASS
+ttgt-cpu       ijl  2x101x101x131        1  2.6e-16     PASS
+ttgt-cpu       ijl  2x101x101x131        8  2.6e-16     PASS
+batched-cpu    ijl  2x101x101x131        1  2.55e-16    PASS
+batched-cpu    ijl  2x101x101x131        8  2.55e-16    PASS
+direct-cpu     ijl  1x136x7x130          1  2.77e-16    PASS
+direct-cpu     ijl  1x136x7x130          8  2.77e-16    PASS
+ttgt-cpu       ijl  1x136x7x130          1  2.64e-16    PASS
+ttgt-cpu       ijl  1x136x7x130          8  2.64e-16    PASS
+batched-cpu    ijl  1x136x7x130          1  2.64e-16    PASS
+batched-cpu    ijl  1x136x7x130          8  2.64e-16    PASS
+direct-cpu     ijl  8x136x100x130        1  2.67e-16    PASS
+direct-cpu     ijl  8x136x100x130        8  2.67e-16    PASS
+ttgt-cpu       ijl  8x136x100x130        1  2.57e-16    PASS
+ttgt-cpu       ijl  8x136x100x130        8  2.57e-16    PASS
+batched-cpu    ijl  8x136x100x130        1  2.59e-16    PASS
+batched-cpu    ijl  8x136x100x130        8  2.57e-16    PASS
+direct-cpu     ijl  70001x15x3x5         1  8.99e-17    PASS
+direct-cpu     ijl  70001x15x3x5         8  8.99e-17    PASS
+ttgt-cpu       ijl  70001x15x3x5         1  8.99e-17    PASS
+ttgt-cpu       ijl  70001x15x3x5         8  8.99e-17    PASS
+batched-cpu    ijl  70001x15x3x5         1  8.99e-17    PASS
+batched-cpu    ijl  70001x15x3x5         8  8.99e-17    PASS
+verify: 208 passed, 0 failed, 0 skipped (tolerance 1e-12)
+=== variant unpacked: build folder build-compute-p2-unpacked, extra CMake options '-DTN_PACK_DIRECT=OFF'
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- Looking for sgemm_
+-- Looking for sgemm_ - found
+-- Found BLAS: /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so
+-- tn_bench: BLAS /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so, cblas.h in /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/include
+-- tn_bench: commit 62201ce9e0, flags 'Release: -O3 -DNDEBUG -march=native', CUDA OFF
+-- Configuring done (5.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/ntesanovic/tn-performance/code/build-compute-p2-unpacked
+[ 36%] Building CXX object CMakeFiles/tn_bench.dir/src/main.cpp.o
+[ 36%] Building CXX object CMakeFiles/tn_bench.dir/src/verify.cpp.o
+[ 72%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/baseline.cpp.o
+[ 72%] Building CXX object CMakeFiles/tn_bench.dir/src/memory.cpp.o
+[ 72%] Building CXX object CMakeFiles/tn_bench.dir/src/backends.cpp.o
+[ 72%] Building CXX object CMakeFiles/tn_bench.dir/src/bench.cpp.o
+[ 72%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/blas.cpp.o
+[ 72%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/direct_cpu.cpp.o
+[ 81%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/ttgt_cpu.cpp.o
+[ 90%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/batched_cpu.cpp.o
+[100%] Linking CXX executable tn_bench
+[100%] Built target tn_bench
+	libgomp.so.1 => /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib64/libgomp.so.1 (0x000014c2edac6000)
+	libopenblas.so.0 => /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so.0 (0x000014c2eb303000)
+	libstdc++.so.6 => /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib64/libstdc++.so.6 (0x000014c2eb0a0000)
+AVX-512 transpose instructions (vshuff64x2): 8
+git commit:   62201ce9e0
+compiler:     GNU 13.4.0, C++ 202002
+flags:        Release: -O3 -DNDEBUG -march=native
+host:         cmp224
+cpu:          Intel(R) Xeon(R) Gold 6448Y
+threads:      8 (OMP_PLACES=cores, OMP_PROC_BIND=close)
+BLAS:         OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP
+CUDA:         disabled
+backends:     baseline direct-cpu ttgt-cpu batched-cpu
+backend        spec dims           threads  rel. error  result
+baseline       ijl  2x2x2x2 hand         1  exact       PASS
+baseline       ilj  2x2x2x2 hand         1  exact       PASS
+baseline       ijl  2x3x4x5 hand         1  exact       PASS
+baseline       ilj  2x3x4x5 hand         1  exact       PASS
+direct-cpu     ilj  7x5x3x9              1  1.15e-16    PASS
+direct-cpu     ilj  7x5x3x9              8  1.15e-16    PASS
+ttgt-cpu       ilj  7x5x3x9              1  1.15e-16    PASS
+ttgt-cpu       ilj  7x5x3x9              8  1.15e-16    PASS
+batched-cpu    ilj  7x5x3x9              1  1.15e-16    PASS
+batched-cpu    ilj  7x5x3x9              8  1.15e-16    PASS
+direct-cpu     ilj  1x1x1x1              1  0           PASS
+direct-cpu     ilj  1x1x1x1              8  0           PASS
+ttgt-cpu       ilj  1x1x1x1              1  0           PASS
+ttgt-cpu       ilj  1x1x1x1              8  0           PASS
+batched-cpu    ilj  1x1x1x1              1  0           PASS
+batched-cpu    ilj  1x1x1x1              8  0           PASS
+direct-cpu     ilj  1x17x13x5            1  8.18e-17    PASS
+direct-cpu     ilj  1x17x13x5            8  8.18e-17    PASS
+ttgt-cpu       ilj  1x17x13x5            1  8.18e-17    PASS
+ttgt-cpu       ilj  1x17x13x5            8  8.18e-17    PASS
+batched-cpu    ilj  1x17x13x5            1  8.18e-17    PASS
+batched-cpu    ilj  1x17x13x5            8  8.18e-17    PASS
+direct-cpu     ilj  33x1x8x3             1  7.56e-17    PASS
+direct-cpu     ilj  33x1x8x3             8  7.56e-17    PASS
+ttgt-cpu       ilj  33x1x8x3             1  7.56e-17    PASS
+ttgt-cpu       ilj  33x1x8x3             8  7.56e-17    PASS
+batched-cpu    ilj  33x1x8x3             1  7.56e-17    PASS
+batched-cpu    ilj  33x1x8x3             8  7.56e-17    PASS
+direct-cpu     ilj  12x8x1x1             1  0           PASS
+direct-cpu     ilj  12x8x1x1             8  0           PASS
+ttgt-cpu       ilj  12x8x1x1             1  0           PASS
+ttgt-cpu       ilj  12x8x1x1             8  0           PASS
+batched-cpu    ilj  12x8x1x1             1  0           PASS
+batched-cpu    ilj  12x8x1x1             8  0           PASS
+direct-cpu     ilj  5x7x1x9              1  1.12e-16    PASS
+direct-cpu     ilj  5x7x1x9              8  1.12e-16    PASS
+ttgt-cpu       ilj  5x7x1x9              1  1.12e-16    PASS
+ttgt-cpu       ilj  5x7x1x9              8  1.12e-16    PASS
+batched-cpu    ilj  5x7x1x9              1  1.12e-16    PASS
+batched-cpu    ilj  5x7x1x9              8  1.12e-16    PASS
+direct-cpu     ilj  5x7x9x1              1  0           PASS
+direct-cpu     ilj  5x7x9x1              8  0           PASS
+ttgt-cpu       ilj  5x7x9x1              1  0           PASS
+ttgt-cpu       ilj  5x7x9x1              8  0           PASS
+batched-cpu    ilj  5x7x9x1              1  0           PASS
+batched-cpu    ilj  5x7x9x1              8  0           PASS
+direct-cpu     ilj  3x6x10x14            1  1.21e-16    PASS
+direct-cpu     ilj  3x6x10x14            8  1.21e-16    PASS
+ttgt-cpu       ilj  3x6x10x14            1  1.21e-16    PASS
+ttgt-cpu       ilj  3x6x10x14            8  1.21e-16    PASS
+batched-cpu    ilj  3x6x10x14            1  1.21e-16    PASS
+batched-cpu    ilj  3x6x10x14            8  1.21e-16    PASS
+direct-cpu     ilj  16x31x29x64          1  2.12e-16    PASS
+direct-cpu     ilj  16x31x29x64          8  2.12e-16    PASS
+ttgt-cpu       ilj  16x31x29x64          1  2.12e-16    PASS
+ttgt-cpu       ilj  16x31x29x64          8  2.12e-16    PASS
+batched-cpu    ilj  16x31x29x64          1  2.12e-16    PASS
+batched-cpu    ilj  16x31x29x64          8  2.12e-16    PASS
+direct-cpu     ilj  65x33x17x129         1  2.57e-16    PASS
+direct-cpu     ilj  65x33x17x129         8  2.57e-16    PASS
+ttgt-cpu       ilj  65x33x17x129         1  2.58e-16    PASS
+ttgt-cpu       ilj  65x33x17x129         8  2.58e-16    PASS
+batched-cpu    ilj  65x33x17x129         1  2.58e-16    PASS
+batched-cpu    ilj  65x33x17x129         8  2.58e-16    PASS
+direct-cpu     ilj  3x131x67x70          1  2.24e-16    PASS
+direct-cpu     ilj  3x131x67x70          8  2.24e-16    PASS
+ttgt-cpu       ilj  3x131x67x70          1  2.24e-16    PASS
+ttgt-cpu       ilj  3x131x67x70          8  2.24e-16    PASS
+batched-cpu    ilj  3x131x67x70          1  2.24e-16    PASS
+batched-cpu    ilj  3x131x67x70          8  2.24e-16    PASS
+direct-cpu     ilj  2x70x66x300          1  6.06e-16    PASS
+direct-cpu     ilj  2x70x66x300          8  6.06e-16    PASS
+ttgt-cpu       ilj  2x70x66x300          1  3.22e-16    PASS
+ttgt-cpu       ilj  2x70x66x300          8  3.22e-16    PASS
+batched-cpu    ilj  2x70x66x300          1  3.22e-16    PASS
+batched-cpu    ilj  2x70x66x300          8  3.22e-16    PASS
+direct-cpu     ilj  3x64x40x48           1  1.97e-16    PASS
+direct-cpu     ilj  3x64x40x48           8  1.97e-16    PASS
+ttgt-cpu       ilj  3x64x40x48           1  1.97e-16    PASS
+ttgt-cpu       ilj  3x64x40x48           8  1.97e-16    PASS
+batched-cpu    ilj  3x64x40x48           1  1.97e-16    PASS
+batched-cpu    ilj  3x64x40x48           8  1.97e-16    PASS
+direct-cpu     ilj  2x101x101x131        1  2.74e-16    PASS
+direct-cpu     ilj  2x101x101x131        8  2.74e-16    PASS
+ttgt-cpu       ilj  2x101x101x131        1  2.67e-16    PASS
+ttgt-cpu       ilj  2x101x101x131        8  2.67e-16    PASS
+batched-cpu    ilj  2x101x101x131        1  2.6e-16     PASS
+batched-cpu    ilj  2x101x101x131        8  2.6e-16     PASS
+direct-cpu     ilj  1x136x7x130          1  2.58e-16    PASS
+direct-cpu     ilj  1x136x7x130          8  2.53e-16    PASS
+ttgt-cpu       ilj  1x136x7x130          1  2.52e-16    PASS
+ttgt-cpu       ilj  1x136x7x130          8  2.52e-16    PASS
+batched-cpu    ilj  1x136x7x130          1  2.52e-16    PASS
+batched-cpu    ilj  1x136x7x130          8  2.52e-16    PASS
+direct-cpu     ilj  8x136x100x130        1  2.68e-16    PASS
+direct-cpu     ilj  8x136x100x130        8  2.68e-16    PASS
+ttgt-cpu       ilj  8x136x100x130        1  2.59e-16    PASS
+ttgt-cpu       ilj  8x136x100x130        8  2.59e-16    PASS
+batched-cpu    ilj  8x136x100x130        1  2.59e-16    PASS
+batched-cpu    ilj  8x136x100x130        8  2.59e-16    PASS
+direct-cpu     ilj  70001x15x3x5         1  9.84e-17    PASS
+direct-cpu     ilj  70001x15x3x5         8  9.84e-17    PASS
+ttgt-cpu       ilj  70001x15x3x5         1  9.84e-17    PASS
+ttgt-cpu       ilj  70001x15x3x5         8  9.84e-17    PASS
+batched-cpu    ilj  70001x15x3x5         1  9.84e-17    PASS
+batched-cpu    ilj  70001x15x3x5         8  9.84e-17    PASS
+direct-cpu     ijl  7x5x3x9              1  1.24e-16    PASS
+direct-cpu     ijl  7x5x3x9              8  1.24e-16    PASS
+ttgt-cpu       ijl  7x5x3x9              1  1.24e-16    PASS
+ttgt-cpu       ijl  7x5x3x9              8  1.24e-16    PASS
+batched-cpu    ijl  7x5x3x9              1  1.24e-16    PASS
+batched-cpu    ijl  7x5x3x9              8  1.24e-16    PASS
+direct-cpu     ijl  1x1x1x1              1  0           PASS
+direct-cpu     ijl  1x1x1x1              8  0           PASS
+ttgt-cpu       ijl  1x1x1x1              1  0           PASS
+ttgt-cpu       ijl  1x1x1x1              8  0           PASS
+batched-cpu    ijl  1x1x1x1              1  0           PASS
+batched-cpu    ijl  1x1x1x1              8  0           PASS
+direct-cpu     ijl  1x17x13x5            1  1e-16       PASS
+direct-cpu     ijl  1x17x13x5            8  1e-16       PASS
+ttgt-cpu       ijl  1x17x13x5            1  1e-16       PASS
+ttgt-cpu       ijl  1x17x13x5            8  1e-16       PASS
+batched-cpu    ijl  1x17x13x5            1  1e-16       PASS
+batched-cpu    ijl  1x17x13x5            8  1e-16       PASS
+direct-cpu     ijl  33x1x8x3             1  5.67e-17    PASS
+direct-cpu     ijl  33x1x8x3             8  5.67e-17    PASS
+ttgt-cpu       ijl  33x1x8x3             1  5.01e-17    PASS
+ttgt-cpu       ijl  33x1x8x3             8  5.01e-17    PASS
+batched-cpu    ijl  33x1x8x3             1  5.01e-17    PASS
+batched-cpu    ijl  33x1x8x3             8  5.01e-17    PASS
+direct-cpu     ijl  12x8x1x1             1  0           PASS
+direct-cpu     ijl  12x8x1x1             8  0           PASS
+ttgt-cpu       ijl  12x8x1x1             1  0           PASS
+ttgt-cpu       ijl  12x8x1x1             8  0           PASS
+batched-cpu    ijl  12x8x1x1             1  0           PASS
+batched-cpu    ijl  12x8x1x1             8  0           PASS
+direct-cpu     ijl  5x7x1x9              1  8.92e-17    PASS
+direct-cpu     ijl  5x7x1x9              8  8.92e-17    PASS
+ttgt-cpu       ijl  5x7x1x9              1  8.92e-17    PASS
+ttgt-cpu       ijl  5x7x1x9              8  8.92e-17    PASS
+batched-cpu    ijl  5x7x1x9              1  8.92e-17    PASS
+batched-cpu    ijl  5x7x1x9              8  8.92e-17    PASS
+direct-cpu     ijl  5x7x9x1              1  0           PASS
+direct-cpu     ijl  5x7x9x1              8  0           PASS
+ttgt-cpu       ijl  5x7x9x1              1  0           PASS
+ttgt-cpu       ijl  5x7x9x1              8  0           PASS
+batched-cpu    ijl  5x7x9x1              1  0           PASS
+batched-cpu    ijl  5x7x9x1              8  0           PASS
+direct-cpu     ijl  3x6x10x14            1  1.46e-16    PASS
+direct-cpu     ijl  3x6x10x14            8  1.46e-16    PASS
+ttgt-cpu       ijl  3x6x10x14            1  1.46e-16    PASS
+ttgt-cpu       ijl  3x6x10x14            8  1.46e-16    PASS
+batched-cpu    ijl  3x6x10x14            1  1.46e-16    PASS
+batched-cpu    ijl  3x6x10x14            8  1.46e-16    PASS
+direct-cpu     ijl  16x31x29x64          1  2.15e-16    PASS
+direct-cpu     ijl  16x31x29x64          8  2.15e-16    PASS
+ttgt-cpu       ijl  16x31x29x64          1  2.16e-16    PASS
+ttgt-cpu       ijl  16x31x29x64          8  2.16e-16    PASS
+batched-cpu    ijl  16x31x29x64          1  2.16e-16    PASS
+batched-cpu    ijl  16x31x29x64          8  2.16e-16    PASS
+direct-cpu     ijl  65x33x17x129         1  2.57e-16    PASS
+direct-cpu     ijl  65x33x17x129         8  2.57e-16    PASS
+ttgt-cpu       ijl  65x33x17x129         1  2.56e-16    PASS
+ttgt-cpu       ijl  65x33x17x129         8  2.56e-16    PASS
+batched-cpu    ijl  65x33x17x129         1  2.68e-16    PASS
+batched-cpu    ijl  65x33x17x129         8  2.68e-16    PASS
+direct-cpu     ijl  3x131x67x70          1  2.22e-16    PASS
+direct-cpu     ijl  3x131x67x70          8  2.22e-16    PASS
+ttgt-cpu       ijl  3x131x67x70          1  2.22e-16    PASS
+ttgt-cpu       ijl  3x131x67x70          8  2.22e-16    PASS
+batched-cpu    ijl  3x131x67x70          1  2.27e-16    PASS
+batched-cpu    ijl  3x131x67x70          8  2.28e-16    PASS
+direct-cpu     ijl  2x70x66x300          1  5.96e-16    PASS
+direct-cpu     ijl  2x70x66x300          8  5.96e-16    PASS
+ttgt-cpu       ijl  2x70x66x300          1  3.13e-16    PASS
+ttgt-cpu       ijl  2x70x66x300          8  3.13e-16    PASS
+batched-cpu    ijl  2x70x66x300          1  3.13e-16    PASS
+batched-cpu    ijl  2x70x66x300          8  3.31e-16    PASS
+direct-cpu     ijl  3x64x40x48           1  2e-16       PASS
+direct-cpu     ijl  3x64x40x48           8  2e-16       PASS
+ttgt-cpu       ijl  3x64x40x48           1  2e-16       PASS
+ttgt-cpu       ijl  3x64x40x48           8  2e-16       PASS
+batched-cpu    ijl  3x64x40x48           1  2e-16       PASS
+batched-cpu    ijl  3x64x40x48           8  2e-16       PASS
+direct-cpu     ijl  2x101x101x131        1  2.7e-16     PASS
+direct-cpu     ijl  2x101x101x131        8  2.7e-16     PASS
+ttgt-cpu       ijl  2x101x101x131        1  2.6e-16     PASS
+ttgt-cpu       ijl  2x101x101x131        8  2.6e-16     PASS
+batched-cpu    ijl  2x101x101x131        1  2.55e-16    PASS
+batched-cpu    ijl  2x101x101x131        8  2.55e-16    PASS
+direct-cpu     ijl  1x136x7x130          1  2.77e-16    PASS
+direct-cpu     ijl  1x136x7x130          8  2.77e-16    PASS
+ttgt-cpu       ijl  1x136x7x130          1  2.64e-16    PASS
+ttgt-cpu       ijl  1x136x7x130          8  2.64e-16    PASS
+batched-cpu    ijl  1x136x7x130          1  2.64e-16    PASS
+batched-cpu    ijl  1x136x7x130          8  2.64e-16    PASS
+direct-cpu     ijl  8x136x100x130        1  2.67e-16    PASS
+direct-cpu     ijl  8x136x100x130        8  2.67e-16    PASS
+ttgt-cpu       ijl  8x136x100x130        1  2.57e-16    PASS
+ttgt-cpu       ijl  8x136x100x130        8  2.57e-16    PASS
+batched-cpu    ijl  8x136x100x130        1  2.59e-16    PASS
+batched-cpu    ijl  8x136x100x130        8  2.57e-16    PASS
+direct-cpu     ijl  70001x15x3x5         1  8.99e-17    PASS
+direct-cpu     ijl  70001x15x3x5         8  8.99e-17    PASS
+ttgt-cpu       ijl  70001x15x3x5         1  8.99e-17    PASS
+ttgt-cpu       ijl  70001x15x3x5         8  8.99e-17    PASS
+batched-cpu    ijl  70001x15x3x5         1  8.99e-17    PASS
+batched-cpu    ijl  70001x15x3x5         8  8.99e-17    PASS
+verify: 208 passed, 0 failed, 0 skipped (tolerance 1e-12)
+=== variant scalartr: build folder build-compute-p2-scalartr, extra CMake options '-DTN_SIMD_TRANSPOSE=OFF'
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- Looking for sgemm_
+-- Looking for sgemm_ - found
+-- Found BLAS: /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so
+-- tn_bench: BLAS /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so, cblas.h in /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/include
+-- tn_bench: commit 62201ce9e0, flags 'Release: -O3 -DNDEBUG -march=native', CUDA OFF
+-- Configuring done (3.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/ntesanovic/tn-performance/code/build-compute-p2-scalartr
+[  9%] Building CXX object CMakeFiles/tn_bench.dir/src/bench.cpp.o
+[ 18%] Building CXX object CMakeFiles/tn_bench.dir/src/backends.cpp.o
+[ 27%] Building CXX object CMakeFiles/tn_bench.dir/src/memory.cpp.o
+[ 36%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/baseline.cpp.o
+[ 54%] Building CXX object CMakeFiles/tn_bench.dir/src/verify.cpp.o
+[ 54%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/blas.cpp.o
+[ 72%] Building CXX object CMakeFiles/tn_bench.dir/src/main.cpp.o
+[ 72%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/direct_cpu.cpp.o
+[ 81%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/ttgt_cpu.cpp.o
+[ 90%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/batched_cpu.cpp.o
+[100%] Linking CXX executable tn_bench
+[100%] Built target tn_bench
+	libgomp.so.1 => /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib64/libgomp.so.1 (0x0000147fd71f4000)
+	libopenblas.so.0 => /apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib/libopenblas.so.0 (0x0000147fd4a31000)
+	libstdc++.so.6 => /apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib64/libstdc++.so.6 (0x0000147fd47ce000)
+AVX-512 transpose instructions (vshuff64x2): 0
+git commit:   62201ce9e0
+compiler:     GNU 13.4.0, C++ 202002
+flags:        Release: -O3 -DNDEBUG -march=native
+host:         cmp224
+cpu:          Intel(R) Xeon(R) Gold 6448Y
+threads:      8 (OMP_PLACES=cores, OMP_PROC_BIND=close)
+BLAS:         OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP
+CUDA:         disabled
+backends:     baseline direct-cpu ttgt-cpu batched-cpu
+backend        spec dims           threads  rel. error  result
+baseline       ijl  2x2x2x2 hand         1  exact       PASS
+baseline       ilj  2x2x2x2 hand         1  exact       PASS
+baseline       ijl  2x3x4x5 hand         1  exact       PASS
+baseline       ilj  2x3x4x5 hand         1  exact       PASS
+direct-cpu     ilj  7x5x3x9              1  1.15e-16    PASS
+direct-cpu     ilj  7x5x3x9              8  1.15e-16    PASS
+ttgt-cpu       ilj  7x5x3x9              1  1.15e-16    PASS
+ttgt-cpu       ilj  7x5x3x9              8  1.15e-16    PASS
+batched-cpu    ilj  7x5x3x9              1  1.15e-16    PASS
+batched-cpu    ilj  7x5x3x9              8  1.15e-16    PASS
+direct-cpu     ilj  1x1x1x1              1  0           PASS
+direct-cpu     ilj  1x1x1x1              8  0           PASS
+ttgt-cpu       ilj  1x1x1x1              1  0           PASS
+ttgt-cpu       ilj  1x1x1x1              8  0           PASS
+batched-cpu    ilj  1x1x1x1              1  0           PASS
+batched-cpu    ilj  1x1x1x1              8  0           PASS
+direct-cpu     ilj  1x17x13x5            1  8.18e-17    PASS
+direct-cpu     ilj  1x17x13x5            8  8.18e-17    PASS
+ttgt-cpu       ilj  1x17x13x5            1  8.18e-17    PASS
+ttgt-cpu       ilj  1x17x13x5            8  8.18e-17    PASS
+batched-cpu    ilj  1x17x13x5            1  8.18e-17    PASS
+batched-cpu    ilj  1x17x13x5            8  8.18e-17    PASS
+direct-cpu     ilj  33x1x8x3             1  7.56e-17    PASS
+direct-cpu     ilj  33x1x8x3             8  7.56e-17    PASS
+ttgt-cpu       ilj  33x1x8x3             1  7.56e-17    PASS
+ttgt-cpu       ilj  33x1x8x3             8  7.56e-17    PASS
+batched-cpu    ilj  33x1x8x3             1  7.56e-17    PASS
+batched-cpu    ilj  33x1x8x3             8  7.56e-17    PASS
+direct-cpu     ilj  12x8x1x1             1  0           PASS
+direct-cpu     ilj  12x8x1x1             8  0           PASS
+ttgt-cpu       ilj  12x8x1x1             1  0           PASS
+ttgt-cpu       ilj  12x8x1x1             8  0           PASS
+batched-cpu    ilj  12x8x1x1             1  0           PASS
+batched-cpu    ilj  12x8x1x1             8  0           PASS
+direct-cpu     ilj  5x7x1x9              1  1.12e-16    PASS
+direct-cpu     ilj  5x7x1x9              8  1.12e-16    PASS
+ttgt-cpu       ilj  5x7x1x9              1  1.12e-16    PASS
+ttgt-cpu       ilj  5x7x1x9              8  1.12e-16    PASS
+batched-cpu    ilj  5x7x1x9              1  1.12e-16    PASS
+batched-cpu    ilj  5x7x1x9              8  1.12e-16    PASS
+direct-cpu     ilj  5x7x9x1              1  0           PASS
+direct-cpu     ilj  5x7x9x1              8  0           PASS
+ttgt-cpu       ilj  5x7x9x1              1  0           PASS
+ttgt-cpu       ilj  5x7x9x1              8  0           PASS
+batched-cpu    ilj  5x7x9x1              1  0           PASS
+batched-cpu    ilj  5x7x9x1              8  0           PASS
+direct-cpu     ilj  3x6x10x14            1  1.21e-16    PASS
+direct-cpu     ilj  3x6x10x14            8  1.21e-16    PASS
+ttgt-cpu       ilj  3x6x10x14            1  1.21e-16    PASS
+ttgt-cpu       ilj  3x6x10x14            8  1.21e-16    PASS
+batched-cpu    ilj  3x6x10x14            1  1.21e-16    PASS
+batched-cpu    ilj  3x6x10x14            8  1.21e-16    PASS
+direct-cpu     ilj  16x31x29x64          1  2.12e-16    PASS
+direct-cpu     ilj  16x31x29x64          8  2.12e-16    PASS
+ttgt-cpu       ilj  16x31x29x64          1  2.12e-16    PASS
+ttgt-cpu       ilj  16x31x29x64          8  2.12e-16    PASS
+batched-cpu    ilj  16x31x29x64          1  2.12e-16    PASS
+batched-cpu    ilj  16x31x29x64          8  2.12e-16    PASS
+direct-cpu     ilj  65x33x17x129         1  2.57e-16    PASS
+direct-cpu     ilj  65x33x17x129         8  2.57e-16    PASS
+ttgt-cpu       ilj  65x33x17x129         1  2.58e-16    PASS
+ttgt-cpu       ilj  65x33x17x129         8  2.58e-16    PASS
+batched-cpu    ilj  65x33x17x129         1  2.58e-16    PASS
+batched-cpu    ilj  65x33x17x129         8  2.58e-16    PASS
+direct-cpu     ilj  3x131x67x70          1  2.24e-16    PASS
+direct-cpu     ilj  3x131x67x70          8  2.24e-16    PASS
+ttgt-cpu       ilj  3x131x67x70          1  2.24e-16    PASS
+ttgt-cpu       ilj  3x131x67x70          8  2.24e-16    PASS
+batched-cpu    ilj  3x131x67x70          1  2.24e-16    PASS
+batched-cpu    ilj  3x131x67x70          8  2.24e-16    PASS
+direct-cpu     ilj  2x70x66x300          1  6.06e-16    PASS
+direct-cpu     ilj  2x70x66x300          8  6.06e-16    PASS
+ttgt-cpu       ilj  2x70x66x300          1  3.22e-16    PASS
+ttgt-cpu       ilj  2x70x66x300          8  3.22e-16    PASS
+batched-cpu    ilj  2x70x66x300          1  3.22e-16    PASS
+batched-cpu    ilj  2x70x66x300          8  3.22e-16    PASS
+direct-cpu     ilj  3x64x40x48           1  1.97e-16    PASS
+direct-cpu     ilj  3x64x40x48           8  1.97e-16    PASS
+ttgt-cpu       ilj  3x64x40x48           1  1.97e-16    PASS
+ttgt-cpu       ilj  3x64x40x48           8  1.97e-16    PASS
+batched-cpu    ilj  3x64x40x48           1  1.97e-16    PASS
+batched-cpu    ilj  3x64x40x48           8  1.97e-16    PASS
+direct-cpu     ilj  2x101x101x131        1  2.74e-16    PASS
+direct-cpu     ilj  2x101x101x131        8  2.74e-16    PASS
+ttgt-cpu       ilj  2x101x101x131        1  2.67e-16    PASS
+ttgt-cpu       ilj  2x101x101x131        8  2.67e-16    PASS
+batched-cpu    ilj  2x101x101x131        1  2.6e-16     PASS
+batched-cpu    ilj  2x101x101x131        8  2.6e-16     PASS
+direct-cpu     ilj  1x136x7x130          1  2.58e-16    PASS
+direct-cpu     ilj  1x136x7x130          8  2.53e-16    PASS
+ttgt-cpu       ilj  1x136x7x130          1  2.52e-16    PASS
+ttgt-cpu       ilj  1x136x7x130          8  2.52e-16    PASS
+batched-cpu    ilj  1x136x7x130          1  2.52e-16    PASS
+batched-cpu    ilj  1x136x7x130          8  2.52e-16    PASS
+direct-cpu     ilj  8x136x100x130        1  2.68e-16    PASS
+direct-cpu     ilj  8x136x100x130        8  2.68e-16    PASS
+ttgt-cpu       ilj  8x136x100x130        1  2.59e-16    PASS
+ttgt-cpu       ilj  8x136x100x130        8  2.59e-16    PASS
+batched-cpu    ilj  8x136x100x130        1  2.59e-16    PASS
+batched-cpu    ilj  8x136x100x130        8  2.59e-16    PASS
+direct-cpu     ilj  70001x15x3x5         1  9.84e-17    PASS
+direct-cpu     ilj  70001x15x3x5         8  9.84e-17    PASS
+ttgt-cpu       ilj  70001x15x3x5         1  9.84e-17    PASS
+ttgt-cpu       ilj  70001x15x3x5         8  9.84e-17    PASS
+batched-cpu    ilj  70001x15x3x5         1  9.84e-17    PASS
+batched-cpu    ilj  70001x15x3x5         8  9.84e-17    PASS
+direct-cpu     ijl  7x5x3x9              1  1.24e-16    PASS
+direct-cpu     ijl  7x5x3x9              8  1.24e-16    PASS
+ttgt-cpu       ijl  7x5x3x9              1  1.24e-16    PASS
+ttgt-cpu       ijl  7x5x3x9              8  1.24e-16    PASS
+batched-cpu    ijl  7x5x3x9              1  1.24e-16    PASS
+batched-cpu    ijl  7x5x3x9              8  1.24e-16    PASS
+direct-cpu     ijl  1x1x1x1              1  0           PASS
+direct-cpu     ijl  1x1x1x1              8  0           PASS
+ttgt-cpu       ijl  1x1x1x1              1  0           PASS
+ttgt-cpu       ijl  1x1x1x1              8  0           PASS
+batched-cpu    ijl  1x1x1x1              1  0           PASS
+batched-cpu    ijl  1x1x1x1              8  0           PASS
+direct-cpu     ijl  1x17x13x5            1  1e-16       PASS
+direct-cpu     ijl  1x17x13x5            8  1e-16       PASS
+ttgt-cpu       ijl  1x17x13x5            1  1e-16       PASS
+ttgt-cpu       ijl  1x17x13x5            8  1e-16       PASS
+batched-cpu    ijl  1x17x13x5            1  1e-16       PASS
+batched-cpu    ijl  1x17x13x5            8  1e-16       PASS
+direct-cpu     ijl  33x1x8x3             1  5.67e-17    PASS
+direct-cpu     ijl  33x1x8x3             8  5.67e-17    PASS
+ttgt-cpu       ijl  33x1x8x3             1  5.01e-17    PASS
+ttgt-cpu       ijl  33x1x8x3             8  5.01e-17    PASS
+batched-cpu    ijl  33x1x8x3             1  5.01e-17    PASS
+batched-cpu    ijl  33x1x8x3             8  5.01e-17    PASS
+direct-cpu     ijl  12x8x1x1             1  0           PASS
+direct-cpu     ijl  12x8x1x1             8  0           PASS
+ttgt-cpu       ijl  12x8x1x1             1  0           PASS
+ttgt-cpu       ijl  12x8x1x1             8  0           PASS
+batched-cpu    ijl  12x8x1x1             1  0           PASS
+batched-cpu    ijl  12x8x1x1             8  0           PASS
+direct-cpu     ijl  5x7x1x9              1  8.92e-17    PASS
+direct-cpu     ijl  5x7x1x9              8  8.92e-17    PASS
+ttgt-cpu       ijl  5x7x1x9              1  8.92e-17    PASS
+ttgt-cpu       ijl  5x7x1x9              8  8.92e-17    PASS
+batched-cpu    ijl  5x7x1x9              1  8.92e-17    PASS
+batched-cpu    ijl  5x7x1x9              8  8.92e-17    PASS
+direct-cpu     ijl  5x7x9x1              1  0           PASS
+direct-cpu     ijl  5x7x9x1              8  0           PASS
+ttgt-cpu       ijl  5x7x9x1              1  0           PASS
+ttgt-cpu       ijl  5x7x9x1              8  0           PASS
+batched-cpu    ijl  5x7x9x1              1  0           PASS
+batched-cpu    ijl  5x7x9x1              8  0           PASS
+direct-cpu     ijl  3x6x10x14            1  1.46e-16    PASS
+direct-cpu     ijl  3x6x10x14            8  1.46e-16    PASS
+ttgt-cpu       ijl  3x6x10x14            1  1.46e-16    PASS
+ttgt-cpu       ijl  3x6x10x14            8  1.46e-16    PASS
+batched-cpu    ijl  3x6x10x14            1  1.46e-16    PASS
+batched-cpu    ijl  3x6x10x14            8  1.46e-16    PASS
+direct-cpu     ijl  16x31x29x64          1  2.15e-16    PASS
+direct-cpu     ijl  16x31x29x64          8  2.15e-16    PASS
+ttgt-cpu       ijl  16x31x29x64          1  2.16e-16    PASS
+ttgt-cpu       ijl  16x31x29x64          8  2.16e-16    PASS
+batched-cpu    ijl  16x31x29x64          1  2.16e-16    PASS
+batched-cpu    ijl  16x31x29x64          8  2.16e-16    PASS
+direct-cpu     ijl  65x33x17x129         1  2.57e-16    PASS
+direct-cpu     ijl  65x33x17x129         8  2.57e-16    PASS
+ttgt-cpu       ijl  65x33x17x129         1  2.56e-16    PASS
+ttgt-cpu       ijl  65x33x17x129         8  2.56e-16    PASS
+batched-cpu    ijl  65x33x17x129         1  2.68e-16    PASS
+batched-cpu    ijl  65x33x17x129         8  2.68e-16    PASS
+direct-cpu     ijl  3x131x67x70          1  2.22e-16    PASS
+direct-cpu     ijl  3x131x67x70          8  2.22e-16    PASS
+ttgt-cpu       ijl  3x131x67x70          1  2.22e-16    PASS
+ttgt-cpu       ijl  3x131x67x70          8  2.22e-16    PASS
+batched-cpu    ijl  3x131x67x70          1  2.27e-16    PASS
+batched-cpu    ijl  3x131x67x70          8  2.28e-16    PASS
+direct-cpu     ijl  2x70x66x300          1  5.96e-16    PASS
+direct-cpu     ijl  2x70x66x300          8  5.96e-16    PASS
+ttgt-cpu       ijl  2x70x66x300          1  3.13e-16    PASS
+ttgt-cpu       ijl  2x70x66x300          8  3.13e-16    PASS
+batched-cpu    ijl  2x70x66x300          1  3.13e-16    PASS
+batched-cpu    ijl  2x70x66x300          8  3.31e-16    PASS
+direct-cpu     ijl  3x64x40x48           1  2e-16       PASS
+direct-cpu     ijl  3x64x40x48           8  2e-16       PASS
+ttgt-cpu       ijl  3x64x40x48           1  2e-16       PASS
+ttgt-cpu       ijl  3x64x40x48           8  2e-16       PASS
+batched-cpu    ijl  3x64x40x48           1  2e-16       PASS
+batched-cpu    ijl  3x64x40x48           8  2e-16       PASS
+direct-cpu     ijl  2x101x101x131        1  2.7e-16     PASS
+direct-cpu     ijl  2x101x101x131        8  2.7e-16     PASS
+ttgt-cpu       ijl  2x101x101x131        1  2.6e-16     PASS
+ttgt-cpu       ijl  2x101x101x131        8  2.6e-16     PASS
+batched-cpu    ijl  2x101x101x131        1  2.55e-16    PASS
+batched-cpu    ijl  2x101x101x131        8  2.55e-16    PASS
+direct-cpu     ijl  1x136x7x130          1  2.77e-16    PASS
+direct-cpu     ijl  1x136x7x130          8  2.77e-16    PASS
+ttgt-cpu       ijl  1x136x7x130          1  2.64e-16    PASS
+ttgt-cpu       ijl  1x136x7x130          8  2.64e-16    PASS
+batched-cpu    ijl  1x136x7x130          1  2.64e-16    PASS
+batched-cpu    ijl  1x136x7x130          8  2.64e-16    PASS
+direct-cpu     ijl  8x136x100x130        1  2.67e-16    PASS
+direct-cpu     ijl  8x136x100x130        8  2.67e-16    PASS
+ttgt-cpu       ijl  8x136x100x130        1  2.57e-16    PASS
+ttgt-cpu       ijl  8x136x100x130        8  2.57e-16    PASS
+batched-cpu    ijl  8x136x100x130        1  2.59e-16    PASS
+batched-cpu    ijl  8x136x100x130        8  2.57e-16    PASS
+direct-cpu     ijl  70001x15x3x5         1  8.99e-17    PASS
+direct-cpu     ijl  70001x15x3x5         8  8.99e-17    PASS
+ttgt-cpu       ijl  70001x15x3x5         1  8.99e-17    PASS
+ttgt-cpu       ijl  70001x15x3x5         8  8.99e-17    PASS
+batched-cpu    ijl  70001x15x3x5         1  8.99e-17    PASS
+batched-cpu    ijl  70001x15x3x5         8  8.99e-17    PASS
+verify: 208 passed, 0 failed, 0 skipped (tolerance 1e-12)
+host,partition,job_id,git_commit,compiler,flags,modules,library,device,source,backend,variant,case,dims,threads,places,bind,serial_init,seed,warmup,rep,flops,total_s,upload_s,download_s,transpose_B_s,gemm_s,transpose_A_s,thread_busy_s
+cmp224,compute-p2,1637246,62201ce9e0,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,baseline,,ilj,32x32x32x32,1,cores,close,0,1,2,0,2097152,0.000713846646,,,0,0,0,
+cmp224,compute-p2,1637246,62201ce9e0,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,baseline,,ilj,32x32x32x32,1,cores,close,0,1,2,1,2097152,0.000725451857,,,0,0,0,
+cmp224,compute-p2,1637246,62201ce9e0,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,baseline,,ilj,32x32x32x32,1,cores,close,0,1,2,2,2097152,0.00062838709,,,0,0,0,
+baseline ilj 32x32x32x32 threads=1: median 0.000713847 s, 2.938 GFlop/s over 3 reps
+host,partition,job_id,git_commit,compiler,flags,modules,library,device,source,backend,variant,case,dims,threads,places,bind,serial_init,seed,warmup,rep,flops,total_s,upload_s,download_s,transpose_B_s,gemm_s,transpose_A_s,thread_busy_s
+cmp224,compute-p2,1637246,62201ce9e0,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,batched-cpu,,ilj,64x64x64x64,8,cores,close,0,1,2,0,33554432,8.36551189e-05,,,0,8.35210085e-05,0,7.98609108e-05;6.37951307e-05;7.98562542e-05;7.56089576e-05;8.0013182e-05;8.02017748e-05;7.56448135e-05;7.21500255e-05
+cmp224,compute-p2,1637246,62201ce9e0,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,batched-cpu,,ilj,64x64x64x64,8,cores,close,0,1,2,1,33554432,8.35228711e-05,,,0,8.34409148e-05,0,7.55949877e-05;5.57349995e-05;7.55758956e-05;5.56539744e-05;8.14911909e-05;6.37299381e-05;5.52469864e-05;7.21910037e-05
+cmp224,compute-p2,1637246,62201ce9e0,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,batched-cpu,,ilj,64x64x64x64,8,cores,close,0,1,2,2,33554432,7.39311799e-05,,,0,7.38506205e-05,0,5.56921586e-05;5.57932071e-05;5.54169528e-05;5.56223094e-05;6.31101429e-05;5.56292944e-05;5.53037971e-05;7.22338445e-05
+batched-cpu ilj 64x64x64x64 threads=8: median 8.35229e-05 s, 401.739 GFlop/s over 3 reps
+host,partition,job_id,git_commit,compiler,flags,modules,library,device,source,backend,variant,case,dims,threads,places,bind,serial_init,seed,warmup,rep,flops,total_s,upload_s,download_s,transpose_B_s,gemm_s,transpose_A_s,thread_busy_s
+cmp224,compute-p2,1637246,62201ce9e0,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,ttgt-cpu,transpose avx512-8x8,ilj,64x64x64x64,8,cores,close,0,1,2,0,33554432,0.000500658061,,,2.15349719e-05,0.000462453812,1.65109523e-05,3.52142379e-05;1.90152787e-05;1.83982775e-05;1.84117816e-05;1.94110908e-05;1.86231919e-05;1.85980462e-05;1.97896734e-05
+cmp224,compute-p2,1637246,62201ce9e0,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,ttgt-cpu,transpose avx512-8x8,ilj,64x64x64x64,8,cores,close,0,1,2,1,33554432,0.000242494047,,,1.51786953e-05,0.000210588332,1.65388919e-05,2.88919546e-05;1.88471749e-05;1.82888471e-05;1.83978118e-05;1.92620791e-05;1.82990916e-05;1.82893127e-05;1.98120251e-05
+cmp224,compute-p2,1637246,62201ce9e0,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,ttgt-cpu,transpose avx512-8x8,ilj,64x64x64x64,8,cores,close,0,1,2,2,33554432,0.00022683572,,,1.44331716e-05,0.000195849221,1.63959339e-05,2.80188397e-05;1.89649872e-05;1.82483345e-05;1.81077048e-05;1.87754631e-05;1.84308738e-05;1.84779055e-05;1.91861764e-05
+ttgt-cpu transpose avx512-8x8 ilj 64x64x64x64 threads=8: median 0.000242494 s, 138.372 GFlop/s over 3 reps
+host,partition,job_id,git_commit,compiler,flags,modules,library,device,source,backend,variant,case,dims,threads,places,bind,serial_init,seed,warmup,rep,flops,total_s,upload_s,download_s,transpose_B_s,gemm_s,transpose_A_s,thread_busy_s
+cmp224,compute-p2,1637246,62201ce9e0,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,direct-cpu,avx512 6x16 packed,ilj,64x64x64x64,8,cores,close,0,1,2,0,33554432,9.58843157e-05,,,0,9.54302959e-05,0,8.93147662e-05;8.84020701e-05;7.60788098e-05;8.02231953e-05;8.02562572e-05;9.126449e-05;9.14880075e-05;9.13310796e-05
+cmp224,compute-p2,1637246,62201ce9e0,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,direct-cpu,avx512 6x16 packed,ilj,64x64x64x64,8,cores,close,0,1,2,1,33554432,9.43941996e-05,,,0,9.42428596e-05,0,7.35069625e-05;7.11688772e-05;7.20163807e-05;8.63890164e-05;8.62735324e-05;9.14442353e-05;9.04928893e-05;8.07181932e-05
+cmp224,compute-p2,1637246,62201ce9e0,GNU 13.4.0,Release: -O3 -DNDEBUG -march=native,2026:cpu-avx512:compilers:gcc-runtime/11.5.0-dochoxh:zlib/1.3.2-pcitqua:zstd/1.5.7-kjuyfvy:binutils/2.46.0:gmp/6.3.0-ohaxjlw:mpfr/4.2.2-ph2v5q3:mpc/1.3.1-ihp4wjl:gcc/13.4.0:openblas/0.3.30_threads_openmp:cmake/3.31.11,OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP,Intel(R) Xeon(R) Gold 6448Y,cpp,direct-cpu,avx512 6x16 packed,ilj,64x64x64x64,8,cores,close,0,1,2,2,33554432,7.9233665e-05,,,0,7.91521743e-05,0,6.35031611e-05;6.23739325e-05;6.3683372e-05;7.70925544e-05;7.6668337e-05;6.32284209e-05;6.29858114e-05;6.36191107e-05
+direct-cpu avx512 6x16 packed ilj 64x64x64x64 threads=8: median 9.43942e-05 s, 355.471 GFlop/s over 3 reps
