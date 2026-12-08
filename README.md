@@ -112,13 +112,19 @@ measures anything.
 sbatch slurm/probe.slurm                                         # machine facts: caches, NUMA numbering, likwid
 sbatch --export=ALL,TN_VARIANTS=all slurm/build_verify_cpu.slurm # build-compute-p2, -unpacked, -scalartr
 sbatch --partition=gpu-a100 slurm/build_verify_gpu.slurm         # build-gpu-a100
-bash slurm/submit.sh e0                                          # one experiment; extra options go to sbatch,
-bash slurm/submit.sh e1 --dependency=afterok:<build job id>      # e.g. wait for the build job
+bash slurm/submit.sh e0                                          # one experiment
+bash slurm/submit.sh e2 e3 e4                                    # several in one job, on one node, in this order
+bash slurm/submit.sh cpu-all                                     # e0 e1 e3 e2 e4 e5 e7 e6 (priority order), 7.5 h
+bash slurm/submit.sh gpu-all --dependency=afterok:<build job id> # g0 g1 g2; options after the names go to sbatch
 ```
+
+A job runs the checks and `--verify` once, then its experiments in the given order. CPU (`e*`) and GPU (`g*`)
+experiments need separate jobs; an experiment may appear only once per job. The time limit is the sum of the
+experiments' limits.
 
 | Experiment | Script | What |
 |---|---|---|
-| `e0` | `slurm/ceilings_cpu.slurm` | CPU ceilings: `dgemm` rate with `tn_bench`; memory, cache and FMA rates with `likwid-bench` |
+| `e0` | `slurm/sweep_cpu.slurm` | CPU ceilings: `dgemm` rate with `tn_bench`; memory, cache and FMA rates with `likwid-bench` |
 | `e1` | `slurm/sweep_cpu.slurm` | Rank sweep, `r = nk = nl` from 1 to 256 at 4 GB (memory-bound regime) |
 | `e2` | `slurm/sweep_cpu.slurm` | Cubic sweep, N = 56 to 1032, 1 and 64 threads |
 | `e3` | `slurm/sweep_cpu.slurm` | Strong scaling, 1 to 64 threads, compute- and memory-bound case |
@@ -130,7 +136,9 @@ bash slurm/submit.sh e1 --dependency=afterok:<build job id>      # e.g. wait for
 | `g1` | `slurm/sweep_gpu.slurm` | GPU rank sweep (as `e1`, plus `r = 20`) |
 | `g2` | `slurm/sweep_gpu.slurm` | GPU cubic sweep, with transfer times |
 
-Each job writes `results/<experiment>-<partition>-<job id>.csv` (one row per repetition) and its log
-`results/tn-<experiment>-<job id>.out`. A failed `tn_bench` call is logged and the sweep continues; the job then ends
-with exit code 1. `DRYRUN=1 bash slurm/sweep_cpu.slurm e1` prints the calls of an experiment without running them.
+Each experiment writes `results/<experiment>-<partition>-<job id>.csv` (one row per repetition); `e0` also writes the
+likwid results to `results/ceil-cpu-<partition>-<job id>.csv`, and GPU jobs log clock, power and temperature to
+`results/clocks-<partition>-<job id>.csv`. The job log is `results/tn-<experiments>-<job id>.out`, e.g.
+`tn-e2-e3-e4-1600123.out`. A failed `tn_bench` call is logged and the job goes on; it then ends with exit code 1.
+`DRYRUN=1 bash slurm/sweep_cpu.slurm e0 e1` prints the calls without running them.
 The shared shell functions are in `slurm/sweep_lib.sh`.
