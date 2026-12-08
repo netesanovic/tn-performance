@@ -14,8 +14,8 @@
 # The bandwidth and FMA ceilings of G0 need tn_gpu_stream, which does not exist yet.
 # Grid-stride loops: g1 at r = 1 (ni > 65535 slices) and the ijl shapes of g1 up to r = 192 and of g2 at N = 1024 and
 # 1032 (more than 65535 row tiles of direct-gpu) run the grid-stride paths of ttgt-gpu and direct-gpu and a cuBLAS batch
-# above 65535, which --verify does not cover until it has the case 70000x16x3x5 (benchmark plan N7). Until then g1 is
-# skipped (and counted as failed) and g2 leaves out those two sizes for ijl.
+# above 65535. --verify covers them with the case 70001x15x3x5 (benchmark plan N7, since 97d08c8); a build
+# without it (older code) gets g1 skipped (and counted as failed) and those two g2 sizes left out for ijl.
 #SBATCH --job-name=tn-sweep-gpu
 #SBATCH --partition=gpu-a100
 #SBATCH --account=Education-EEMCS-Courses-WI4049TU
@@ -73,8 +73,8 @@ g0()
 
 g1()
 {
-    if ! tn_verified 70000x16x3x5; then
-        echo "ERROR: g1 skipped: --verify has no grid-stride case (70000x16x3x5); add it first (plan N7)" >&2
+    if ! tn_verified 70001x15x3x5; then
+        echo "ERROR: g1 skipped: --verify has no grid-stride case (70001x15x3x5); build newer code (plan N7)" >&2
         TN_SKIPPED=$((TN_SKIPPED + 1))
         return 0
     fi
@@ -91,7 +91,7 @@ g2()
     local n spec
     for n in ${CUBIC}; do
         for spec in ilj ijl; do
-            if [ "${spec}" = ijl ] && [ "${n}" -ge 1024 ] && ! tn_verified 70000x16x3x5; then
+            if [ "${spec}" = ijl ] && [ "${n}" -ge 1024 ] && ! tn_verified 70001x15x3x5; then
                 echo "SKIPPED: ijl ${n}^4 (grid-stride path of direct-gpu not covered by --verify)" >&2
                 continue
             fi
