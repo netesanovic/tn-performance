@@ -80,7 +80,4 @@ if command -v nvidia-smi > /dev/null || [ -n "${CUDA_VISIBLE_DEVICES:-}" ]; then
     else
         echo "no ${BUILD}/tn_bench yet: ncu counter access not tested"
     fi
-    section "cuTENSOR module"
-    module spider cutensor 2>&1
-    module spider libcutensor 2>&1 | head -n 20
 fi
