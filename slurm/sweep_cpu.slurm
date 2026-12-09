@@ -1,5 +1,5 @@
 #!/bin/bash
-# CPU benchmarks on an exclusive compute-p2 node (benchmark plan, experiments E0-E7). One job runs one or more
+# CPU benchmarks on an exclusive compute-p2 node (benchmark plan, experiments E0-E8). One job runs one or more
 # experiments, in the order given, on the same node; the checks and --verify run once at the start.
 # Submit from the code/ folder, after the build job (slurm/build_verify_cpu.slurm with TN_VARIANTS=all) has built
 # build-compute-p2, build-compute-p2-unpacked and build-compute-p2-scalartr from the same commit. slurm/submit.sh sets
@@ -11,7 +11,8 @@
 #   DRYRUN=1 bash slurm/sweep_cpu.slurm e0 e1    (laptop: print the calls, run nothing)
 # --exclusive needs --mem=0 (all of the node's memory) on DelftBlue; sbatch refuses a smaller request.
 # Results: results/<exp>-compute-p2-<job>.csv per experiment (one row per repetition), for e0 also
-# results/ceil-cpu-compute-p2-<job>.csv (likwid), and the log results/<job name>-<job>.out.
+# results/ceil-cpu-compute-p2-<job>.csv (likwid), for e8 the folder results/e8-perfctr-compute-p2-<job>/, and the
+# log results/<job name>-<job>.out.
 #   e0  roofline ceilings: dgemm rate with tn_bench; bandwidth, cache bandwidth and FMA peak with likwid-bench
 #   e1  rank sweep, A + B = 4 GB:  r = nk = nl from 1 to 256, nj = 2000, ni = 125000/r     (memory-bound regime)
 #   e2  cubic sweep N = 56..1032, every power of two with N -+ 8; p = 64 and p = 1; baseline for scale
@@ -20,6 +21,7 @@
 #   e5  weak scaling, ni grows with p
 #   e6  ttgt-cpu with the scalar transpose vs the AVX-512 one
 #   e7  TT chain, both contraction orders as two ijl calls each (no new kernel; benchmark plan D8)
+#   e8  hardware counters: DRAM bytes of the memory-bound case with likwid-perfctr (not in cpu-all; prio 3)
 #SBATCH --job-name=tn-sweep-cpu
 #SBATCH --partition=compute-p2
 #SBATCH --account=Education-EEMCS-Courses-WI4049TU
@@ -32,12 +34,12 @@
 
 set -eo pipefail
 [ -f CMakeLists.txt ] || { echo "Submit this job from the code/ folder." >&2; exit 1; }
-[ $# -gt 0 ] || { echo "usage: sweep_cpu.slurm EXP... (e0..e7)" >&2; exit 1; }
+[ $# -gt 0 ] || { echo "usage: sweep_cpu.slurm EXP... (e0..e8)" >&2; exit 1; }
 seen=" "
 for exp in "$@"; do
     case "${exp}" in
-        e0 | e1 | e2 | e3 | e4 | e5 | e6 | e7) ;;
-        *) echo "unknown experiment '${exp}'; use e0..e7" >&2; exit 1 ;;
+        e0 | e1 | e2 | e3 | e4 | e5 | e6 | e7 | e8) ;;
+        *) echo "unknown experiment '${exp}'; use e0..e8" >&2; exit 1 ;;
     esac
     # A repeated experiment would append to (for e0's likwid CSV: overwrite) the same file.
     case "${seen}" in *" ${exp} "*) echo "experiment '${exp}' given twice" >&2; exit 1 ;; esac
@@ -336,6 +338,128 @@ e7()
             run_three ijl "${dims}" "${p}"
         done
     done
+}
+
+# ---- e8: hardware counters ----
+
+# likwid_perfctr_env: sets LK_WRAP, the command that starts likwid-perfctr: env with likwid's PATH, LD_LIBRARY_PATH
+# and Lua paths, the module's lua and the likwid-perfctr script (its own first line names a missing Lua; see
+# likwid_ceilings). The modules are loaded in a subshell, so this shell keeps those of tn_bench; tn_bench's library
+# directories come first in LD_LIBRARY_PATH, and the check below makes sure it loads the same libraries.
+likwid_perfctr_env()
+{
+    local vars lk own
+    if [ "${DRYRUN:-0}" = 1 ]; then
+        LK_WRAP=(likwid-perfctr)
+        return 0
+    fi
+    if ! vars=$(
+        { module purge && module load 2026 cpu && module load compilers gcc/13.4.0 &&
+            module use /projects/unsupported/spack2026-cpu/share/spack/lmod/linux-almalinux9-x86_64/gcc/13.4.0/ &&
+            module load lua/5.3.6 && module load likwid; } >&2 || exit 1
+        # For the log: counter access (perf_event_paranoid above 0 may hide the memory-controller counters, which
+        # then read 0), likwid's version and what the modules set for likwid and Lua.
+        {
+            echo "perf_event_paranoid: $(cat /proc/sys/kernel/perf_event_paranoid 2> /dev/null || echo unknown)"
+            lua "$(type -P likwid-perfctr)" -v
+            env | grep -E '^(LIKWID|LUA)' || true
+        } >&2
+        # One value per line: lua, likwid-perfctr (type -P: files on PATH only), PATH, LD_LIBRARY_PATH, Lua paths.
+        printf '%s\n' "$(type -P lua)" "$(type -P likwid-perfctr)" "${PATH}" "${LD_LIBRARY_PATH:-}" \
+            "${LUA_PATH:-}" "${LUA_CPATH:-}"
+    ); then
+        echo "ERROR: likwid not loadable (plan N8)" >&2
+        return 1
+    fi
+    mapfile -t lk <<< "${vars}"
+    if [ -z "${lk[0]}" ] || [ -z "${lk[1]}" ]; then
+        echo "ERROR: lua (${lk[0]:-not found}) or likwid-perfctr (${lk[1]:-not found}) missing after module load" >&2
+        return 1
+    fi
+    # tn_bench's directories first; no empty entry (an empty entry would mean the current directory).
+    own="${LD_LIBRARY_PATH:-}"
+    LK_WRAP=(env "PATH=${lk[2]}" "LD_LIBRARY_PATH=${own}${own:+${lk[3]:+:}}${lk[3]}")
+    if [ -n "${lk[4]:-}" ]; then LK_WRAP+=("LUA_PATH=${lk[4]}"); fi
+    if [ -n "${lk[5]:-}" ]; then LK_WRAP+=("LUA_CPATH=${lk[5]}"); fi
+    LK_WRAP+=("${lk[0]}" "${lk[1]}")
+    echo "likwid-perfctr: ${LK_WRAP[*]}"
+
+    # tn_bench must load the same libraries (OpenBLAS, libgomp) as in the other experiments.
+    local libs_own libs_lk groups
+    libs_own=$(ldd "${B}/tn_bench" | awk '{ print $1, $3 }')
+    libs_lk=$("${LK_WRAP[0]}" "${LK_WRAP[2]}" ldd "${B}/tn_bench" | awk '{ print $1, $3 }')
+    if [ -z "${libs_own}" ] || [ "${libs_own}" != "${libs_lk}" ]; then
+        echo "ERROR: ldd of tn_bench failed, or it loads other libraries with likwid's LD_LIBRARY_PATH:" >&2
+        diff <(echo "${libs_own}") <(echo "${libs_lk}") >&2 || true
+        return 1
+    fi
+    # Output stored first: grep -q could end the pipe early (SIGPIPE under pipefail).
+    if ! groups=$("${LK_WRAP[@]}" -a) || ! grep -qw MEM_DP <<< "${groups}"; then
+        echo "ERROR: likwid-perfctr -a fails or has no group MEM_DP" >&2
+        return 1
+    fi
+}
+
+# e8_volume FILE: the node's DRAM data volume in GB from a likwid-perfctr -O file (the Sum of the STAT row of
+# "Memory data volume"; without a STAT row, the sum over the columns); empty if the file has none.
+e8_volume()
+{
+    awk -F, '/^Memory data volume/ && /STAT/ { print $2; found = 1; exit }
+        /^Memory data volume/ && !/STAT/ { s = 0; for (i = 2; i <= NF; i++) s += $i; v = s; seen = 1 }
+        END { if (!found && seen) print v }' "$1" 2> /dev/null
+}
+
+# Measured DRAM traffic of the memory-bound case (S-memory, ilj) for the three backends on 1 and 64 threads, with the
+# likwid group MEM_DP: memory-controller reads and writes (CAS_COUNT) of the whole node, plus FLOP counts per core.
+# likwid-perfctr counts the whole tn_bench call, initialisation included, so every point runs with 2, 6 and 10 timed
+# repetitions (1 warm-up each): the bytes of one kernel run are the slope of V against reps, e.g. (V(10) - V(2)) / 8,
+# and the third point tests that V grows linearly. The FLOP counts give the same check: 4.0e9 per run (this also shows
+# whether all 64 threads are counted). Q_min is 4.0 GB per run (read B, write A; 6.0 GB with write-allocate; Sapphire
+# Rapids may skip some write-allocate reads, so values in between are possible), TTGT 12 GB (18 GB). -c measures the
+# cores without pinning, so OMP_PROC_BIND places the threads as in the other experiments. One likwid output per call:
+# results/e8-perfctr-<partition>-<job>/NN-<backend>-ilj-p<threads>-reps<reps>.txt (CSV text, -O).
+# A call without a nonzero data volume counts as a failed part: in probe job 1650610 the memory-controller and energy
+# counters read 0 over 1 s (0 J package energy: probably not readable rather than idle).
+e8()
+{
+    if ! likwid_perfctr_env; then
+        echo "ERROR: e8 skipped: likwid-perfctr not usable (see above)" >&2
+        TN_SKIPPED=$((TN_SKIPPED + 1))
+        return 0
+    fi
+    local dir="results/e8-perfctr-${SLURM_JOB_PARTITION:-local}-${SLURM_JOB_ID:-dryrun}"
+    local cores="0-$(($(nproc) - 1))" n=0 p backend reps out rows_before rows_after failed_before volume
+    [ "${DRYRUN:-0}" = 1 ] || mkdir -p "${dir}"
+    TN_WARMUP=1
+    for p in 1 64; do
+        for backend in ${CPU_BACKENDS}; do
+            for reps in 2 6 10; do
+                n=$((n + 1))
+                out=$(printf '%s/%02d-%s-ilj-p%d-reps%d.txt' "${dir}" "${n}" "${backend}" "${p}" "${reps}")
+                TN_REPS="${reps}"
+                TN_WRAP=("${LK_WRAP[@]}" -c "${cores}" -g MEM_DP -O -o "${out}")
+                rows_before=0
+                if [ -f "${TN_CSV}" ]; then rows_before=$(tail -n +2 "${TN_CSV}" | wc -l); fi
+                failed_before="${TN_FAILED}"
+                tn_run "${B}" "${backend}" ilj "${S_MEMORY}" "${p}"
+                [ "${DRYRUN:-0}" != 1 ] || continue
+                # likwid-perfctr may not pass on tn_bench's exit code: the CSV must have one row per repetition more.
+                rows_after=0
+                if [ -f "${TN_CSV}" ]; then rows_after=$(tail -n +2 "${TN_CSV}" | wc -l); fi
+                if [ "${TN_FAILED}" = "${failed_before}" ] && [ $((rows_after - rows_before)) != "${reps}" ]; then
+                    echo "FAILED: ${backend} p=${p} reps=${reps} wrote $((rows_after - rows_before)) CSV rows" >&2
+                    TN_FAILED=$((TN_FAILED + 1))
+                fi
+                volume=$(e8_volume "${out}")
+                echo "e8: ${backend} p=${p} reps=${reps}: memory data volume ${volume:-missing} GB (${out})"
+                if ! awk -v v="${volume}" 'BEGIN { exit !(v != "" && v + 0 > 0) }'; then
+                    echo "ERROR: no nonzero memory data volume in ${out}: DRAM counters not readable?" >&2
+                    TN_SKIPPED=$((TN_SKIPPED + 1))
+                fi
+            done
+        done
+    done
+    TN_WRAP=()
 }
 
 # The builds the chosen experiments need, checked and verified once.

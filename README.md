@@ -132,12 +132,14 @@ experiments' limits.
 | `e5` | `slurm/sweep_cpu.slurm` | Weak scaling (`ni` grows with the thread count) |
 | `e6` | `slurm/sweep_cpu.slurm` | `ttgt-cpu`: scalar vs AVX-512 transpose |
 | `e7` | `slurm/sweep_cpu.slurm` | TT chain of three cores, both contraction orders, as two `ijl` calls each |
+| `e8` | `slurm/sweep_cpu.slurm` | DRAM bytes of the memory-bound case, counted with `likwid-perfctr` (not in `cpu-all`) |
 | `g0` | `slurm/sweep_gpu.slurm` | cuBLAS `dgemm` rate on a full A100 |
 | `g1` | `slurm/sweep_gpu.slurm` | GPU rank sweep (as `e1`, plus `r = 20`) |
 | `g2` | `slurm/sweep_gpu.slurm` | GPU cubic sweep, with transfer times |
 
 Each experiment writes `results/<experiment>-<partition>-<job id>.csv` (one row per repetition); `e0` also writes the
-likwid results to `results/ceil-cpu-<partition>-<job id>.csv`, and GPU jobs log clock, power and temperature to
+likwid results to `results/ceil-cpu-<partition>-<job id>.csv`, `e8` one `likwid-perfctr` output per call to
+`results/e8-perfctr-<partition>-<job id>/`, and GPU jobs log clock, power and temperature to
 `results/clocks-<partition>-<job id>.csv`. The job log is `results/tn-<experiments>-<job id>.out`, e.g.
 `tn-e2-e3-e4-1600123.out`. A failed `tn_bench` call is logged and the job goes on; it then ends with exit code 1.
 `DRYRUN=1 bash slurm/sweep_cpu.slurm e0 e1` prints the calls without running them.

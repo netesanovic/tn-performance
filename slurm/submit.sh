@@ -5,7 +5,7 @@
 #   slurm/submit.sh cpu-all                               e0 e1 e3 e2 e4 e5 e7 e6 (priority order)
 #   slurm/submit.sh gpu-all                               g0 g1 g2
 #   slurm/submit.sh g1 --dependency=afterok:1600000      options after the experiments go to sbatch
-# Experiments (benchmark plan, section 3): e0 ceilings and e1-e7 sweeps (slurm/sweep_cpu.slurm);
+# Experiments (benchmark plan, section 3): e0 ceilings, e1-e7 sweeps and e8 counters (slurm/sweep_cpu.slurm);
 # g0-g2 (slurm/sweep_gpu.slurm). An experiment may appear only once per job.
 # CPU and GPU experiments cannot share a job. The time limit is the sum of the plan's requests (about twice its
 # estimates); the job name is tn-<experiments>, e.g. tn-e2-e3-e4, so the log is results/tn-e2-e3-e4-<job>.out.
@@ -17,7 +17,8 @@ minutes()
 {
     case "$1" in
         e0) echo 60 ;; e1) echo 75 ;; e2) echo 90 ;; e3) echo 75 ;; e4) echo 45 ;; e5) echo 30 ;; e6) echo 30 ;;
-        e7) echo 45 ;; g0) echo 20 ;; g1) echo 40 ;; g2) echo 60 ;;
+        e7) echo 45 ;; e8) echo 20 ;;
+        g0) echo 20 ;; g1) echo 40 ;; g2) echo 60 ;;
         *) return 1 ;;
     esac
 }
@@ -32,7 +33,7 @@ while [ $# -gt 0 ] && [ "${1#-}" = "$1" ]; do
     shift
 done
 if [ ${#exps[@]} = 0 ]; then
-    echo "usage: slurm/submit.sh EXP... [sbatch options]  (e0..e7, g0..g2, cpu-all, gpu-all)" >&2
+    echo "usage: slurm/submit.sh EXP... [sbatch options]  (e0..e8, g0..g2, cpu-all, gpu-all)" >&2
     exit 1
 fi
 
