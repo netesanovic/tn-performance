@@ -29,6 +29,7 @@ src/
   cpu/ttgt_cpu.cpp    ttgt-cpu: blocked OpenMP transposes around one threaded dgemm (needs BLAS)
   cpu/batched_cpu.cpp batched-cpu: rows of A split over threads, single-threaded dgemm per slice block (needs BLAS)
 slurm/                DelftBlue job scripts and module environment
+scripts/              result checks, analysis and figures (Python; reads results/, writes figures/)
 results/              raw CSV files and SLURM logs (never edited by hand)
 ```
 
@@ -144,3 +145,36 @@ likwid results to `results/ceil-cpu-<partition>-<job id>.csv`, `e8` one `likwid-
 `tn-e2-e3-e4-1600123.out`. A failed `tn_bench` call is logged and the job goes on; it then ends with exit code 1.
 `DRYRUN=1 bash slurm/sweep_cpu.slurm e0 e1` prints the calls without running them.
 The shared shell functions are in `slurm/sweep_lib.sh`.
+
+## Analysis and figures
+
+On the laptop (tested with Python 3.12, numpy 2.0, pandas 2.2 and matplotlib 3.10); copy the files of new jobs into
+`results/` first:
+
+```bash
+python scripts/check_results.py          # validity checks of every experiment (benchmark plan, rule 8)
+python scripts/plot_all.py               # checks, then every figure to figures/ (PDF and PNG) and the e8 analysis
+python scripts/plot_rank.py --job e1=1637339 --job ceil=1637339   # one figure, from chosen jobs
+```
+
+Each script uses the newest job of an experiment unless `--job EXP=JOBID` names another (`ceil` for the likwid
+ceilings, by default the same job as `e0`), and prints the jobs and commits it used. `figures/` is generated and not under version control.
+
+| Script | Content | Data |
+|---|---|---|
+| `check_results.py` | One clean commit, partition, CPU model, OpenBLAS build, binding, threads, build variant, repetitions, every planned point; flags spread above 10% | all |
+| `plot_roofline_cpu.py` | CPU roofline on 1 and 64 threads with the rank-sweep and DRAM-resident cubic points | e0, e1, e2 |
+| `plot_rank.py` | GFlop/s against rank r, with the model curves | e0, e1 |
+| `plot_cubic.py` | GFlop/s against N, cache sizes marked, warm-cache points open | e0, e2 |
+| `plot_ttgt_phases.py` | Shares of the three TTGT phases, with the model's transpose share | e0, e1, e2 |
+| `plot_transpose_simd.py` | Scalar / AVX-512 transpose time | e6 |
+| `plot_strong.py` | Speedup against the fastest 1-thread version, efficiency, per-thread busy-time spread | e0, e3 |
+| `plot_weak.py` | Weak-scaling efficiency | e0, e5 |
+| `plot_numa.py` | Serial vs parallel first touch; close vs spread binding | e0, e4 |
+| `plot_packing.py` | Unpacked / packed `direct-cpu` time | e1, e2 |
+| `plot_tt_chain.py` | Time of the two TT-chain contraction orders | e7 |
+| `table_ceilings.py` | LaTeX table of the measured ceilings against the lecturer's slide-6 values | e0 |
+| `e8_counters.py` | FLOPs, DRAM bytes, instructions and clock per run from the `likwid-perfctr` files | e8 |
+
+`models.py` holds the performance models (work, traffic with and without write-allocate, intensity, roofline, TTGT
+phase times, cache sizes); `tnplot.py` loads and summarises the CSV files and holds the ceilings and the plot style.
