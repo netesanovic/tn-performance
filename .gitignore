@@ -7,3 +7,5 @@ build*/
 .vscode/
 .idea/
 __pycache__/
+# figures and tables made by scripts/ from results/ (regenerate with python scripts/plot_all.py)
+figures/
