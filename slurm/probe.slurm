@@ -35,16 +35,30 @@ module use /projects/unsupported/spack2026-cpu/share/spack/lmod/linux-almalinux9
 # The lua module: likwid-bench needs its liblua.so.5.3, and the likwid scripts name a Lua interpreter that does not
 # exist on DelftBlue, so they are started with the module's lua (job 1635176 and a login-node test, 8 December).
 if module load lua/5.3.6 && module load likwid; then
-    likwid-perfctr() { lua "$(command -v likwid-perfctr)" "$@"; }
+    # The script's path from PATH only (type -P): `command -v likwid-perfctr` names the shell function below once it
+    # exists, and lua then gets the bare name (job 1649959).
+    perfctr_script=$(type -P likwid-perfctr) || perfctr_script=""
+    likwid-perfctr() { lua "${perfctr_script}" "$@"; }
     lua "$(command -v likwid-topology)"
     section "likwid-bench kernels (likwid-bench -a)"
     likwid-bench -a
     section "hardware counter access (likwid-perfctr)"
-    likwid-perfctr -a
-    # A core of this job's own (core 0 may belong to another job on a shared node).
-    cpu=$(awk '/^Cpus_allowed_list/ { split($2, a, /[-,]/); print a[1] }' /proc/self/status)
-    likwid-perfctr -C "${cpu}" -g MEM_DP sleep 1 || likwid-perfctr -C "${cpu}" -g MEM sleep 1 ||
-        echo "RESULT: counters not readable on core ${cpu}; E8 is probably not possible (check the message above)"
+    if [ -z "${perfctr_script}" ]; then
+        echo "RESULT: likwid-perfctr not on PATH after module load likwid; counter access not tested"
+    else
+        likwid-perfctr -a
+        # A core of this job's own (core 0 may belong to another job on a shared node).
+        cpu=$(awk '/^Cpus_allowed_list/ { split($2, a, /[-,]/); print a[1] }' /proc/self/status)
+        # Any failure (no access, group missing, counters in use by another job) ends in the last line; the
+        # messages above it tell which.
+        if likwid-perfctr -C "${cpu}" -g MEM_DP sleep 1; then
+            echo "RESULT: counters readable on core ${cpu} (group MEM_DP)"
+        elif likwid-perfctr -C "${cpu}" -g MEM sleep 1; then
+            echo "RESULT: counters readable on core ${cpu} (group MEM)"
+        else
+            echo "RESULT: likwid-perfctr failed on core ${cpu}; E8 is probably not possible (check the message above)"
+        fi
+    fi
 else
     echo "RESULT: likwid not loadable; E0 needs the fallback stream_cpu (benchmark plan N8)"
 fi
