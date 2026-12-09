@@ -1,0 +1,372 @@
+clone at 504f87a3ff
+build-compute-p2: built from 504f87a3ff
+node cmp280.ethernet.delftblue, partition compute-p2, job 1654468
+
+Currently Loaded Modules:
+  1) 2026                             8) gmp/6.3.0-ohaxjlw              (H)
+  2) cpu-avx512                       9) mpfr/4.2.2-ph2v5q3             (H)
+  3) compilers                       10) mpc/1.3.1-ihp4wjl              (H)
+  4) gcc-runtime/11.5.0-dochoxh (H)  11) gcc/13.4.0
+  5) zlib/1.3.2-pcitqua         (H)  12) openblas/0.3.30_threads_openmp
+  6) zstd/1.5.7-kjuyfvy         (H)  13) cmake/3.31.11
+  7) binutils/2.46.0
+
+  Where:
+   H:  Hidden Module
+
+ 
+
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  64
+On-line CPU(s) list:                     0-63
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) Gold 6448Y
+CPU family:                              6
+Model:                                   143
+Thread(s) per core:                      1
+Core(s) per socket:                      32
+Socket(s):                               2
+Stepping:                                8
+CPU(s) scaling MHz:                      29%
+CPU max MHz:                             4100.0000
+CPU min MHz:                             800.0000
+BogoMIPS:                                4200.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 intel_ppin cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect user_shstk avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts hwp hwp_act_window hwp_epp hwp_pkg_req hfi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm md_clear serialize tsxldtrk pconfig arch_lbr ibt amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+L1d cache:                               3 MiB (64 instances)
+L1i cache:                               2 MiB (64 instances)
+L2 cache:                                128 MiB (64 instances)
+L3 cache:                                120 MiB (2 instances)
+NUMA node(s):                            4
+NUMA node0 CPU(s):                       0-15
+NUMA node1 CPU(s):                       16-31
+NUMA node2 CPU(s):                       32-47
+NUMA node3 CPU(s):                       48-63
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Vulnerable
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL  SETS PHY-LINE COHERENCY-SIZE
+L1d       48K       3M   12 Data            1    64        1             64
+L1i       32K       2M    8 Instruction     1    64        1             64
+L2         2M     128M   16 Unified         2  2048        1             64
+L3        60M     120M   15 Unified         3 65536        1             64
+available: 4 nodes (0-3)
+node 0 cpus: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+node 0 size: 64111 MB
+node 0 free: 62295 MB
+node 1 cpus: 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+node 1 size: 64507 MB
+node 1 free: 63236 MB
+node 2 cpus: 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
+node 2 size: 64507 MB
+node 2 free: 61943 MB
+node 3 cpus: 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
+node 3 size: 64502 MB
+node 3 free: 59615 MB
+node distances:
+node     0    1    2    3 
+   0:   10   12   21   21 
+   1:   12   10   21   21 
+   2:   21   21   10   12 
+   3:   21   21   12   10 
+=== build-compute-p2: --info and --verify (OMP_NUM_THREADS=64)
+git commit:   504f87a3ff
+compiler:     GNU 13.4.0, C++ 202002
+flags:        Release: -O3 -DNDEBUG -march=native
+host:         cmp280
+cpu:          Intel(R) Xeon(R) Gold 6448Y
+threads:      64 (OMP_PLACES=cores, OMP_PROC_BIND=close)
+BLAS:         OpenBLAS 0.3.30 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP USE_LOCKING SapphireRapids MAX_THREADS=512; core SapphireRapids; threading OpenMP
+CUDA:         disabled
+backends:     baseline direct-cpu ttgt-cpu batched-cpu
+backend        spec dims           threads  rel. error  result
+baseline       ijl  2x2x2x2 hand         1  exact       PASS
+baseline       ilj  2x2x2x2 hand         1  exact       PASS
+baseline       ijl  2x3x4x5 hand         1  exact       PASS
+baseline       ilj  2x3x4x5 hand         1  exact       PASS
+direct-cpu     ilj  7x5x3x9              1  1.15e-16    PASS
+direct-cpu     ilj  7x5x3x9             64  1.15e-16    PASS
+ttgt-cpu       ilj  7x5x3x9              1  1.15e-16    PASS
+ttgt-cpu       ilj  7x5x3x9             64  1.15e-16    PASS
+batched-cpu    ilj  7x5x3x9              1  1.15e-16    PASS
+batched-cpu    ilj  7x5x3x9             64  1.15e-16    PASS
+direct-cpu     ilj  1x1x1x1              1  0           PASS
+direct-cpu     ilj  1x1x1x1             64  0           PASS
+ttgt-cpu       ilj  1x1x1x1              1  0           PASS
+ttgt-cpu       ilj  1x1x1x1             64  0           PASS
+batched-cpu    ilj  1x1x1x1              1  0           PASS
+batched-cpu    ilj  1x1x1x1             64  0           PASS
+direct-cpu     ilj  1x17x13x5            1  8.18e-17    PASS
+direct-cpu     ilj  1x17x13x5           64  8.18e-17    PASS
+ttgt-cpu       ilj  1x17x13x5            1  8.18e-17    PASS
+ttgt-cpu       ilj  1x17x13x5           64  8.18e-17    PASS
+batched-cpu    ilj  1x17x13x5            1  8.18e-17    PASS
+batched-cpu    ilj  1x17x13x5           64  8.18e-17    PASS
+direct-cpu     ilj  33x1x8x3             1  7.56e-17    PASS
+direct-cpu     ilj  33x1x8x3            64  7.56e-17    PASS
+ttgt-cpu       ilj  33x1x8x3             1  7.56e-17    PASS
+ttgt-cpu       ilj  33x1x8x3            64  7.56e-17    PASS
+batched-cpu    ilj  33x1x8x3             1  7.56e-17    PASS
+batched-cpu    ilj  33x1x8x3            64  7.56e-17    PASS
+direct-cpu     ilj  12x8x1x1             1  0           PASS
+direct-cpu     ilj  12x8x1x1            64  0           PASS
+ttgt-cpu       ilj  12x8x1x1             1  0           PASS
+ttgt-cpu       ilj  12x8x1x1            64  0           PASS
+batched-cpu    ilj  12x8x1x1             1  0           PASS
+batched-cpu    ilj  12x8x1x1            64  0           PASS
+direct-cpu     ilj  5x7x1x9              1  1.12e-16    PASS
+direct-cpu     ilj  5x7x1x9             64  1.12e-16    PASS
+ttgt-cpu       ilj  5x7x1x9              1  1.12e-16    PASS
+ttgt-cpu       ilj  5x7x1x9             64  1.12e-16    PASS
+batched-cpu    ilj  5x7x1x9              1  1.12e-16    PASS
+batched-cpu    ilj  5x7x1x9             64  1.12e-16    PASS
+direct-cpu     ilj  5x7x9x1              1  0           PASS
+direct-cpu     ilj  5x7x9x1             64  0           PASS
+ttgt-cpu       ilj  5x7x9x1              1  0           PASS
+ttgt-cpu       ilj  5x7x9x1             64  0           PASS
+batched-cpu    ilj  5x7x9x1              1  0           PASS
+batched-cpu    ilj  5x7x9x1             64  0           PASS
+direct-cpu     ilj  3x6x10x14            1  1.21e-16    PASS
+direct-cpu     ilj  3x6x10x14           64  1.21e-16    PASS
+ttgt-cpu       ilj  3x6x10x14            1  1.21e-16    PASS
+ttgt-cpu       ilj  3x6x10x14           64  1.21e-16    PASS
+batched-cpu    ilj  3x6x10x14            1  1.21e-16    PASS
+batched-cpu    ilj  3x6x10x14           64  1.21e-16    PASS
+direct-cpu     ilj  16x31x29x64          1  2.12e-16    PASS
+direct-cpu     ilj  16x31x29x64         64  2.09e-16    PASS
+ttgt-cpu       ilj  16x31x29x64          1  2.12e-16    PASS
+ttgt-cpu       ilj  16x31x29x64         64  2.12e-16    PASS
+batched-cpu    ilj  16x31x29x64          1  2.12e-16    PASS
+batched-cpu    ilj  16x31x29x64         64  2.12e-16    PASS
+direct-cpu     ilj  65x33x17x129         1  2.57e-16    PASS
+direct-cpu     ilj  65x33x17x129        64  2.57e-16    PASS
+ttgt-cpu       ilj  65x33x17x129         1  2.58e-16    PASS
+ttgt-cpu       ilj  65x33x17x129        64  2.58e-16    PASS
+batched-cpu    ilj  65x33x17x129         1  2.58e-16    PASS
+batched-cpu    ilj  65x33x17x129        64  2.58e-16    PASS
+direct-cpu     ilj  3x131x67x70          1  2.24e-16    PASS
+direct-cpu     ilj  3x131x67x70         64  2.24e-16    PASS
+ttgt-cpu       ilj  3x131x67x70          1  2.24e-16    PASS
+ttgt-cpu       ilj  3x131x67x70         64  2.24e-16    PASS
+batched-cpu    ilj  3x131x67x70          1  2.24e-16    PASS
+batched-cpu    ilj  3x131x67x70         64  2.24e-16    PASS
+direct-cpu     ilj  2x70x66x300          1  6.06e-16    PASS
+direct-cpu     ilj  2x70x66x300         64  6.06e-16    PASS
+ttgt-cpu       ilj  2x70x66x300          1  3.22e-16    PASS
+ttgt-cpu       ilj  2x70x66x300         64  3.22e-16    PASS
+batched-cpu    ilj  2x70x66x300          1  3.22e-16    PASS
+batched-cpu    ilj  2x70x66x300         64  3.22e-16    PASS
+direct-cpu     ilj  3x64x40x48           1  1.97e-16    PASS
+direct-cpu     ilj  3x64x40x48          64  1.97e-16    PASS
+ttgt-cpu       ilj  3x64x40x48           1  1.97e-16    PASS
+ttgt-cpu       ilj  3x64x40x48          64  1.97e-16    PASS
+batched-cpu    ilj  3x64x40x48           1  1.97e-16    PASS
+batched-cpu    ilj  3x64x40x48          64  1.97e-16    PASS
+direct-cpu     ilj  2x101x101x131        1  2.74e-16    PASS
+direct-cpu     ilj  2x101x101x131       64  2.74e-16    PASS
+ttgt-cpu       ilj  2x101x101x131        1  2.6e-16     PASS
+ttgt-cpu       ilj  2x101x101x131       64  2.6e-16     PASS
+batched-cpu    ilj  2x101x101x131        1  2.6e-16     PASS
+batched-cpu    ilj  2x101x101x131       64  2.6e-16     PASS
+direct-cpu     ilj  1x136x7x130          1  2.58e-16    PASS
+direct-cpu     ilj  1x136x7x130         64  2.53e-16    PASS
+ttgt-cpu       ilj  1x136x7x130          1  2.52e-16    PASS
+ttgt-cpu       ilj  1x136x7x130         64  2.52e-16    PASS
+batched-cpu    ilj  1x136x7x130          1  2.52e-16    PASS
+batched-cpu    ilj  1x136x7x130         64  2.52e-16    PASS
+direct-cpu     ilj  8x136x100x130        1  2.68e-16    PASS
+direct-cpu     ilj  8x136x100x130       64  2.68e-16    PASS
+ttgt-cpu       ilj  8x136x100x130        1  2.6e-16     PASS
+ttgt-cpu       ilj  8x136x100x130       64  2.6e-16     PASS
+batched-cpu    ilj  8x136x100x130        1  2.59e-16    PASS
+batched-cpu    ilj  8x136x100x130       64  2.59e-16    PASS
+direct-cpu     ilj  70001x15x3x5         1  9.84e-17    PASS
+direct-cpu     ilj  70001x15x3x5        64  9.84e-17    PASS
+ttgt-cpu       ilj  70001x15x3x5         1  9.84e-17    PASS
+ttgt-cpu       ilj  70001x15x3x5        64  9.84e-17    PASS
+batched-cpu    ilj  70001x15x3x5         1  9.84e-17    PASS
+batched-cpu    ilj  70001x15x3x5        64  9.84e-17    PASS
+direct-cpu     ijl  7x5x3x9              1  1.24e-16    PASS
+direct-cpu     ijl  7x5x3x9             64  1.24e-16    PASS
+ttgt-cpu       ijl  7x5x3x9              1  1.24e-16    PASS
+ttgt-cpu       ijl  7x5x3x9             64  1.24e-16    PASS
+batched-cpu    ijl  7x5x3x9              1  1.24e-16    PASS
+batched-cpu    ijl  7x5x3x9             64  1.24e-16    PASS
+direct-cpu     ijl  1x1x1x1              1  0           PASS
+direct-cpu     ijl  1x1x1x1             64  0           PASS
+ttgt-cpu       ijl  1x1x1x1              1  0           PASS
+ttgt-cpu       ijl  1x1x1x1             64  0           PASS
+batched-cpu    ijl  1x1x1x1              1  0           PASS
+batched-cpu    ijl  1x1x1x1             64  0           PASS
+direct-cpu     ijl  1x17x13x5            1  1e-16       PASS
+direct-cpu     ijl  1x17x13x5           64  7.59e-17    PASS
+ttgt-cpu       ijl  1x17x13x5            1  1e-16       PASS
+ttgt-cpu       ijl  1x17x13x5           64  1e-16       PASS
+batched-cpu    ijl  1x17x13x5            1  1e-16       PASS
+batched-cpu    ijl  1x17x13x5           64  1e-16       PASS
+direct-cpu     ijl  33x1x8x3             1  5.67e-17    PASS
+direct-cpu     ijl  33x1x8x3            64  5.67e-17    PASS
+ttgt-cpu       ijl  33x1x8x3             1  5.01e-17    PASS
+ttgt-cpu       ijl  33x1x8x3            64  5.01e-17    PASS
+batched-cpu    ijl  33x1x8x3             1  5.01e-17    PASS
+batched-cpu    ijl  33x1x8x3            64  5.01e-17    PASS
+direct-cpu     ijl  12x8x1x1             1  0           PASS
+direct-cpu     ijl  12x8x1x1            64  0           PASS
+ttgt-cpu       ijl  12x8x1x1             1  0           PASS
+ttgt-cpu       ijl  12x8x1x1            64  0           PASS
+batched-cpu    ijl  12x8x1x1             1  0           PASS
+batched-cpu    ijl  12x8x1x1            64  0           PASS
+direct-cpu     ijl  5x7x1x9              1  8.92e-17    PASS
+direct-cpu     ijl  5x7x1x9             64  8.92e-17    PASS
+ttgt-cpu       ijl  5x7x1x9              1  8.92e-17    PASS
+ttgt-cpu       ijl  5x7x1x9             64  8.92e-17    PASS
+batched-cpu    ijl  5x7x1x9              1  8.92e-17    PASS
+batched-cpu    ijl  5x7x1x9             64  8.92e-17    PASS
+direct-cpu     ijl  5x7x9x1              1  0           PASS
+direct-cpu     ijl  5x7x9x1             64  0           PASS
+ttgt-cpu       ijl  5x7x9x1              1  0           PASS
+ttgt-cpu       ijl  5x7x9x1             64  0           PASS
+batched-cpu    ijl  5x7x9x1              1  0           PASS
+batched-cpu    ijl  5x7x9x1             64  0           PASS
+direct-cpu     ijl  3x6x10x14            1  1.46e-16    PASS
+direct-cpu     ijl  3x6x10x14           64  8.41e-17    PASS
+ttgt-cpu       ijl  3x6x10x14            1  1.46e-16    PASS
+ttgt-cpu       ijl  3x6x10x14           64  1.46e-16    PASS
+batched-cpu    ijl  3x6x10x14            1  1.46e-16    PASS
+batched-cpu    ijl  3x6x10x14           64  1.46e-16    PASS
+direct-cpu     ijl  16x31x29x64          1  2.15e-16    PASS
+direct-cpu     ijl  16x31x29x64         64  2.15e-16    PASS
+ttgt-cpu       ijl  16x31x29x64          1  2.16e-16    PASS
+ttgt-cpu       ijl  16x31x29x64         64  2.16e-16    PASS
+batched-cpu    ijl  16x31x29x64          1  2.16e-16    PASS
+batched-cpu    ijl  16x31x29x64         64  2.16e-16    PASS
+direct-cpu     ijl  65x33x17x129         1  2.57e-16    PASS
+direct-cpu     ijl  65x33x17x129        64  2.57e-16    PASS
+ttgt-cpu       ijl  65x33x17x129         1  2.56e-16    PASS
+ttgt-cpu       ijl  65x33x17x129        64  2.56e-16    PASS
+batched-cpu    ijl  65x33x17x129         1  2.68e-16    PASS
+batched-cpu    ijl  65x33x17x129        64  2.68e-16    PASS
+direct-cpu     ijl  3x131x67x70          1  2.22e-16    PASS
+direct-cpu     ijl  3x131x67x70         64  2.22e-16    PASS
+ttgt-cpu       ijl  3x131x67x70          1  2.22e-16    PASS
+ttgt-cpu       ijl  3x131x67x70         64  2.22e-16    PASS
+batched-cpu    ijl  3x131x67x70          1  2.27e-16    PASS
+batched-cpu    ijl  3x131x67x70         64  2.28e-16    PASS
+direct-cpu     ijl  2x70x66x300          1  5.96e-16    PASS
+direct-cpu     ijl  2x70x66x300         64  5.96e-16    PASS
+ttgt-cpu       ijl  2x70x66x300          1  3.13e-16    PASS
+ttgt-cpu       ijl  2x70x66x300         64  3.13e-16    PASS
+batched-cpu    ijl  2x70x66x300          1  3.13e-16    PASS
+batched-cpu    ijl  2x70x66x300         64  3.31e-16    PASS
+direct-cpu     ijl  3x64x40x48           1  2e-16       PASS
+direct-cpu     ijl  3x64x40x48          64  1.99e-16    PASS
+ttgt-cpu       ijl  3x64x40x48           1  2e-16       PASS
+ttgt-cpu       ijl  3x64x40x48          64  2e-16       PASS
+batched-cpu    ijl  3x64x40x48           1  2e-16       PASS
+batched-cpu    ijl  3x64x40x48          64  2e-16       PASS
+direct-cpu     ijl  2x101x101x131        1  2.7e-16     PASS
+direct-cpu     ijl  2x101x101x131       64  2.7e-16     PASS
+ttgt-cpu       ijl  2x101x101x131        1  2.55e-16    PASS
+ttgt-cpu       ijl  2x101x101x131       64  2.55e-16    PASS
+batched-cpu    ijl  2x101x101x131        1  2.55e-16    PASS
+batched-cpu    ijl  2x101x101x131       64  2.55e-16    PASS
+direct-cpu     ijl  1x136x7x130          1  2.77e-16    PASS
+direct-cpu     ijl  1x136x7x130         64  2.77e-16    PASS
+ttgt-cpu       ijl  1x136x7x130          1  2.64e-16    PASS
+ttgt-cpu       ijl  1x136x7x130         64  2.64e-16    PASS
+batched-cpu    ijl  1x136x7x130          1  2.64e-16    PASS
+batched-cpu    ijl  1x136x7x130         64  2.64e-16    PASS
+direct-cpu     ijl  8x136x100x130        1  2.67e-16    PASS
+direct-cpu     ijl  8x136x100x130       64  2.67e-16    PASS
+ttgt-cpu       ijl  8x136x100x130        1  2.59e-16    PASS
+ttgt-cpu       ijl  8x136x100x130       64  2.59e-16    PASS
+batched-cpu    ijl  8x136x100x130        1  2.59e-16    PASS
+batched-cpu    ijl  8x136x100x130       64  2.66e-16    PASS
+direct-cpu     ijl  70001x15x3x5         1  8.99e-17    PASS
+direct-cpu     ijl  70001x15x3x5        64  8.99e-17    PASS
+ttgt-cpu       ijl  70001x15x3x5         1  8.99e-17    PASS
+ttgt-cpu       ijl  70001x15x3x5        64  8.99e-17    PASS
+batched-cpu    ijl  70001x15x3x5         1  8.99e-17    PASS
+batched-cpu    ijl  70001x15x3x5        64  8.99e-17    PASS
+verify: 208 passed, 0 failed, 0 skipped (tolerance 1e-12)
+=== experiment e8: results in results/e8-compute-p2-1654468.csv (2026-12-09 14:42:54)
+perf_event_paranoid: 2
+likwid-perfctr -- Version 5.5.1 (commit: 0123456789)
+LIKWID_ROOT=/projects/unsupported/spack2026-cpu/opt/spack/linux-cascadelake/likwid-5.5.1-zslceg72vtpibplzfmpdte5rhybmcrcx
+LUA_ROOT=/apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5
+LUA_CPATH=/apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5/lib/lua/5.3/?.so
+LUA_PATH=/apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5/lib/lua/5.3/?/init.lua;/apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5/lib/lua/5.3/?.lua;/apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5/share/lua/5.3/?/init.lua;/apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5/share/lua/5.3/?.lua
+likwid-perfctr: env PATH=/projects/unsupported/spack2026-cpu/opt/spack/linux-cascadelake/likwid-5.5.1-zslceg72vtpibplzfmpdte5rhybmcrcx/bin:/apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5/bin:/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/bin:/apps/2026/compilers/software/linux-x86_64_v3/binutils-2.46.0-dqxnbv35qr6tqzm66bjz6ik5nrxhisqh/bin:/apps/2026/compilers/software/linux-x86_64_v3/zstd-1.5.7-kjuyfvy3haokrcbsf3me5vz2vszefoma/bin:/home/ntesanovic/.local/bin:/home/ntesanovic/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin LD_LIBRARY_PATH=/apps/2026/cpu-avx512/software/linux-x86_64_v4/openblas-0.3.30-lui7rw3anievosogkbuytogbsqdg2scp/lib:/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib64:/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib:/apps/2026/compilers/software/linux-x86_64_v3/mpc-1.3.1-ihp4wjl5r7zzwo75kz27dwjqsw6bg7gm/lib:/apps/2026/compilers/software/linux-x86_64_v3/mpfr-4.2.2-ph2v5q3arizqctqajcxts7h7xrnlpvrn/lib:/apps/2026/compilers/software/linux-x86_64_v3/gmp-6.3.0-ohaxjlw2ajaqolk6pqod6bkv64uicva2/lib:/apps/2026/compilers/software/linux-x86_64_v3/binutils-2.46.0-dqxnbv35qr6tqzm66bjz6ik5nrxhisqh/lib:/apps/2026/compilers/software/linux-x86_64_v3/zstd-1.5.7-kjuyfvy3haokrcbsf3me5vz2vszefoma/lib:/apps/2026/compilers/software/linux-x86_64_v3/zlib-1.3.2-pcitquacu5gguabgucf44krhcgog4mxb/lib:/apps/2026/compilers/software/linux-x86_64_v3/gcc-runtime-11.5.0-dochoxhtpdumi5gnqypbpiem7fvufwhp/lib:/projects/unsupported/spack2026-cpu/opt/spack/linux-cascadelake/likwid-5.5.1-zslceg72vtpibplzfmpdte5rhybmcrcx/lib:/apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5/lib:/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib64:/apps/2026/compilers/software/linux-x86_64_v3/gcc-13.4.0-72lbf7dqvr7pmtezswreqonvdnpgpgnv/lib:/apps/2026/compilers/software/linux-x86_64_v3/mpc-1.3.1-ihp4wjl5r7zzwo75kz27dwjqsw6bg7gm/lib:/apps/2026/compilers/software/linux-x86_64_v3/mpfr-4.2.2-ph2v5q3arizqctqajcxts7h7xrnlpvrn/lib:/apps/2026/compilers/software/linux-x86_64_v3/gmp-6.3.0-ohaxjlw2ajaqolk6pqod6bkv64uicva2/lib:/apps/2026/compilers/software/linux-x86_64_v3/binutils-2.46.0-dqxnbv35qr6tqzm66bjz6ik5nrxhisqh/lib:/apps/2026/compilers/software/linux-x86_64_v3/zstd-1.5.7-kjuyfvy3haokrcbsf3me5vz2vszefoma/lib:/apps/2026/compilers/software/linux-x86_64_v3/zlib-1.3.2-pcitquacu5gguabgucf44krhcgog4mxb/lib:/apps/2026/compilers/software/linux-x86_64_v3/gcc-runtime-11.5.0-dochoxhtpdumi5gnqypbpiem7fvufwhp/lib LUA_PATH=/apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5/lib/lua/5.3/?/init.lua;/apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5/lib/lua/5.3/?.lua;/apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5/share/lua/5.3/?/init.lua;/apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5/share/lua/5.3/?.lua LUA_CPATH=/apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5/lib/lua/5.3/?.so /apps/2026/cpu/software/linux-x86_64_v3/lua-5.3.6-s4mba6lp75xg37e5ecuwb4drqov5o7g5/bin/lua /projects/unsupported/spack2026-cpu/opt/spack/linux-cascadelake/likwid-5.5.1-zslceg72vtpibplzfmpdte5rhybmcrcx/bin/likwid-perfctr
+batched-cpu ilj 15625x2000x8x8 threads=1: median 0.267782 s, 14.938 GFlop/s over 2 reps
+e8: batched-cpu p=1 reps=2: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/01-batched-cpu-ilj-p1-reps2.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/01-batched-cpu-ilj-p1-reps2.txt: DRAM counters not readable?
+batched-cpu ilj 15625x2000x8x8 threads=1: median 0.267548 s, 14.951 GFlop/s over 6 reps
+e8: batched-cpu p=1 reps=6: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/02-batched-cpu-ilj-p1-reps6.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/02-batched-cpu-ilj-p1-reps6.txt: DRAM counters not readable?
+batched-cpu ilj 15625x2000x8x8 threads=1: median 0.267843 s, 14.934 GFlop/s over 10 reps
+e8: batched-cpu p=1 reps=10: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/03-batched-cpu-ilj-p1-reps10.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/03-batched-cpu-ilj-p1-reps10.txt: DRAM counters not readable?
+ttgt-cpu transpose avx512-8x8 ilj 15625x2000x8x8 threads=1: median 0.985185 s, 4.060 GFlop/s over 2 reps
+e8: ttgt-cpu p=1 reps=2: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/04-ttgt-cpu-ilj-p1-reps2.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/04-ttgt-cpu-ilj-p1-reps2.txt: DRAM counters not readable?
+ttgt-cpu transpose avx512-8x8 ilj 15625x2000x8x8 threads=1: median 0.985668 s, 4.058 GFlop/s over 6 reps
+e8: ttgt-cpu p=1 reps=6: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/05-ttgt-cpu-ilj-p1-reps6.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/05-ttgt-cpu-ilj-p1-reps6.txt: DRAM counters not readable?
+ttgt-cpu transpose avx512-8x8 ilj 15625x2000x8x8 threads=1: median 0.987912 s, 4.049 GFlop/s over 10 reps
+e8: ttgt-cpu p=1 reps=10: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/06-ttgt-cpu-ilj-p1-reps10.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/06-ttgt-cpu-ilj-p1-reps10.txt: DRAM counters not readable?
+direct-cpu avx512 6x16 packed ilj 15625x2000x8x8 threads=1: median 0.267354 s, 14.961 GFlop/s over 2 reps
+e8: direct-cpu p=1 reps=2: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/07-direct-cpu-ilj-p1-reps2.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/07-direct-cpu-ilj-p1-reps2.txt: DRAM counters not readable?
+direct-cpu avx512 6x16 packed ilj 15625x2000x8x8 threads=1: median 0.268361 s, 14.905 GFlop/s over 6 reps
+e8: direct-cpu p=1 reps=6: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/08-direct-cpu-ilj-p1-reps6.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/08-direct-cpu-ilj-p1-reps6.txt: DRAM counters not readable?
+direct-cpu avx512 6x16 packed ilj 15625x2000x8x8 threads=1: median 0.267381 s, 14.960 GFlop/s over 10 reps
+e8: direct-cpu p=1 reps=10: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/09-direct-cpu-ilj-p1-reps10.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/09-direct-cpu-ilj-p1-reps10.txt: DRAM counters not readable?
+batched-cpu ilj 15625x2000x8x8 threads=64: median 0.0137772 s, 290.336 GFlop/s over 2 reps
+e8: batched-cpu p=64 reps=2: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/10-batched-cpu-ilj-p64-reps2.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/10-batched-cpu-ilj-p64-reps2.txt: DRAM counters not readable?
+batched-cpu ilj 15625x2000x8x8 threads=64: median 0.0137784 s, 290.310 GFlop/s over 6 reps
+e8: batched-cpu p=64 reps=6: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/11-batched-cpu-ilj-p64-reps6.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/11-batched-cpu-ilj-p64-reps6.txt: DRAM counters not readable?
+batched-cpu ilj 15625x2000x8x8 threads=64: median 0.013817 s, 289.499 GFlop/s over 10 reps
+e8: batched-cpu p=64 reps=10: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/12-batched-cpu-ilj-p64-reps10.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/12-batched-cpu-ilj-p64-reps10.txt: DRAM counters not readable?
+ttgt-cpu transpose avx512-8x8 ilj 15625x2000x8x8 threads=64: median 0.153099 s, 26.127 GFlop/s over 2 reps
+e8: ttgt-cpu p=64 reps=2: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/13-ttgt-cpu-ilj-p64-reps2.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/13-ttgt-cpu-ilj-p64-reps2.txt: DRAM counters not readable?
+ttgt-cpu transpose avx512-8x8 ilj 15625x2000x8x8 threads=64: median 0.153184 s, 26.112 GFlop/s over 6 reps
+e8: ttgt-cpu p=64 reps=6: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/14-ttgt-cpu-ilj-p64-reps6.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/14-ttgt-cpu-ilj-p64-reps6.txt: DRAM counters not readable?
+ttgt-cpu transpose avx512-8x8 ilj 15625x2000x8x8 threads=64: median 0.15301 s, 26.142 GFlop/s over 10 reps
+e8: ttgt-cpu p=64 reps=10: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/15-ttgt-cpu-ilj-p64-reps10.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/15-ttgt-cpu-ilj-p64-reps10.txt: DRAM counters not readable?
+direct-cpu avx512 6x16 packed ilj 15625x2000x8x8 threads=64: median 0.0146676 s, 272.711 GFlop/s over 2 reps
+e8: direct-cpu p=64 reps=2: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/16-direct-cpu-ilj-p64-reps2.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/16-direct-cpu-ilj-p64-reps2.txt: DRAM counters not readable?
+direct-cpu avx512 6x16 packed ilj 15625x2000x8x8 threads=64: median 0.014719 s, 271.758 GFlop/s over 6 reps
+e8: direct-cpu p=64 reps=6: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/17-direct-cpu-ilj-p64-reps6.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/17-direct-cpu-ilj-p64-reps6.txt: DRAM counters not readable?
+direct-cpu avx512 6x16 packed ilj 15625x2000x8x8 threads=64: median 0.0146987 s, 272.132 GFlop/s over 10 reps
+e8: direct-cpu p=64 reps=10: memory data volume 0 GB (results/e8-perfctr-compute-p2-1654468/18-direct-cpu-ilj-p64-reps10.txt)
+ERROR: no nonzero memory data volume in results/e8-perfctr-compute-p2-1654468/18-direct-cpu-ilj-p64-reps10.txt: DRAM counters not readable?
+=== e8: 18 tn_bench calls, 0 failed, 18 other parts failed or skipped; 504 GFLOP (warm-up included); results/e8-compute-p2-1654468.csv (2026-12-09 14:43:46)
+=== job done: 18 failed calls or parts in total
