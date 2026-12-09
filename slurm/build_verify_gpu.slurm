@@ -58,3 +58,4 @@ done
 
 "${BUILD}/tn_bench" --backend ttgt-gpu --chain-dims 1x64x8x64x64x64x1 --order left --reps 3
 "${BUILD}/tn_bench" --backend ttgt-gpu --chain-dims 1x64x8x64x64x64x1 --order best --reps 3
+"${BUILD}/tn_gpu_stream" --sizes-mb 1,64 --reps 3 --warmup 1

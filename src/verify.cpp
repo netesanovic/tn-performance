@@ -140,6 +140,7 @@ int run_verify(int threads)
         {.ni = 3, .nj = 131, .nk = 67, .nl = 70},  {.ni = 2, .nj = 70, .nk = 66, .nl = 300},
         {.ni = 3, .nj = 64, .nk = 40, .nl = 48},   {.ni = 2, .nj = 101, .nk = 101, .nl = 131},
         {.ni = 1, .nj = 136, .nk = 7, .nl = 130},   {.ni = 8, .nj = 136, .nk = 100, .nl = 130},
+	{.ni = 70000, .nj = 16, .nk=3, .nl=5},
     };
     // Parallel backends run with one thread and with all threads; some races only show with several threads.
     std::vector<int> thread_counts = {1};
