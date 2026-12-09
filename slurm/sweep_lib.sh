@@ -14,6 +14,7 @@
 #   TN_CSV      output file (set by tn_init)
 #   TN_WARMUP   untimed repetitions (2)       TN_REPS   timed repetitions (10)
 #   TN_BIND     OMP_PROC_BIND for the call (close)
+#   TN_WRAP     array: a command that runs tn_bench, e.g. likwid-perfctr and its options (e8); empty by default
 
 TN_FAILED_TOTAL=0 # failed calls over all experiments of the job
 
@@ -30,6 +31,7 @@ tn_init()
     TN_WARMUP=2
     TN_REPS=10
     TN_BIND=close
+    TN_WRAP=()
     mkdir -p results
     echo "=== experiment ${TN_EXP}: results in ${TN_CSV} ($(date '+%F %T'))"
 }
@@ -132,14 +134,15 @@ tn_run()
     TN_WORK=$(echo "${dims}" | awk -F x -v w="${TN_WORK}" -v n=$((TN_WARMUP + TN_REPS)) \
         '{ printf "%.6f", w + 2e-9 * $1 * $2 * $3 * $4 * n }')
     if [ "${DRYRUN:-0}" = 1 ]; then
-        echo "OMP_NUM_THREADS=${threads} OMP_PROC_BIND=${TN_BIND} ${cmd[*]}"
+        echo "OMP_NUM_THREADS=${threads} OMP_PROC_BIND=${TN_BIND} ${TN_WRAP[*]}${TN_WRAP[*]:+ }${cmd[*]}"
         return 0
     fi
     local status=0
-    OMP_NUM_THREADS="${threads}" OMP_PROC_BIND="${TN_BIND}" "${cmd[@]}" || status=$?
+    OMP_NUM_THREADS="${threads}" OMP_PROC_BIND="${TN_BIND}" "${TN_WRAP[@]}" "${cmd[@]}" || status=$?
     if [ "${status}" != 0 ]; then
         TN_FAILED=$((TN_FAILED + 1))
-        echo "FAILED (exit code ${status}): OMP_NUM_THREADS=${threads} OMP_PROC_BIND=${TN_BIND} ${cmd[*]}" >&2
+        echo "FAILED (exit code ${status}): OMP_NUM_THREADS=${threads} OMP_PROC_BIND=${TN_BIND}" \
+            "${TN_WRAP[*]}${TN_WRAP[*]:+ }${cmd[*]}" >&2
     fi
 }
 
