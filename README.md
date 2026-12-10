@@ -47,7 +47,7 @@ OMP_NUM_THREADS=8 ./build/tn_bench --backend baseline --spec ilj --dims 64x64x32
 | CMake option | Default | Meaning |
 |---|---|---|
 | `TN_BLAS` | `OFF` | `OpenBLAS` adds the BLAS-based CPU backends (`ttgt-cpu`, `batched-cpu`); configuring stops if it is missing |
-| `TN_ENABLE_CUDA` | `OFF` | Build the GPU track; also set `-DCMAKE_CUDA_ARCHITECTURES=80` (A100) or `70` (V100S) |
+| `TN_ENABLE_CUDA` | `OFF` | Build the GPU track; also set `-DCMAKE_CUDA_ARCHITECTURES=90` (H100), `80` (A100) or `70` (V100S) |
 | `TN_CUDA_STANDARD` | `20` | C++ standard of `.cu` files; 20 needs nvcc 12 or newer |
 | `TN_NATIVE` | `ON` | `-march=native`: build on the node type you measure on |
 | `TN_SANITIZE` | `OFF` | AddressSanitizer and UBSan (Linux) |
@@ -134,7 +134,7 @@ experiments' limits.
 | `e6` | `slurm/sweep_cpu.slurm` | `ttgt-cpu`: scalar vs AVX-512 transpose |
 | `e7` | `slurm/sweep_cpu.slurm` | TT chain of three cores, both contraction orders, as two `ijl` calls each |
 | `e8` | `slurm/sweep_cpu.slurm` | DRAM bytes of the memory-bound case, counted with `likwid-perfctr` (not in `cpu-all`) |
-| `g0` | `slurm/sweep_gpu.slurm` | cuBLAS `dgemm` rate on a full A100 |
+| `g0` | `slurm/sweep_gpu.slurm` | GPU ceilings: HBM bandwidth and FP64 FMA peak (`tn_gpu_stream`), cuBLAS `dgemm` rate |
 | `g1` | `slurm/sweep_gpu.slurm` | GPU rank sweep (as `e1`, plus `r = 20`) |
 | `g2` | `slurm/sweep_gpu.slurm` | GPU cubic sweep, with transfer times |
 
