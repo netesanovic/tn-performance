@@ -1,17 +1,24 @@
 #!/bin/bash
-# GPU benchmark sweeps on one full A100 (gpu-a100; docs: experiments G0-G2 of the benchmark plan).
-# Submit from the code/ folder, after `sbatch --partition=gpu-a100 slurm/build_verify_gpu.slurm` has built
-# build-gpu-a100 from the same commit. One job runs one or more experiments, in the order given. slurm/submit.sh sets
-# the job name and the time limit (the sum of the experiments' limits):
-#   slurm/submit.sh g1                    or by hand:  sbatch --job-name=tn-g1 --time=00:40:00 slurm/sweep_gpu.slurm g1
-#   slurm/submit.sh gpu-all               g0 g1 g2 in one job
+# GPU benchmark sweeps on one full GPU (docs: experiments G0-G2 of the benchmark plan): an H100 on Helma (NHR@FAU,
+# partition h100) or an A100 on DelftBlue (gpu-a100). Submit from the code/ folder, after slurm/build_verify_gpu.slurm
+# has built build-<partition> from the same commit on the same partition. One job runs one or more experiments, in the
+# order given. slurm/submit.sh sets the job name and the time limit (the sum of the experiments' limits); options after
+# the experiments go to sbatch:
+#   slurm/submit.sh g1                                          DelftBlue A100 (the #SBATCH lines below)
+#   slurm/submit.sh gpu-all --partition=h100 --account=ihpc --gres=gpu:h100:1     Helma H100: g0 g1 g2 in one job
+#   by hand:  sbatch --job-name=tn-g1 --time=00:40:00 slurm/sweep_gpu.slurm g1
 #   DRYRUN=1 bash slurm/sweep_gpu.slurm g1    (laptop: print the calls, run nothing)
-# Results: results/<exp>-gpu-a100-<job>.csv per experiment, the log results/<job name>-<job>.out, and the GPU clocks,
-# power and temperature every 200 ms in results/clocks-gpu-a100-<job>.csv (the log gives each experiment's end time).
-#   g0  cuBLAS dgemm ceiling: ttgt-gpu ijl 1xNxNxN is one cublasDgemm (a rate above 9.7 TFLOP/s needs Tensor Cores)
+# On Helma, load the CUDA, GCC and CMake modules before sbatch: the job inherits them (slurm/env-gpu.sh). Helma asks
+# for --gres=gpu:h100:N (https://doc.nhr.fau.de/clusters/helma/); whether it also accepts the #SBATCH lines below
+# (--gpus-per-task, --cpus-per-task, --mem) is not tested: check the first submission with sbatch --test-only.
+# Results: results/<exp>-<partition>-<job>.csv per experiment (g0 also results/ceil-gpu-<partition>-<job>.csv), the log
+# results/<job name>-<job>.out, and the GPU clocks, power and temperature every 200 ms in
+# results/clocks-<partition>-<job>.csv (the log gives each experiment's end time).
+#   g0  ceilings: tn_gpu_stream (HBM bandwidth of read, write, copy and triad over arrays of 512 MB to 4 GB, and the
+#       FP64 FMA peak without Tensor Cores), then cuBLAS dgemm: ttgt-gpu ijl 1xNxNxN is one cublasDgemm. A dgemm
+#       rate above the measured FMA peak needs the FP64 Tensor Cores.
 #   g1  rank sweep, the shapes of e1 plus r = 20
 #   g2  cubic sweep N = 56..1032 (as e2) plus 1, 8, 16, 32 for the latency end of the transfer fit
-# The bandwidth and FMA ceilings of G0 need tn_gpu_stream, which does not exist yet.
 # Grid-stride loops: g1 at r = 1 (ni > 65535 slices) and the ijl shapes of g1 up to r = 192 and of g2 at N = 1024 and
 # 1032 (more than 65535 row tiles of direct-gpu) run the grid-stride paths of ttgt-gpu and direct-gpu and a cuBLAS batch
 # above 65535. --verify covers them with the case 70001x15x3x5 (benchmark plan N7, since 97d08c8); a build
@@ -73,6 +80,8 @@ g0()
         echo "ERROR: ${B}/tn_gpu_stream missing; rebuild ${B}" >&2
         TN_SKIPPED=$((TN_SKIPPED + 1))
     elif ! "${stream_cmd[@]}"; then
+        # A failed result check leaves the rows written before it; renamed so no script reads them as ceilings.
+        [ -f "${ceil_csv}" ] && mv "${ceil_csv}" "${ceil_csv}.failed"
         echo "FAILED: ${stream_cmd[*]}" >&2
         TN_SKIPPED=$((TN_SKIPPED + 1))
     fi
