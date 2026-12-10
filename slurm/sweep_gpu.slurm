@@ -65,10 +65,24 @@ run_three()
 
 g0()
 {
-    local n
-    for n in 2048 4096 8000 8192; do
-        tn_run "${B}" ttgt-gpu ijl "1x${n}x${n}x${n}" "${P}"
-    done
+    local ceil_csv="results/ceil-gpu-${SLURM_JOB_PARTITION:-gpu-a100}-${SLURM_JOB_ID:-dryrun}.csv"
+    local stream_cmd=("${B}/tn_gpu_stream" --warmup 2 --reps 20 --csv "${ceil_csv}")
+    if [ "${DRYRUN:-0}" = 1 ]; then
+        echo "${stream_cmd[*]}"
+    elif [ ! -x "${B}/tn_gpu_stream" ]; then
+        echo "ERROR: ${B}/tn_gpu_stream missing; rebuild ${B}" >&2
+        TN_SKIPPED=$((TN_SKIPPED + 1))
+    elif ! "${stream_cmd[@]}"; then
+        echo "FAILED: ${stream_cmd[*]}" >&2
+        TN_SKIPPED=$((TN_SKIPPED + 1))
+    fi
+
+    if [ "${SLURM_JOB_PARTITION:-gpu-a100}" != "gpu-a100-small" ]; then
+        local n
+        for n in 2048 4096 8000 8192; do
+            tn_run "${B}" ttgt-gpu ijl "1x${n}x${n}x${n}" "${P}"
+        done
+    fi
 }
 
 g1()
