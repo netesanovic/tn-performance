@@ -85,7 +85,7 @@ if(NOT TN_BLAS STREQUAL "OFF")
     message(STATUS "tn_bench: BLAS ${TN_BLAS_LIBRARY}, cblas.h in ${TN_CBLAS_INCLUDE}")
 endif()
 
-# ---- GPU track (not yet tested on DelftBlue from this repository) ----
+# ---- GPU track ----
 set(TN_CUDA_COMPILER "")
 set(TN_CUDA_FLAGS "")
 if(TN_ENABLE_CUDA)
@@ -105,6 +105,11 @@ if(TN_ENABLE_CUDA)
     target_compile_definitions(tn_bench PRIVATE TN_HAVE_CUDA)
     target_link_libraries(tn_bench PRIVATE CUDA::cudart CUDA::cublas)
 
+    # Standalone GPU STREAM + FP64 FMA ceiling benchmark (G0 / G4)
+    add_executable(tn_gpu_stream src/tools/gpu_stream.cu)
+    set_target_properties(tn_gpu_stream PROPERTIES CUDA_STANDARD ${TN_CUDA_STANDARD} CUDA_STANDARD_REQUIRED ON)
+    target_link_libraries(tn_gpu_stream PRIVATE CUDA::cudart)
+
     set(TN_CUDA_COMPILER "nvcc ${CMAKE_CUDA_COMPILER_VERSION}")
     string(STRIP "C++${TN_CUDA_STANDARD} arch=${CMAKE_CUDA_ARCHITECTURES} ${CMAKE_CUDA_FLAGS} ${CMAKE_CUDA_FLAGS_${TN_BUILD_TYPE}}"
            TN_CUDA_FLAGS)
@@ -123,6 +128,9 @@ if(GIT_FOUND)
     if(TN_GIT_RESULT EQUAL 0)
         set(TN_GIT_COMMIT ${TN_GIT_DESCRIBE})
     endif()
+endif()
+if(TARGET tn_gpu_stream)
+    target_compile_definitions(tn_gpu_stream PRIVATE TN_GIT_COMMIT="${TN_GIT_COMMIT}")
 endif()
 string(STRIP "${CMAKE_BUILD_TYPE}: ${CMAKE_CXX_FLAGS} ${CMAKE_CXX_FLAGS_${TN_BUILD_TYPE}}${TN_EXTRA_FLAGS}" TN_BUILD_FLAGS)
 string(REGEX REPLACE " +" " " TN_BUILD_FLAGS "${TN_BUILD_FLAGS}")
