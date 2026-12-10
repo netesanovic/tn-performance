@@ -3,7 +3,7 @@
 # Submit from the code/ folder, once per partition:
 #   sbatch slurm/probe.slurm                                                  (compute-p2)
 #   sbatch --partition=gpu-a100 --gpus-per-task=1 slurm/probe.slurm           (DelftBlue A100)
-#   sbatch --partition=h100 --account=ihpc slurm/probe.slurm                  (helma H100)
+#   sbatch --partition=h100 --account=ihpc --gres=gpu:h100:1 slurm/probe.slurm     (Helma H100)
 # Reports: cache sizes (lscpu -C); how the OS numbers cores over NUMA domains (does OMP_PROC_BIND=close fill domain 0
 # first?); whether likwid loads, its kernel names and counter access; on GPU nodes the GPU, nsys and ncu, and counter
 # access for ncu.

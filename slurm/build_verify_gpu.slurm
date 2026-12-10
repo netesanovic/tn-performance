@@ -4,7 +4,8 @@
 #   sbatch slurm/build_verify_gpu.slurm                         (gpu-a100-small, dev/verify)
 #   sbatch --partition=gpu-a100 slurm/build_verify_gpu.slurm    (full A100, own build folder)
 #   sbatch --partition=gpu-v100 slurm/build_verify_gpu.slurm    (V100S, own build folder)
-#   sbatch --partition=h100 --account=ihpc slurm/build_verify_gpu.slurm   (helma H100)
+#   sbatch --partition=h100 --account=ihpc --gres=gpu:h100:1 slurm/build_verify_gpu.slurm   (Helma H100; load the
+#       cuda, gcc and cmake modules first)
 #SBATCH --job-name=tn-build-gpu
 #SBATCH --partition=gpu-a100-small
 #SBATCH --account=Education-EEMCS-Courses-WI4049TU
@@ -63,6 +64,8 @@ compute-sanitizer --tool memcheck --error-exitcode=1 "${BUILD}/tn_bench" --verif
 for backend in batched-gpu ttgt-gpu direct-gpu; do
     "${BUILD}/tn_bench" --backend "${backend}" --spec ilj --dims 64x64x64x64 --reps 3
 done
+# tn_gpu_stream: its result checks on a small size (cache-resident: not a measurement), under Compute Sanitizer.
 if [ -x "${BUILD}/tn_gpu_stream" ]; then
-    "${BUILD}/tn_gpu_stream" --sizes-mb 1 --warmup 1 --reps 2 --fma-iters 1024
+    compute-sanitizer --tool memcheck --error-exitcode=1 \
+        "${BUILD}/tn_gpu_stream" --sizes-mb 1 --warmup 1 --reps 2 --fma-iters 1024
 fi

@@ -2,7 +2,14 @@
 if [ "${TN_SKIP_ENV:-0}" != 1 ]; then
     case "${SLURM_JOB_PARTITION:-}" in
         h100|h200)
-            # Helma (NHR@FAU): keep modules loaded before sbatch (gpu-env/2025, cuda, gcc, cmake).
+            # Helma (NHR@FAU): no module names are fixed here. Load cuda, gcc and cmake before sbatch; Slurm passes the
+            # submitting shell's environment, including loaded modules, to the job unless it is submitted with
+            # --export=NONE (https://doc.nhr.fau.de/batch-processing/batch_system_slurm/). The job logs `module list`.
+            if ! command -v nvcc > /dev/null 2>&1; then
+                echo "ERROR: nvcc not found: load the cuda, gcc and cmake modules before sbatch on Helma" \
+                    "(and do not submit with --export=NONE)" >&2
+                return 1
+            fi
             ;;
         *)
             module purge
