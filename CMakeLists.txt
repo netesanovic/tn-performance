@@ -93,7 +93,7 @@ if(TN_ENABLE_CUDA)
     # Without an explicit architecture, nvcc compiles for an old default GPU and our kernels would run
     # just-in-time compiled, without any warning.
     if(NOT CMAKE_CUDA_ARCHITECTURES AND NOT DEFINED ENV{CUDAARCHS})
-        message(FATAL_ERROR "Set the GPU architecture: -DCMAKE_CUDA_ARCHITECTURES=80 (A100) or 70 (V100S), "
+        message(FATAL_ERROR "Set the GPU architecture: -DCMAKE_CUDA_ARCHITECTURES=90 (H100), 80 (A100) or 70 (V100S), "
                             "or the environment variable CUDAARCHS")
     endif()
     if(NOT CMAKE_CUDA_HOST_COMPILER)
@@ -109,6 +109,8 @@ if(TN_ENABLE_CUDA)
     add_executable(tn_gpu_stream src/tools/gpu_stream.cu)
     set_target_properties(tn_gpu_stream PROPERTIES CUDA_STANDARD ${TN_CUDA_STANDARD} CUDA_STANDARD_REQUIRED ON)
     target_link_libraries(tn_gpu_stream PRIVATE CUDA::cudart)
+    # build_info.hpp: commit, CUDA compiler and flags for its CSV
+    target_include_directories(tn_gpu_stream PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/generated)
 
     set(TN_CUDA_COMPILER "nvcc ${CMAKE_CUDA_COMPILER_VERSION}")
     string(STRIP "C++${TN_CUDA_STANDARD} arch=${CMAKE_CUDA_ARCHITECTURES} ${CMAKE_CUDA_FLAGS} ${CMAKE_CUDA_FLAGS_${TN_BUILD_TYPE}}"
@@ -128,9 +130,6 @@ if(GIT_FOUND)
     if(TN_GIT_RESULT EQUAL 0)
         set(TN_GIT_COMMIT ${TN_GIT_DESCRIBE})
     endif()
-endif()
-if(TARGET tn_gpu_stream)
-    target_compile_definitions(tn_gpu_stream PRIVATE TN_GIT_COMMIT="${TN_GIT_COMMIT}")
 endif()
 string(STRIP "${CMAKE_BUILD_TYPE}: ${CMAKE_CXX_FLAGS} ${CMAKE_CXX_FLAGS_${TN_BUILD_TYPE}}${TN_EXTRA_FLAGS}" TN_BUILD_FLAGS)
 string(REGEX REPLACE " +" " " TN_BUILD_FLAGS "${TN_BUILD_FLAGS}")
