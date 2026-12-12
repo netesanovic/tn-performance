@@ -4,12 +4,14 @@
 import argparse
 import os
 import matplotlib.pyplot as plt
+
+plt.rcParams["pdf.fonttype"] = 42  # embed TrueType fonts (sharp text in the PDF), as in tnplot.style_rc
 from gpu_analysis import find_csv, load_bench_csv, load_gpu_ceilings, gpu_intensity, roofline_bound
 
 STYLE = {
-    "batched-gpu": dict(color="#1f77b4", marker="o", label="batched-gpu"),
-    "ttgt-gpu":    dict(color="#d62728", marker="s", label="ttgt-gpu"),
-    "direct-gpu":  dict(color="#2ca02c", marker="^", label="direct-gpu"),
+    "batched-gpu": dict(color="#0072B2", marker="o", label="batched-gpu"),
+    "ttgt-gpu":    dict(color="#D55E00", marker="s", label="ttgt-gpu"),
+    "direct-gpu":  dict(color="#009E73", marker="^", label="direct-gpu"),
 }
 
 

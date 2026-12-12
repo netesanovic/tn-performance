@@ -5,6 +5,8 @@ import argparse
 import os
 import numpy as np
 import matplotlib.pyplot as plt
+
+plt.rcParams["pdf.fonttype"] = 42  # embed TrueType fonts (sharp text in the PDF), as in tnplot.style_rc
 from gpu_analysis import find_csv, load_bench_csv
 
 
@@ -30,9 +32,9 @@ def main():
     gm = ttgt_ilj["t_gemm"].to_numpy() * 1e3
     ta = ttgt_ilj["t_trans_A"].to_numpy() * 1e3
     tot = tb + gm + ta
-    axes[0].bar(x, 100.0 * tb / tot, label="Transpose B", color="#ff7f0e")
-    axes[0].bar(x, 100.0 * gm / tot, bottom=100.0 * tb / tot, label="cuBLAS GEMM", color="#1f77b4")
-    axes[0].bar(x, 100.0 * ta / tot, bottom=100.0 * (tb + gm) / tot, label="Transpose A", color="#d62728")
+    axes[0].bar(x, 100.0 * tb / tot, label="Transpose B", color="#D55E00")
+    axes[0].bar(x, 100.0 * gm / tot, bottom=100.0 * tb / tot, label="cuBLAS GEMM", color="#BBBBBB")
+    axes[0].bar(x, 100.0 * ta / tot, bottom=100.0 * (tb + gm) / tot, label="Transpose A", color="#E69F00", hatch="////", edgecolor="white")
     axes[0].set_xticks(x)
     axes[0].set_xticklabels(ranks, rotation=45, fontsize=8)
     axes[0].set_xlabel("Contraction rank $r$")
