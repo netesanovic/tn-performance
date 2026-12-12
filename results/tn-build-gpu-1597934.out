@@ -1,0 +1,530 @@
+### Starting TaskPrologue of job 1597934 on h11-01 at Thu Dec 10 04:08:38 PM CET 2026
+Running on cores 64-95 with governor performance
+Thu Dec 10 16:08:38 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100                    On  |   00000000:06:00.0 Off |                    0 |
+| N/A   42C    P0             69W /  500W |       0MiB /  95830MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+Currently Loaded Modulefiles:
+ 1) gpu-env/2025 <S>   2) cuda/13.4.1   3) cmake/3.30.5  
+
+Key:
+<module-tag>  <S>=sticky  
+gcc: g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-17)
+nvcc: Build cuda_13.4.r13.4/compiler.38657139_0
+cmake: cmake version 3.30.5
+node h11-01, partition h100, build folder build-h100, sm_90
+Thu Dec 10 16:08:38 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100                    On  |   00000000:06:00.0 Off |                    0 |
+| N/A   42C    P0             69W /  500W |       0MiB /  95830MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+-- The CXX compiler identification is GNU 11.5.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- The CUDA compiler identification is NVIDIA 13.4.59
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /apps/SPACK/1.1.1-gpu/opt/spack/linux-almalinux9-zen4/none-none/cuda-13.4.1-anyjxmysmg5crawbzm6g56j4v35cjsfh/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /apps/SPACK/1.1.1-gpu/opt/spack/linux-almalinux9-zen4/none-none/cuda-13.4.1-anyjxmysmg5crawbzm6g56j4v35cjsfh/targets/x86_64-linux/include (found version "13.4.59")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- tn_bench: commit 7c534615ff-dirty, flags 'Release: -O3 -DNDEBUG -march=native', CUDA ON
+-- Configuring done (4.9s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/hpc/ihpc/ihpc121h/andrea_and_nemo/build-h100
+[  7%] Building CUDA object CMakeFiles/tn_gpu_stream.dir/src/tools/gpu_stream.cu.o
+[ 61%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/direct_cpu.cpp.o
+[ 61%] Building CXX object CMakeFiles/tn_bench.dir/src/verify.cpp.o
+[ 61%] Building CXX object CMakeFiles/tn_bench.dir/src/bench.cpp.o
+[ 61%] Building CXX object CMakeFiles/tn_bench.dir/src/memory.cpp.o
+[ 61%] Building CXX object CMakeFiles/tn_bench.dir/src/backends.cpp.o
+[ 61%] Building CXX object CMakeFiles/tn_bench.dir/src/main.cpp.o
+[ 84%] Building CXX object CMakeFiles/tn_bench.dir/src/cpu/baseline.cpp.o
+[ 84%] Building CUDA object CMakeFiles/tn_bench.dir/src/gpu/ttgt_gpu.cu.o
+[ 84%] Building CUDA object CMakeFiles/tn_bench.dir/src/gpu/batched_gpu.cu.o
+[ 84%] Building CUDA object CMakeFiles/tn_bench.dir/src/gpu/direct_gpu.cu.o
+[ 92%] Linking CXX executable tn_bench
+[100%] Linking CUDA executable tn_gpu_stream
+[100%] Built target tn_gpu_stream
+[100%] Built target tn_bench
+	libcudart.so.13 => /apps/SPACK/1.1.1-gpu/opt/spack/linux-almalinux9-zen4/none-none/cuda-13.4.1-anyjxmysmg5crawbzm6g56j4v35cjsfh/lib64/libcudart.so.13 (0x000014e758cee000)
+	libcublas.so.13 => /apps/SPACK/1.1.1-gpu/opt/spack/linux-almalinux9-zen4/none-none/cuda-13.4.1-anyjxmysmg5crawbzm6g56j4v35cjsfh/lib64/libcublas.so.13 (0x000014e7553d6000)
+	libgomp.so.1 => /lib64/libgomp.so.1 (0x000014e755389000)
+	libcublasLt.so.13 => /apps/SPACK/1.1.1-gpu/opt/spack/linux-almalinux9-zen4/none-none/cuda-13.4.1-anyjxmysmg5crawbzm6g56j4v35cjsfh/lib64/libcublasLt.so.13 (0x000014e72e1d4000)
+	libstdc++.so.6 => /lib64/libstdc++.so.6 (0x000014e72de00000)
+
+libgomp: Invalid value for environment variable OMP_NUM_THREADS
+git commit:   7c534615ff-dirty
+compiler:     GNU 11.5.0, C++ 202002
+flags:        Release: -O3 -DNDEBUG -march=native
+host:         h11-01
+cpu:          AMD EPYC 9554 64-Core Processor
+threads:      32 (OMP_PLACES=unset, OMP_PROC_BIND=unset)
+BLAS:         none
+CUDA:         nvcc 13.4.59, C++17 arch=90 -O3 -DNDEBUG
+GPU:          NVIDIA H100
+backends:     baseline direct-cpu batched-gpu ttgt-gpu direct-gpu
+
+libgomp: Invalid value for environment variable OMP_NUM_THREADS
+baseline
+direct-cpu
+batched-gpu
+ttgt-gpu
+direct-gpu
+
+libgomp: Invalid value for environment variable OMP_NUM_THREADS
+backend        spec dims           threads  rel. error  result
+baseline       ijl  2x2x2x2 hand         1  exact       PASS
+baseline       ilj  2x2x2x2 hand         1  exact       PASS
+baseline       ijl  2x3x4x5 hand         1  exact       PASS
+baseline       ilj  2x3x4x5 hand         1  exact       PASS
+direct-cpu     ilj  7x5x3x9              1  1.15e-16    PASS
+direct-cpu     ilj  7x5x3x9             32  1.15e-16    PASS
+batched-gpu    ilj  7x5x3x9              1  1.15e-16    PASS
+ttgt-gpu       ilj  7x5x3x9              1  1.15e-16    PASS
+direct-gpu     ilj  7x5x3x9              1  1.15e-16    PASS
+direct-cpu     ilj  1x1x1x1              1  0           PASS
+direct-cpu     ilj  1x1x1x1             32  0           PASS
+batched-gpu    ilj  1x1x1x1              1  0           PASS
+ttgt-gpu       ilj  1x1x1x1              1  0           PASS
+direct-gpu     ilj  1x1x1x1              1  0           PASS
+direct-cpu     ilj  1x17x13x5            1  8.18e-17    PASS
+direct-cpu     ilj  1x17x13x5           32  8.18e-17    PASS
+batched-gpu    ilj  1x17x13x5            1  8.18e-17    PASS
+ttgt-gpu       ilj  1x17x13x5            1  8.18e-17    PASS
+direct-gpu     ilj  1x17x13x5            1  8.18e-17    PASS
+direct-cpu     ilj  33x1x8x3             1  7.56e-17    PASS
+direct-cpu     ilj  33x1x8x3            32  7.56e-17    PASS
+batched-gpu    ilj  33x1x8x3             1  7.39e-17    PASS
+ttgt-gpu       ilj  33x1x8x3             1  7.56e-17    PASS
+direct-gpu     ilj  33x1x8x3             1  7.56e-17    PASS
+direct-cpu     ilj  12x8x1x1             1  0           PASS
+direct-cpu     ilj  12x8x1x1            32  0           PASS
+batched-gpu    ilj  12x8x1x1             1  0           PASS
+ttgt-gpu       ilj  12x8x1x1             1  0           PASS
+direct-gpu     ilj  12x8x1x1             1  0           PASS
+direct-cpu     ilj  5x7x1x9              1  1.12e-16    PASS
+direct-cpu     ilj  5x7x1x9             32  1.12e-16    PASS
+batched-gpu    ilj  5x7x1x9              1  1.12e-16    PASS
+ttgt-gpu       ilj  5x7x1x9              1  1.12e-16    PASS
+direct-gpu     ilj  5x7x1x9              1  1.12e-16    PASS
+direct-cpu     ilj  5x7x9x1              1  0           PASS
+direct-cpu     ilj  5x7x9x1             32  0           PASS
+batched-gpu    ilj  5x7x9x1              1  0           PASS
+ttgt-gpu       ilj  5x7x9x1              1  0           PASS
+direct-gpu     ilj  5x7x9x1              1  0           PASS
+direct-cpu     ilj  3x6x10x14            1  1.21e-16    PASS
+direct-cpu     ilj  3x6x10x14           32  1.21e-16    PASS
+batched-gpu    ilj  3x6x10x14            1  1.21e-16    PASS
+ttgt-gpu       ilj  3x6x10x14            1  1.21e-16    PASS
+direct-gpu     ilj  3x6x10x14            1  1.21e-16    PASS
+direct-cpu     ilj  16x31x29x64          1  2.12e-16    PASS
+direct-cpu     ilj  16x31x29x64         32  2.11e-16    PASS
+batched-gpu    ilj  16x31x29x64          1  2.12e-16    PASS
+ttgt-gpu       ilj  16x31x29x64          1  2.12e-16    PASS
+direct-gpu     ilj  16x31x29x64          1  2.12e-16    PASS
+direct-cpu     ilj  65x33x17x129         1  2.57e-16    PASS
+direct-cpu     ilj  65x33x17x129        32  2.57e-16    PASS
+batched-gpu    ilj  65x33x17x129         1  2.58e-16    PASS
+ttgt-gpu       ilj  65x33x17x129         1  2.58e-16    PASS
+direct-gpu     ilj  65x33x17x129         1  2.58e-16    PASS
+direct-cpu     ilj  3x131x67x70          1  2.24e-16    PASS
+direct-cpu     ilj  3x131x67x70         32  2.24e-16    PASS
+batched-gpu    ilj  3x131x67x70          1  2.24e-16    PASS
+ttgt-gpu       ilj  3x131x67x70          1  2.24e-16    PASS
+direct-gpu     ilj  3x131x67x70          1  2.24e-16    PASS
+direct-cpu     ilj  2x70x66x300          1  6.06e-16    PASS
+direct-cpu     ilj  2x70x66x300         32  6.06e-16    PASS
+batched-gpu    ilj  2x70x66x300          1  3.22e-16    PASS
+ttgt-gpu       ilj  2x70x66x300          1  3.22e-16    PASS
+direct-gpu     ilj  2x70x66x300          1  3.22e-16    PASS
+direct-cpu     ilj  3x64x40x48           1  1.97e-16    PASS
+direct-cpu     ilj  3x64x40x48          32  1.97e-16    PASS
+batched-gpu    ilj  3x64x40x48           1  1.97e-16    PASS
+ttgt-gpu       ilj  3x64x40x48           1  1.97e-16    PASS
+direct-gpu     ilj  3x64x40x48           1  1.97e-16    PASS
+direct-cpu     ilj  2x101x101x131        1  2.74e-16    PASS
+direct-cpu     ilj  2x101x101x131       32  2.74e-16    PASS
+batched-gpu    ilj  2x101x101x131        1  2.6e-16     PASS
+ttgt-gpu       ilj  2x101x101x131        1  2.6e-16     PASS
+direct-gpu     ilj  2x101x101x131        1  2.6e-16     PASS
+direct-cpu     ilj  1x136x7x130          1  2.58e-16    PASS
+direct-cpu     ilj  1x136x7x130         32  2.53e-16    PASS
+batched-gpu    ilj  1x136x7x130          1  2.52e-16    PASS
+ttgt-gpu       ilj  1x136x7x130          1  2.52e-16    PASS
+direct-gpu     ilj  1x136x7x130          1  2.52e-16    PASS
+direct-cpu     ilj  8x136x100x130        1  2.68e-16    PASS
+direct-cpu     ilj  8x136x100x130       32  2.68e-16    PASS
+batched-gpu    ilj  8x136x100x130        1  2.59e-16    PASS
+ttgt-gpu       ilj  8x136x100x130        1  2.59e-16    PASS
+direct-gpu     ilj  8x136x100x130        1  2.59e-16    PASS
+direct-cpu     ilj  70001x15x3x5         1  9.84e-17    PASS
+direct-cpu     ilj  70001x15x3x5        32  9.84e-17    PASS
+batched-gpu    ilj  70001x15x3x5         1  9.84e-17    PASS
+ttgt-gpu       ilj  70001x15x3x5         1  9.84e-17    PASS
+direct-gpu     ilj  70001x15x3x5         1  9.84e-17    PASS
+direct-cpu     ijl  7x5x3x9              1  1.39e-16    PASS
+direct-cpu     ijl  7x5x3x9             32  1.39e-16    PASS
+batched-gpu    ijl  7x5x3x9              1  1.39e-16    PASS
+ttgt-gpu       ijl  7x5x3x9              1  1.39e-16    PASS
+direct-gpu     ijl  7x5x3x9              1  1.39e-16    PASS
+direct-cpu     ijl  1x1x1x1              1  0           PASS
+direct-cpu     ijl  1x1x1x1             32  0           PASS
+batched-gpu    ijl  1x1x1x1              1  0           PASS
+ttgt-gpu       ijl  1x1x1x1              1  0           PASS
+direct-gpu     ijl  1x1x1x1              1  0           PASS
+direct-cpu     ijl  1x17x13x5            1  1.06e-16    PASS
+direct-cpu     ijl  1x17x13x5           32  5.95e-17    PASS
+batched-gpu    ijl  1x17x13x5            1  1.06e-16    PASS
+ttgt-gpu       ijl  1x17x13x5            1  1.06e-16    PASS
+direct-gpu     ijl  1x17x13x5            1  1.06e-16    PASS
+direct-cpu     ijl  33x1x8x3             1  0           PASS
+direct-cpu     ijl  33x1x8x3            32  0           PASS
+batched-gpu    ijl  33x1x8x3             1  7.39e-17    PASS
+ttgt-gpu       ijl  33x1x8x3             1  7.56e-17    PASS
+direct-gpu     ijl  33x1x8x3             1  7.56e-17    PASS
+direct-cpu     ijl  12x8x1x1             1  0           PASS
+direct-cpu     ijl  12x8x1x1            32  0           PASS
+batched-gpu    ijl  12x8x1x1             1  0           PASS
+ttgt-gpu       ijl  12x8x1x1             1  0           PASS
+direct-gpu     ijl  12x8x1x1             1  0           PASS
+direct-cpu     ijl  5x7x1x9              1  1.15e-16    PASS
+direct-cpu     ijl  5x7x1x9             32  1.15e-16    PASS
+batched-gpu    ijl  5x7x1x9              1  1.46e-16    PASS
+ttgt-gpu       ijl  5x7x1x9              1  1.14e-16    PASS
+direct-gpu     ijl  5x7x1x9              1  1.15e-16    PASS
+direct-cpu     ijl  5x7x9x1              1  0           PASS
+direct-cpu     ijl  5x7x9x1             32  0           PASS
+batched-gpu    ijl  5x7x9x1              1  0           PASS
+ttgt-gpu       ijl  5x7x9x1              1  0           PASS
+direct-gpu     ijl  5x7x9x1              1  0           PASS
+direct-cpu     ijl  3x6x10x14            1  1.46e-16    PASS
+direct-cpu     ijl  3x6x10x14           32  8.41e-17    PASS
+batched-gpu    ijl  3x6x10x14            1  1.46e-16    PASS
+ttgt-gpu       ijl  3x6x10x14            1  1.46e-16    PASS
+direct-gpu     ijl  3x6x10x14            1  1.46e-16    PASS
+direct-cpu     ijl  16x31x29x64          1  2.15e-16    PASS
+direct-cpu     ijl  16x31x29x64         32  2.16e-16    PASS
+batched-gpu    ijl  16x31x29x64          1  2.16e-16    PASS
+ttgt-gpu       ijl  16x31x29x64          1  2.16e-16    PASS
+direct-gpu     ijl  16x31x29x64          1  2.16e-16    PASS
+direct-cpu     ijl  65x33x17x129         1  2.57e-16    PASS
+direct-cpu     ijl  65x33x17x129        32  2.57e-16    PASS
+batched-gpu    ijl  65x33x17x129         1  2.58e-16    PASS
+ttgt-gpu       ijl  65x33x17x129         1  2.58e-16    PASS
+direct-gpu     ijl  65x33x17x129         1  2.58e-16    PASS
+direct-cpu     ijl  3x131x67x70          1  2.22e-16    PASS
+direct-cpu     ijl  3x131x67x70         32  2.22e-16    PASS
+batched-gpu    ijl  3x131x67x70          1  2.22e-16    PASS
+ttgt-gpu       ijl  3x131x67x70          1  2.22e-16    PASS
+direct-gpu     ijl  3x131x67x70          1  2.22e-16    PASS
+direct-cpu     ijl  2x70x66x300          1  5.96e-16    PASS
+direct-cpu     ijl  2x70x66x300         32  5.96e-16    PASS
+batched-gpu    ijl  2x70x66x300          1  3.13e-16    PASS
+ttgt-gpu       ijl  2x70x66x300          1  3.13e-16    PASS
+direct-gpu     ijl  2x70x66x300          1  3.13e-16    PASS
+direct-cpu     ijl  3x64x40x48           1  2e-16       PASS
+direct-cpu     ijl  3x64x40x48          32  2e-16       PASS
+batched-gpu    ijl  3x64x40x48           1  2e-16       PASS
+ttgt-gpu       ijl  3x64x40x48           1  2e-16       PASS
+direct-gpu     ijl  3x64x40x48           1  2e-16       PASS
+direct-cpu     ijl  2x101x101x131        1  2.7e-16     PASS
+direct-cpu     ijl  2x101x101x131       32  2.7e-16     PASS
+batched-gpu    ijl  2x101x101x131        1  2.56e-16    PASS
+ttgt-gpu       ijl  2x101x101x131        1  2.56e-16    PASS
+direct-gpu     ijl  2x101x101x131        1  2.56e-16    PASS
+direct-cpu     ijl  1x136x7x130          1  2.77e-16    PASS
+direct-cpu     ijl  1x136x7x130         32  2.77e-16    PASS
+batched-gpu    ijl  1x136x7x130          1  2.64e-16    PASS
+ttgt-gpu       ijl  1x136x7x130          1  2.64e-16    PASS
+direct-gpu     ijl  1x136x7x130          1  2.64e-16    PASS
+direct-cpu     ijl  8x136x100x130        1  2.67e-16    PASS
+direct-cpu     ijl  8x136x100x130       32  2.67e-16    PASS
+batched-gpu    ijl  8x136x100x130        1  2.57e-16    PASS
+ttgt-gpu       ijl  8x136x100x130        1  2.57e-16    PASS
+direct-gpu     ijl  8x136x100x130        1  2.57e-16    PASS
+direct-cpu     ijl  70001x15x3x5         1  9.83e-17    PASS
+direct-cpu     ijl  70001x15x3x5        32  9.83e-17    PASS
+batched-gpu    ijl  70001x15x3x5         1  9.83e-17    PASS
+ttgt-gpu       ijl  70001x15x3x5         1  9.83e-17    PASS
+direct-gpu     ijl  70001x15x3x5         1  9.83e-17    PASS
+verify: 174 passed, 0 failed, 0 skipped (tolerance 1e-12)
+========= COMPUTE-SANITIZER
+backend        spec dims           threads  rel. error  result
+baseline       ijl  2x2x2x2 hand         1  exact       PASS
+baseline       ilj  2x2x2x2 hand         1  exact       PASS
+baseline       ijl  2x3x4x5 hand         1  exact       PASS
+baseline       ilj  2x3x4x5 hand         1  exact       PASS
+direct-cpu     ilj  7x5x3x9              1  1.15e-16    PASS
+direct-cpu     ilj  7x5x3x9             32  1.15e-16    PASS
+batched-gpu    ilj  7x5x3x9              1  1.15e-16    PASS
+ttgt-gpu       ilj  7x5x3x9              1  1.15e-16    PASS
+direct-gpu     ilj  7x5x3x9              1  1.15e-16    PASS
+direct-cpu     ilj  1x1x1x1              1  0           PASS
+direct-cpu     ilj  1x1x1x1             32  0           PASS
+batched-gpu    ilj  1x1x1x1              1  0           PASS
+ttgt-gpu       ilj  1x1x1x1              1  0           PASS
+direct-gpu     ilj  1x1x1x1              1  0           PASS
+direct-cpu     ilj  1x17x13x5            1  8.18e-17    PASS
+direct-cpu     ilj  1x17x13x5           32  8.18e-17    PASS
+batched-gpu    ilj  1x17x13x5            1  8.18e-17    PASS
+ttgt-gpu       ilj  1x17x13x5            1  8.18e-17    PASS
+direct-gpu     ilj  1x17x13x5            1  8.18e-17    PASS
+direct-cpu     ilj  33x1x8x3             1  7.56e-17    PASS
+direct-cpu     ilj  33x1x8x3            32  7.56e-17    PASS
+batched-gpu    ilj  33x1x8x3             1  7.39e-17    PASS
+ttgt-gpu       ilj  33x1x8x3             1  7.56e-17    PASS
+direct-gpu     ilj  33x1x8x3             1  7.56e-17    PASS
+direct-cpu     ilj  12x8x1x1             1  0           PASS
+direct-cpu     ilj  12x8x1x1            32  0           PASS
+batched-gpu    ilj  12x8x1x1             1  0           PASS
+ttgt-gpu       ilj  12x8x1x1             1  0           PASS
+direct-gpu     ilj  12x8x1x1             1  0           PASS
+direct-cpu     ilj  5x7x1x9              1  1.12e-16    PASS
+direct-cpu     ilj  5x7x1x9             32  1.12e-16    PASS
+batched-gpu    ilj  5x7x1x9              1  1.12e-16    PASS
+ttgt-gpu       ilj  5x7x1x9              1  1.12e-16    PASS
+direct-gpu     ilj  5x7x1x9              1  1.12e-16    PASS
+direct-cpu     ilj  5x7x9x1              1  0           PASS
+direct-cpu     ilj  5x7x9x1             32  0           PASS
+batched-gpu    ilj  5x7x9x1              1  0           PASS
+ttgt-gpu       ilj  5x7x9x1              1  0           PASS
+direct-gpu     ilj  5x7x9x1              1  0           PASS
+direct-cpu     ilj  3x6x10x14            1  1.21e-16    PASS
+direct-cpu     ilj  3x6x10x14           32  1.21e-16    PASS
+batched-gpu    ilj  3x6x10x14            1  1.21e-16    PASS
+ttgt-gpu       ilj  3x6x10x14            1  1.21e-16    PASS
+direct-gpu     ilj  3x6x10x14            1  1.21e-16    PASS
+direct-cpu     ilj  16x31x29x64          1  2.12e-16    PASS
+direct-cpu     ilj  16x31x29x64         32  2.11e-16    PASS
+batched-gpu    ilj  16x31x29x64          1  2.12e-16    PASS
+ttgt-gpu       ilj  16x31x29x64          1  2.12e-16    PASS
+direct-gpu     ilj  16x31x29x64          1  2.12e-16    PASS
+direct-cpu     ilj  65x33x17x129         1  2.57e-16    PASS
+direct-cpu     ilj  65x33x17x129        32  2.57e-16    PASS
+batched-gpu    ilj  65x33x17x129         1  2.58e-16    PASS
+ttgt-gpu       ilj  65x33x17x129         1  2.58e-16    PASS
+direct-gpu     ilj  65x33x17x129         1  2.58e-16    PASS
+direct-cpu     ilj  3x131x67x70          1  2.24e-16    PASS
+direct-cpu     ilj  3x131x67x70         32  2.24e-16    PASS
+batched-gpu    ilj  3x131x67x70          1  2.24e-16    PASS
+ttgt-gpu       ilj  3x131x67x70          1  2.24e-16    PASS
+direct-gpu     ilj  3x131x67x70          1  2.24e-16    PASS
+direct-cpu     ilj  2x70x66x300          1  6.06e-16    PASS
+direct-cpu     ilj  2x70x66x300         32  6.06e-16    PASS
+batched-gpu    ilj  2x70x66x300          1  3.22e-16    PASS
+ttgt-gpu       ilj  2x70x66x300          1  3.22e-16    PASS
+direct-gpu     ilj  2x70x66x300          1  3.22e-16    PASS
+direct-cpu     ilj  3x64x40x48           1  1.97e-16    PASS
+direct-cpu     ilj  3x64x40x48          32  1.97e-16    PASS
+batched-gpu    ilj  3x64x40x48           1  1.97e-16    PASS
+ttgt-gpu       ilj  3x64x40x48           1  1.97e-16    PASS
+direct-gpu     ilj  3x64x40x48           1  1.97e-16    PASS
+direct-cpu     ilj  2x101x101x131        1  2.74e-16    PASS
+direct-cpu     ilj  2x101x101x131       32  2.74e-16    PASS
+batched-gpu    ilj  2x101x101x131        1  2.6e-16     PASS
+ttgt-gpu       ilj  2x101x101x131        1  2.6e-16     PASS
+direct-gpu     ilj  2x101x101x131        1  2.6e-16     PASS
+direct-cpu     ilj  1x136x7x130          1  2.58e-16    PASS
+direct-cpu     ilj  1x136x7x130         32  2.53e-16    PASS
+batched-gpu    ilj  1x136x7x130          1  2.52e-16    PASS
+ttgt-gpu       ilj  1x136x7x130          1  2.52e-16    PASS
+direct-gpu     ilj  1x136x7x130          1  2.52e-16    PASS
+direct-cpu     ilj  8x136x100x130        1  2.68e-16    PASS
+direct-cpu     ilj  8x136x100x130       32  2.68e-16    PASS
+batched-gpu    ilj  8x136x100x130        1  2.59e-16    PASS
+ttgt-gpu       ilj  8x136x100x130        1  2.59e-16    PASS
+direct-gpu     ilj  8x136x100x130        1  2.59e-16    PASS
+direct-cpu     ilj  70001x15x3x5         1  9.84e-17    PASS
+direct-cpu     ilj  70001x15x3x5        32  9.84e-17    PASS
+batched-gpu    ilj  70001x15x3x5         1  9.84e-17    PASS
+ttgt-gpu       ilj  70001x15x3x5         1  9.84e-17    PASS
+direct-gpu     ilj  70001x15x3x5         1  9.84e-17    PASS
+direct-cpu     ijl  7x5x3x9              1  1.39e-16    PASS
+direct-cpu     ijl  7x5x3x9             32  1.39e-16    PASS
+batched-gpu    ijl  7x5x3x9              1  1.39e-16    PASS
+ttgt-gpu       ijl  7x5x3x9              1  1.39e-16    PASS
+direct-gpu     ijl  7x5x3x9              1  1.39e-16    PASS
+direct-cpu     ijl  1x1x1x1              1  0           PASS
+direct-cpu     ijl  1x1x1x1             32  0           PASS
+batched-gpu    ijl  1x1x1x1              1  0           PASS
+ttgt-gpu       ijl  1x1x1x1              1  0           PASS
+direct-gpu     ijl  1x1x1x1              1  0           PASS
+direct-cpu     ijl  1x17x13x5            1  1.06e-16    PASS
+direct-cpu     ijl  1x17x13x5           32  5.95e-17    PASS
+batched-gpu    ijl  1x17x13x5            1  1.06e-16    PASS
+ttgt-gpu       ijl  1x17x13x5            1  1.06e-16    PASS
+direct-gpu     ijl  1x17x13x5            1  1.06e-16    PASS
+direct-cpu     ijl  33x1x8x3             1  0           PASS
+direct-cpu     ijl  33x1x8x3            32  0           PASS
+batched-gpu    ijl  33x1x8x3             1  7.39e-17    PASS
+ttgt-gpu       ijl  33x1x8x3             1  7.56e-17    PASS
+direct-gpu     ijl  33x1x8x3             1  7.56e-17    PASS
+direct-cpu     ijl  12x8x1x1             1  0           PASS
+direct-cpu     ijl  12x8x1x1            32  0           PASS
+batched-gpu    ijl  12x8x1x1             1  0           PASS
+ttgt-gpu       ijl  12x8x1x1             1  0           PASS
+direct-gpu     ijl  12x8x1x1             1  0           PASS
+direct-cpu     ijl  5x7x1x9              1  1.15e-16    PASS
+direct-cpu     ijl  5x7x1x9             32  1.15e-16    PASS
+batched-gpu    ijl  5x7x1x9              1  1.46e-16    PASS
+ttgt-gpu       ijl  5x7x1x9              1  1.14e-16    PASS
+direct-gpu     ijl  5x7x1x9              1  1.15e-16    PASS
+direct-cpu     ijl  5x7x9x1              1  0           PASS
+direct-cpu     ijl  5x7x9x1             32  0           PASS
+batched-gpu    ijl  5x7x9x1              1  0           PASS
+ttgt-gpu       ijl  5x7x9x1              1  0           PASS
+direct-gpu     ijl  5x7x9x1              1  0           PASS
+direct-cpu     ijl  3x6x10x14            1  1.46e-16    PASS
+direct-cpu     ijl  3x6x10x14           32  8.41e-17    PASS
+batched-gpu    ijl  3x6x10x14            1  1.46e-16    PASS
+ttgt-gpu       ijl  3x6x10x14            1  1.46e-16    PASS
+direct-gpu     ijl  3x6x10x14            1  1.46e-16    PASS
+direct-cpu     ijl  16x31x29x64          1  2.15e-16    PASS
+direct-cpu     ijl  16x31x29x64         32  2.16e-16    PASS
+batched-gpu    ijl  16x31x29x64          1  2.16e-16    PASS
+ttgt-gpu       ijl  16x31x29x64          1  2.16e-16    PASS
+direct-gpu     ijl  16x31x29x64          1  2.16e-16    PASS
+direct-cpu     ijl  65x33x17x129         1  2.57e-16    PASS
+direct-cpu     ijl  65x33x17x129        32  2.57e-16    PASS
+batched-gpu    ijl  65x33x17x129         1  2.58e-16    PASS
+ttgt-gpu       ijl  65x33x17x129         1  2.58e-16    PASS
+direct-gpu     ijl  65x33x17x129         1  2.58e-16    PASS
+direct-cpu     ijl  3x131x67x70          1  2.22e-16    PASS
+direct-cpu     ijl  3x131x67x70         32  2.22e-16    PASS
+batched-gpu    ijl  3x131x67x70          1  2.22e-16    PASS
+ttgt-gpu       ijl  3x131x67x70          1  2.22e-16    PASS
+direct-gpu     ijl  3x131x67x70          1  2.22e-16    PASS
+direct-cpu     ijl  2x70x66x300          1  5.96e-16    PASS
+direct-cpu     ijl  2x70x66x300         32  5.96e-16    PASS
+batched-gpu    ijl  2x70x66x300          1  3.13e-16    PASS
+ttgt-gpu       ijl  2x70x66x300          1  3.13e-16    PASS
+direct-gpu     ijl  2x70x66x300          1  3.13e-16    PASS
+direct-cpu     ijl  3x64x40x48           1  2e-16       PASS
+direct-cpu     ijl  3x64x40x48          32  2e-16       PASS
+batched-gpu    ijl  3x64x40x48           1  2e-16       PASS
+ttgt-gpu       ijl  3x64x40x48           1  2e-16       PASS
+direct-gpu     ijl  3x64x40x48           1  2e-16       PASS
+direct-cpu     ijl  2x101x101x131        1  2.7e-16     PASS
+direct-cpu     ijl  2x101x101x131       32  2.7e-16     PASS
+batched-gpu    ijl  2x101x101x131        1  2.56e-16    PASS
+ttgt-gpu       ijl  2x101x101x131        1  2.56e-16    PASS
+direct-gpu     ijl  2x101x101x131        1  2.56e-16    PASS
+direct-cpu     ijl  1x136x7x130          1  2.77e-16    PASS
+direct-cpu     ijl  1x136x7x130         32  2.77e-16    PASS
+batched-gpu    ijl  1x136x7x130          1  2.64e-16    PASS
+ttgt-gpu       ijl  1x136x7x130          1  2.64e-16    PASS
+direct-gpu     ijl  1x136x7x130          1  2.64e-16    PASS
+direct-cpu     ijl  8x136x100x130        1  2.67e-16    PASS
+direct-cpu     ijl  8x136x100x130       32  2.67e-16    PASS
+batched-gpu    ijl  8x136x100x130        1  2.57e-16    PASS
+ttgt-gpu       ijl  8x136x100x130        1  2.57e-16    PASS
+direct-gpu     ijl  8x136x100x130        1  2.57e-16    PASS
+direct-cpu     ijl  70001x15x3x5         1  9.83e-17    PASS
+direct-cpu     ijl  70001x15x3x5        32  9.83e-17    PASS
+batched-gpu    ijl  70001x15x3x5         1  9.83e-17    PASS
+ttgt-gpu       ijl  70001x15x3x5         1  9.83e-17    PASS
+direct-gpu     ijl  70001x15x3x5         1  9.83e-17    PASS
+verify: 174 passed, 0 failed, 0 skipped (tolerance 1e-12)
+========= ERROR SUMMARY: 0 errors
+
+libgomp: Invalid value for environment variable OMP_NUM_THREADS
+host,partition,job_id,git_commit,compiler,flags,modules,library,device,source,backend,variant,case,dims,threads,places,bind,serial_init,seed,warmup,rep,flops,total_s,upload_s,download_s,transpose_B_s,gemm_s,transpose_A_s,thread_busy_s
+h11-01,h100,1597934,7c534615ff-dirty,GNU 11.5.0,Release: -O3 -DNDEBUG -march=native,gpu-env/2025:cuda/13.4.1:cmake/3.30.5,none,AMD EPYC 9554 64-Core Processor,cpp,baseline,,ilj,32x32x32x32,1,,,0,1,2,0,2097152,0.000588169001,,,0,0,0,
+h11-01,h100,1597934,7c534615ff-dirty,GNU 11.5.0,Release: -O3 -DNDEBUG -march=native,gpu-env/2025:cuda/13.4.1:cmake/3.30.5,none,AMD EPYC 9554 64-Core Processor,cpp,baseline,,ilj,32x32x32x32,1,,,0,1,2,1,2097152,0.000593998004,,,0,0,0,
+h11-01,h100,1597934,7c534615ff-dirty,GNU 11.5.0,Release: -O3 -DNDEBUG -march=native,gpu-env/2025:cuda/13.4.1:cmake/3.30.5,none,AMD EPYC 9554 64-Core Processor,cpp,baseline,,ilj,32x32x32x32,1,,,0,1,2,2,2097152,0.000588739,,,0,0,0,
+baseline ilj 32x32x32x32 threads=1: median 0.000588739 s, 3.562 GFlop/s over 3 reps
+
+libgomp: Invalid value for environment variable OMP_NUM_THREADS
+host,partition,job_id,git_commit,compiler,flags,modules,library,device,source,backend,variant,case,dims,threads,places,bind,serial_init,seed,warmup,rep,flops,total_s,upload_s,download_s,transpose_B_s,gemm_s,transpose_A_s,thread_busy_s
+h11-01,h100,1597934,7c534615ff-dirty,GNU 11.5.0 + nvcc 13.4.59,Release: -O3 -DNDEBUG -march=native | CUDA: C++17 arch=90 -O3 -DNDEBUG,gpu-env/2025:cuda/13.4.1:cmake/3.30.5,none,NVIDIA H100,cpp,batched-gpu,,ilj,64x64x64x64,1,,,0,1,2,0,33554432,2.00999784e-05,5.62499918e-05,4.8759015e-05,0,1.30559998e-05,0,
+h11-01,h100,1597934,7c534615ff-dirty,GNU 11.5.0 + nvcc 13.4.59,Release: -O3 -DNDEBUG -march=native | CUDA: C++17 arch=90 -O3 -DNDEBUG,gpu-env/2025:cuda/13.4.1:cmake/3.30.5,none,NVIDIA H100,cpp,batched-gpu,,ilj,64x64x64x64,1,,,0,1,2,1,33554432,1.98000052e-05,5.62299974e-05,4.85799974e-05,0,1.27680004e-05,0,
+h11-01,h100,1597934,7c534615ff-dirty,GNU 11.5.0 + nvcc 13.4.59,Release: -O3 -DNDEBUG -march=native | CUDA: C++17 arch=90 -O3 -DNDEBUG,gpu-env/2025:cuda/13.4.1:cmake/3.30.5,none,NVIDIA H100,cpp,batched-gpu,,ilj,64x64x64x64,1,,,0,1,2,2,33554432,2.00799841e-05,5.63299982e-05,4.84100019e-05,0,1.30240005e-05,0,
+batched-gpu ilj 64x64x64x64 threads=1: median 2.008e-05 s, 1671.039 GFlop/s over 3 reps
+
+libgomp: Invalid value for environment variable OMP_NUM_THREADS
+host,partition,job_id,git_commit,compiler,flags,modules,library,device,source,backend,variant,case,dims,threads,places,bind,serial_init,seed,warmup,rep,flops,total_s,upload_s,download_s,transpose_B_s,gemm_s,transpose_A_s,thread_busy_s
+h11-01,h100,1597934,7c534615ff-dirty,GNU 11.5.0 + nvcc 13.4.59,Release: -O3 -DNDEBUG -march=native | CUDA: C++17 arch=90 -O3 -DNDEBUG,gpu-env/2025:cuda/13.4.1:cmake/3.30.5,none,NVIDIA H100,cpp,ttgt-gpu,,ilj,64x64x64x64,1,,,0,1,2,0,33554432,3.0080002e-05,5.68199903e-05,5.00590249e-05,7.19999988e-06,9.8240003e-06,5.95200015e-06,
+h11-01,h100,1597934,7c534615ff-dirty,GNU 11.5.0 + nvcc 13.4.59,Release: -O3 -DNDEBUG -march=native | CUDA: C++17 arch=90 -O3 -DNDEBUG,gpu-env/2025:cuda/13.4.1:cmake/3.30.5,none,NVIDIA H100,cpp,ttgt-gpu,,ilj,64x64x64x64,1,,,0,1,2,1,33554432,2.85000133e-05,5.6090008e-05,5.13400009e-05,6.46399986e-06,9.21600033e-06,5.72799984e-06,
+h11-01,h100,1597934,7c534615ff-dirty,GNU 11.5.0 + nvcc 13.4.59,Release: -O3 -DNDEBUG -march=native | CUDA: C++17 arch=90 -O3 -DNDEBUG,gpu-env/2025:cuda/13.4.1:cmake/3.30.5,none,NVIDIA H100,cpp,ttgt-gpu,,ilj,64x64x64x64,1,,,0,1,2,2,33554432,2.94500205e-05,5.67800016e-05,5.09000092e-05,6.36800006e-06,9.44000017e-06,5.98399993e-06,
+ttgt-gpu ilj 64x64x64x64 threads=1: median 2.945e-05 s, 1139.369 GFlop/s over 3 reps
+
+libgomp: Invalid value for environment variable OMP_NUM_THREADS
+host,partition,job_id,git_commit,compiler,flags,modules,library,device,source,backend,variant,case,dims,threads,places,bind,serial_init,seed,warmup,rep,flops,total_s,upload_s,download_s,transpose_B_s,gemm_s,transpose_A_s,thread_busy_s
+h11-01,h100,1597934,7c534615ff-dirty,GNU 11.5.0 + nvcc 13.4.59,Release: -O3 -DNDEBUG -march=native | CUDA: C++17 arch=90 -O3 -DNDEBUG,gpu-env/2025:cuda/13.4.1:cmake/3.30.5,none,NVIDIA H100,cpp,direct-gpu,,ilj,64x64x64x64,1,,,0,1,2,0,33554432,2.10300204e-05,7.40900286e-05,5.17090084e-05,0,1.40159996e-05,0,
+h11-01,h100,1597934,7c534615ff-dirty,GNU 11.5.0 + nvcc 13.4.59,Release: -O3 -DNDEBUG -march=native | CUDA: C++17 arch=90 -O3 -DNDEBUG,gpu-env/2025:cuda/13.4.1:cmake/3.30.5,none,NVIDIA H100,cpp,direct-gpu,,ilj,64x64x64x64,1,,,0,1,2,1,33554432,2.15199834e-05,7.24199926e-05,5.12700062e-05,0,1.45279998e-05,0,
+h11-01,h100,1597934,7c534615ff-dirty,GNU 11.5.0 + nvcc 13.4.59,Release: -O3 -DNDEBUG -march=native | CUDA: C++17 arch=90 -O3 -DNDEBUG,gpu-env/2025:cuda/13.4.1:cmake/3.30.5,none,NVIDIA H100,cpp,direct-gpu,,ilj,64x64x64x64,1,,,0,1,2,2,33554432,2.14500178e-05,7.27099832e-05,4.91900137e-05,0,1.42719997e-05,0,
+direct-gpu ilj 64x64x64x64 threads=1: median 2.145e-05 s, 1564.308 GFlop/s over 3 reps
+tn_gpu_stream commit=7c534615ff-dirty device="NVIDIA H100" sms=132 warmup=1 reps=2
+write  size=   1 MB  median_ms=   0.010  median_GB/s=  100.55  median_GFLOP/s=     0.00
+read   size=   1 MB  median_ms=   0.014  median_GB/s=   73.89  median_GFLOP/s=     0.00
+copy   size=   1 MB  median_ms=   0.010  median_GB/s=  213.82  median_GFLOP/s=     0.00
+triad  size=   1 MB  median_ms=   0.010  median_GB/s=  320.73  median_GFLOP/s=     0.00
+fma    size=   0 MB  median_ms=   0.273  median_GB/s=    0.00  median_GFLOP/s= 32506.35
+=== JOB_STATISTICS ===
+=== current date     : Thu Dec 10 16:08:56 CET 2026
+= Job-ID             : 1597934 on helma
+= Job-Name           : tn-build-gpu
+= Job-Command        : /home/hpc/ihpc/ihpc121h/andrea_and_nemo/slurm/build_verify_gpu.slurm
+= Initial workdir    : /home/hpc/ihpc/ihpc121h/andrea_and_nemo
+= Queue/Partition    : h100
+= Slurm account      : ihpc with QOS=normal
+= Requested resources: cpu=32,mem=175G,node=1,billing=32,gres/gpu=1,gres/gpu:h100=1 for 00:20:00
+= Elapsed runtime    : 00:00:22
+= Total RAM usage    : 1.2 GiB of assigned 175 GiB (0.7%)
+= Node list          : h11-01
+= Subm/Elig/Start/End: 2026-12-10T16:08:24 / 2026-12-10T16:08:24 / 2026-12-10T16:08:34 / 2026-12-10T16:08:56
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/hpc              63.8G   104.9G   209.7G        N/A     129K     300K     400K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA H100, 00000000:06:00.0, 2647229, 0 %, 0 %, 724 MiB, 1549 ms
+NVIDIA H100, 00000000:06:00.0, 2647276, 0 %, 0 %, 1098 MiB, 1943 ms
+NVIDIA H100, 00000000:06:00.0, 2647321, 0 %, 0 %, 590 MiB, 905 ms
+NVIDIA H100, 00000000:06:00.0, 2647359, 0 %, 0 %, 594 MiB, 904 ms
+NVIDIA H100, 00000000:06:00.0, 2647397, 0 %, 0 %, 524 MiB, 860 ms
+NVIDIA H100, 00000000:06:00.0, 2647435, 0 %, 0 %, 522 MiB, 857 ms

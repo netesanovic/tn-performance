@@ -1,0 +1,53 @@
+### Starting TaskPrologue of job 1597847 on h11-23 at Thu Dec 10 04:05:34 PM CET 2026
+Running on cores 96-127 with governor performance
+Thu Dec 10 16:05:34 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100                    On  |   00000000:C6:00.0 Off |                    0 |
+| N/A   42C    P0             70W /  500W |       0MiB /  95830MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+Currently Loaded Modulefiles:
+ 1) gpu-env/2025 <S>   2) cuda/13.4.1   3) cmake/3.30.5  
+
+Key:
+<module-tag>  <S>=sticky  
+gcc: g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-17)
+nvcc: Build cuda_13.4.r13.4/compiler.38657139_0
+cmake: cmake version 3.30.5
+/var/tmp/slurmd_spool/job1597847/slurm_script: line 30: syntax error near unexpected token `<<<'
+=== JOB_STATISTICS ===
+=== current date     : Thu Dec 10 16:05:34 CET 2026
+= Job-ID             : 1597847 on helma
+= Job-Name           : tn-build-gpu
+= Job-Command        : /home/hpc/ihpc/ihpc121h/andrea_and_nemo/slurm/build_verify_gpu.slurm
+= Initial workdir    : /home/hpc/ihpc/ihpc121h/andrea_and_nemo
+= Queue/Partition    : h100
+= Slurm account      : ihpc with QOS=normal
+= Requested resources: cpu=32,mem=175G,node=1,billing=32,gres/gpu=1,gres/gpu:h100=1 for 00:20:00
+= Elapsed runtime    : 00:00:01
+= Total RAM usage    : 0.0 GiB of assigned 175 GiB (0.0%)
+= Node list          : h11-23
+= Subm/Elig/Start/End: 2026-12-10T16:05:05 / 2026-12-10T16:05:05 / 2026-12-10T16:05:33 / 2026-12-10T16:05:34
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/hpc              63.8G   104.9G   209.7G        N/A     129K     300K     400K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
