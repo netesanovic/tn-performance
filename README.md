@@ -338,6 +338,8 @@ The analysis needs no cluster. Copy the result files of new jobs into `results/`
 python scripts/check_results.py          # validity checks of every experiment
 python scripts/plot_all.py               # checks, then every figure to figures/ (PDF and PNG) and the e8 analysis
 python scripts/plot_rank.py --job e1=1637339 --job ceil=1637339   # one figure, from chosen jobs
+for s in roofline_gpu rank_gpu cubic_gpu ttgt_phases_gpu clocks_gpu; do python scripts/plot_$s.py; done   # GPU
+python scripts/plot_slides.py            # one-panel, large-font versions for the slides (figures/slide_*.pdf)
 ```
 
 Each script uses the newest job of an experiment unless `--job EXP=JOBID` names another. `ceil` names the likwid
@@ -361,6 +363,10 @@ the measured performance.
 | `plot_tt_chain.py` | Time of the two TT-chain contraction orders | e7 |
 | `table_ceilings.py` | LaTeX table of the measured ceilings against the lecturer's slide-6 values | e0 |
 | `e8_counters.py` | FLOPs, instructions and clock per run, from the `likwid-perfctr` files | e8 |
+| `gpu_analysis.py` | GPU loader, ceilings (triad bandwidth, FMA peak, best cuBLAS `dgemm`) and a printed summary | g0, g1, g2 |
+| `plot_roofline_gpu.py`, `plot_rank_gpu.py`, `plot_cubic_gpu.py` | H100 roofline, rank sweep and cubic sweep | g0, g1, g2 |
+| `plot_ttgt_phases_gpu.py`, `plot_clocks_gpu.py` | `ttgt-gpu` phase shares and transfer times; clock, power and temperature log | g1, clocks |
+| `plot_slides.py` | Slide versions (one panel, 64 threads or `ilj` only, large fonts) of the roofline, TTGT-ratio, strong-scaling, TT-chain and GPU figures | e0-e3, e7, g0-g2 |
 
 `models.py` holds the performance models: work, traffic with and without write-allocate, intensity, TTGT phase
 times, cache sizes and the DRAM-residency rule. `tnplot.py` loads and summarises the CSV files and holds the measured

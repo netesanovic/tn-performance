@@ -58,7 +58,7 @@ def main():
             ax.set_yscale("log")
             ax.set_title(f"{spec}, p = {p}")
             if row == 1:
-                ax.set_xlabel(r"$N = n_i = n_j = n_k = n_l$ (powers of two with $N \pm 8$)")
+                ax.set_xlabel(r"$N = n_i = n_j = n_k = n_l$")
             if col == 0:
                 ax.set_ylabel("GFlop/s (median, min-max)")
     ticks = [64, 128, 256, 512, 1024]
@@ -66,8 +66,8 @@ def main():
     axes[1, 0].set_xlim(48, 1200)
     axes[1, 0].set_ylim(30, 9000)
     fig.legend(loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.05))
-    fig.text(0.5, -0.01, "open markers: warm-cache points (working set < 8x reachable cache)", ha="center",
-             fontsize=6)
+    fig.text(0.5, -0.01, "powers of two are measured with their neighbours N - 8 and N + 8; open markers: warm-cache "
+             "points (working set < 8x reachable cache)", ha="center", fontsize=6)
     fig.tight_layout()
     tnplot.save(fig, "f4_cubic", [e2.attrs["source"]] + ceil.source)
 

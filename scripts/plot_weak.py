@@ -52,8 +52,8 @@ def main():
         ax.set_xticks([1, 8, 16, 24, 32, 40, 48, 56, 64])
         ax.set_ylim(0, 1.15)
     axes[0].set_ylabel("weak-scaling efficiency T(1) / T(p)")
-    fig.supxlabel("threads p (close binding); open markers: warm-cache points (rule 6), including the T(1) "
-                  "every efficiency is relative to", fontsize=7)
+    fig.supxlabel("threads p (close binding); open markers: warm-cache points (rule 6),\n"
+                  "including the T(1) every efficiency is relative to", fontsize=7)
     entries = {}
     for ax in axes:
         for h, lab in zip(*ax.get_legend_handles_labels()):
